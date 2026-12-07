@@ -1,0 +1,64 @@
+# CLAUDE.md
+
+This file provides guidance to Claude Code (claude.ai/code) when working with code in this repository.
+
+## What this is
+
+`gebruederheitz/wp-theme-docs` is a Composer **library** (not a plugin or theme) that WordPress themes and plugins use to add admin pages, most notably a "Theme-Help" documentation page under Appearance. Root namespace: `Gebruederheitz\Wordpress\AdminPage\` → `src/`. The README is the user-facing API documentation and holds the migration guides between major versions. Some README examples still use the pre-v2 namespace `Gebruederheitz\Wordpress\Documentation\…`; the code is authoritative.
+
+## Commands
+
+Tooling runs through [go-task](https://taskfile.dev) (`Taskfile.yaml`). Node and PHP versions are pinned in `.tool-versions` (asdf; it is resolved from `util/` too). `.ddev/config.yaml` repeats both (`php_version`, `nodejs_version`) and moves with it.
+
+```bash
+task install    # composer install + npm install in util/
+task lint       # prettier check on src/ + phpstan
+task prettier   # prettier --write on src/
+task release    # lint, then release-it (see Releases)
+composer lint   # phpstan only (level 5, WordPress extension, config in .phpstan.neon)
+```
+
+There is no automated test suite. Behaviour is checked manually in the DDEV WordPress install (see below).
+
+Prettier with `@prettier/plugin-php` (config `.prettierrc`, node tooling lives in `util/`) only covers `src/`, not `templates/`.
+
+## PHP versions
+
+Two PHP versions matter:
+
+- **Minimum supported** (what consumers may run): `require.php` in `composer.json`, the single source; prettier reads it via `phpVersion: composer`. Library code in `src/` and `templates/` must not use language features newer than this minimum.
+- **Development**: `.tool-versions` and `php_version` in `.ddev/config.yaml`, which move together. It may be newer than the minimum, so code that runs locally is not proof that it runs on the minimum.
+
+Don't copy version numbers into docs or configs; point to these files.
+
+## Architecture
+
+Everything is wired through WordPress filter hooks; there is no central registry object.
+
+- **`AdminPage`** registers a submenu page on `admin_menu`. Its sections are the result of `apply_filters('ghwp_filter_sections_{menuSlug}', [])` (`getSectionsHook()`). `addSection()` / `addSections()` just `add_filter` the section's `onPageSections()` callback onto that hook, so sections can also be added from anywhere with a plain `add_filter`.
+- **`DocumentationMenu`** is a preconfigured `AdminPage` (slug `ghwp-help`, under `themes.php`) with a different constructor signature. The inherited static `AdminPage::factory()` returns a plain `AdminPage`, not a `DocumentationMenu`.
+- **Sections** implement `AdminPageSectionInterface`. `AbstractAdminPageSection` provides the template mechanics: `render()` calls `load_template()` with `$args = [$page, $section]`, using `getOverridePath()` if `locate_template()` finds it in the active theme, else `getDefaultPartial()` (a file in `templates/`). Templates unpack `[$page, $section] = $args`. The page template itself (`templates/documentation-page.php`) works the same way, with `$args = [$page]` and override path `template-parts/meta/docs/documentation-page.php`.
+- **Attribute-driven sections**: consumers annotate their classes with PHP attributes and register the *class name* on a filter. The attribute is read via reflection (`Helper/AttributeReader`) only when needed.
+  - `#[ShortcodeDocumentation]` + `ShortcodeDocumentation::register()` → filter `ghwp_filter_documented_shortcodes` (`Shortcodes::HOOK_SHORTCODE_DOCS`). Read lazily by the `Shortcodes` section at render time.
+  - `#[DocumentationSection]` (repeatable) + `DocumentationSection::register()` → filter `ghwp_filter_documentation_sections` (`AdminPage::HOOK_DOC_SECTIONS`). Read **eagerly** in `AdminPage::processGenericSections()`, which turns each attribute into a `Section\Generic` instance. Classes registered after that call are missed, so registration order matters.
+  - `Generic` renders `description` as Markdown only if `markdown: true` and the optional `fastvolt/markdown` package is installed; otherwise the description is output as raw HTML.
+- **`Documentation/Traits/*`** are the deprecated pre-attribute registration path (`addDocumentation()`), kept for backwards compatibility. `util/phpstan_trait_test_dummy.php` exists only so phpstan analyses these traits (it is listed in `.phpstan.neon` paths); remove both together when the traits go.
+- Page styles can be extended through the `ghwp_filter_documentation_page_styles` filter in the page template. Default template strings are partly German (e.g. `Beschreibung`, `Beispiele`) and go through `__()` with the page's i18n namespace (default `ghwp`).
+
+Hook names, override paths and template `$args` shapes are public API that consuming themes depend on: changing them is a breaking change and needs a README migration note.
+
+## Local WordPress (DDEV)
+
+`ddev start` serves a WordPress install from `.wp/wordpress` (config in `.ddev/config.yaml`). WordPress core comes from the `johnpbloch/wordpress-core` dev dependency, installed by Composer into `.wp/wordpress`; `wp-config.php` loads the repository's `vendor/autoload.php` and falls back to DDEV's database credentials (an optional `.wp/.env` overrides them, see `.wp/.env.example`).
+
+`.wp/wordpress` is gitignored, but a few files inside it are force-tracked and form the manual test fixture:
+
+- `wp-content/plugins/demo/demo.php`: example classes using both the attributes and the deprecated traits, for shortcodes and generic sections.
+- `wp-content/themes/testomato/functions.php`: a Twenty Twenty-Five child theme that creates an `AdminPage` (Tools → "Admin Page Test") and a `DocumentationMenu` with `Shortcodes` and generic sections.
+
+New files there need `git add -f`. The help page is at `/wp-admin/themes.php?page=ghwp-help`.
+
+## Releases and commits
+
+- Commit messages follow Conventional Commits (`feat:`, `fix:`, `chore:`, `docs:`, `style:`).
+- `task release` runs release-it from `util/` (config `util/.release-it.yaml`): it must run on `main`, asks interactively for the version, bumps `util/package.json`, commits `[chore] Release v<version>`, tags, **pushes**, and opens a prefilled GitHub release in the browser. Only run it when the user asks for a release. Nothing is published to npm. Composer versions come from the git tags; `composer.json` holds no version.
