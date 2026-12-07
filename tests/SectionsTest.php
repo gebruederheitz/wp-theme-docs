@@ -10,11 +10,13 @@ use Gebruederheitz\Wordpress\AdminPage\Documentation\Attributes\ShortcodeDocumen
 use Gebruederheitz\Wordpress\AdminPage\Documentation\Section\Generic;
 use Gebruederheitz\Wordpress\AdminPage\Documentation\Section\Icons;
 use Gebruederheitz\Wordpress\AdminPage\Documentation\Section\Shortcodes;
+use Gebruederheitz\Wordpress\AdminPage\Helper\AttributeReader;
 use Gebruederheitz\Wordpress\AdminPage\Tests\Fixtures\ShortcodeWithoutParameters;
 use Gebruederheitz\Wordpress\AdminPage\Tests\Fixtures\ShortcodeWithParameters;
 use Gebruederheitz\Wordpress\AdminPage\Tests\Fixtures\StaticSection;
 use Gebruederheitz\Wordpress\AdminPage\Tests\Support\TestCase;
 use Gebruederheitz\Wordpress\AdminPage\Tests\Support\WpEnv;
+use PHPUnit\Framework\Attributes\DataProvider;
 
 class SectionsTest extends TestCase
 {
@@ -171,6 +173,38 @@ class SectionsTest extends TestCase
             $html,
         );
         $this->assertStringContainsString('<td colspan="2">--</td>', $html);
+    }
+
+    /**
+     * @return array<string, array{0: class-string}>
+     */
+    public static function documentedShortcodes(): array
+    {
+        return [
+            'with parameters' => [ShortcodeWithParameters::class],
+            'without parameters' => [ShortcodeWithoutParameters::class],
+        ];
+    }
+
+    /**
+     * @param class-string $shortcodeClass
+     */
+    #[DataProvider('documentedShortcodes')]
+    public function testShortcodeRowClosesEveryTagItOpens(
+        string $shortcodeClass,
+    ): void {
+        $doc = AttributeReader::getShortcodeDocumentation($shortcodeClass);
+        $this->assertNotNull($doc);
+
+        $html = $this->capture(fn() => (new Shortcodes())->renderRow($doc));
+
+        foreach (['tr', 'td'] as $tag) {
+            $this->assertSame(
+                preg_match_all("~<$tag\\b~", $html),
+                preg_match_all("~</$tag>~", $html),
+                "Unbalanced <$tag> in:\n$html",
+            );
+        }
     }
 
     public function testIconsSectionListsSvgPartialsRecursively(): void
