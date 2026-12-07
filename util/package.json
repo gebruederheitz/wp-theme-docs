@@ -3,9 +3,6 @@
     "version": "3.1.0",
     "description": "Utilities for the gebruederheitz/wp-theme-docs PHP composer package",
     "main": "",
-    "engines": {
-        "node": ">=16"
-    },
     "scripts": {
         "lint": "prettier -c --config ../.prettierrc ../src/",
         "release": "release-it --only-version",

@@ -41,7 +41,7 @@ tasks:
     sources:
       - package.json
       - package-lock.json
-      - .tool-versions
+      - ../.tool-versions
     generates:
       - node_modules/**/*
     cmds:

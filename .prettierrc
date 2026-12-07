@@ -2,7 +2,7 @@
     "singleQuote": true,
     "tabWidth": 4,
     "useTabs": false,
-    "phpVersion": "8.0",
+    "phpVersion": "composer",
     "plugins": ["@prettier/plugin-php"],
     "trailingCommaPHP": true
 }

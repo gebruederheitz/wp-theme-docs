@@ -481,11 +481,14 @@ Same as [with the Shortcodes section](#using-a-different-template-partial-locati
 
 ### Dependencies
 
-- PHP >= 8.0
+- [asdf tool version manager](https://asdf-vm.com) for PHP and Node.js, with
+  the versions pinned in `.tool-versions` (mirrored in `.ddev/config.yaml`)
 - optional: DDEV
 - [Composer 2.x](https://getcomposer.org)
-- [asdf tool version manager](https://asdf-vm.com) with nodeJS LTS (v24.x)
 - [go-task / Taskfiles](https://taskfile.dev)
+
+The minimum PHP version supported by the package is the `require.php`
+constraint in `composer.json`; prettier reads it from there.
 
 
 ## Migration
