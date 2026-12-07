@@ -1,1 +1,1 @@
-<svg class="facebook"></svg>
+<svg class="facebook" aria-hidden="true"></svg>

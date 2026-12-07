@@ -1,1 +1,1 @@
-<svg class="arrow-right"></svg>
+<svg class="arrow-right" aria-hidden="true"></svg>

@@ -128,14 +128,18 @@ final class WpEnv
             return $callback;
         }
 
+        // Object ids are unique among live objects, and the registry keeps
+        // every registered callback alive.
         if ($callback instanceof Closure || is_object($callback)) {
-            return spl_object_hash($callback);
+            return 'object#' . spl_object_id($callback);
         }
 
         /** @var array{0: object|string, 1: string} $callback */
         [$target, $method] = $callback;
 
-        return (is_object($target) ? spl_object_hash($target) : $target) .
+        return (is_object($target)
+            ? 'object#' . spl_object_id($target)
+            : $target) .
             '::' .
             $method;
     }
