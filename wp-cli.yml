@@ -1,0 +1,2 @@
+# WordPress core lives below the DDEV docroot (.wp); see .wp/wp-config.php.
+path: .wp/wordpress

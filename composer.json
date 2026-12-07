@@ -34,7 +34,7 @@
         }
     },
     "extra": {
-        "wordpress-content-dir": ".wp/wordpress/wp-content",
+        "wordpress-content-dir": ".wp/wp-content",
         "wordpress-install-dir": ".wp/wordpress"
     },
     "suggest": {

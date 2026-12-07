@@ -49,14 +49,17 @@ Hook names, override paths and template `$args` shapes are public API that consu
 
 ## Local WordPress (DDEV)
 
-`ddev start` serves a WordPress install from `.wp/wordpress` (config in `.ddev/config.yaml`). WordPress core comes from the `johnpbloch/wordpress-core` dev dependency, installed by Composer into `.wp/wordpress`; `wp-config.php` loads the repository's `vendor/autoload.php` and falls back to DDEV's database credentials (an optional `.wp/.env` overrides them, see `.wp/.env.example`).
+`ddev start` serves the manual test site from the docroot `.wp/` (config in `.ddev/config.yaml`), with WordPress core in a subfolder:
 
-`.wp/wordpress` is gitignored, but a few files inside it are force-tracked and form the manual test fixture:
+- `.wp/wordpress/` is WordPress core from the `johnpbloch/wordpress-core` dev dependency. It is gitignored and **owned by Composer**: every core update or reinstall deletes and recreates it, so never put anything there.
+- `.wp/wp-config.php` is found by WordPress one level above core. It loads the repository's `vendor/autoload.php`, falls back to DDEV's database credentials (an optional `.wp/.env` overrides them, see `.wp/.env.example`), and points `WP_CONTENT_DIR` at `.wp/wp-content/`. Core's bundled default themes stay available through wpstarter's `loadThemeFolder`. DDEV's own settings management is disabled so it doesn't generate a competing `wp-config.php`.
+- `.wp/index.php` is the front controller. The admin is under `/wordpress/wp-admin/`, and the help page is at `/wordpress/wp-admin/themes.php?page=ghwp-help`.
+- `wp-cli.yml` points WP-CLI at `.wp/wordpress`, so `ddev wp …` works without `--path`.
 
-- `wp-content/plugins/demo/demo.php`: example classes using both the attributes and the deprecated traits, for shortcodes and generic sections.
-- `wp-content/themes/testomato/functions.php`: a Twenty Twenty-Five child theme that creates an `AdminPage` (Tools → "Admin Page Test") and a `DocumentationMenu` with `Shortcodes` and generic sections.
+The tracked test fixture lives in `.wp/wp-content/`. Everything else there (uploads, other plugins) is gitignored.
 
-New files there need `git add -f`. The help page is at `/wp-admin/themes.php?page=ghwp-help`.
+- `plugins/demo/demo.php`: example classes using both the attributes and the deprecated traits, for shortcodes and generic sections.
+- `themes/testomato/functions.php`: a Twenty Twenty-Five child theme that creates an `AdminPage` (Tools → "Admin Page Test") and a `DocumentationMenu` with `Shortcodes` and generic sections. It runs after the demo plugin has registered its classes because WordPress loads plugins before the theme. That order is what `processGenericSections()` needs.
 
 ## Releases and commits
 

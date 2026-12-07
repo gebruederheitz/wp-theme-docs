@@ -1,11 +1,16 @@
 <?php
 
 /**
+ * This file lives outside the Composer-managed core folder (./wordpress), which
+ * is replaced on every core update. WordPress finds it one level above ABSPATH.
+ */
+
+/**
  * Composer autoload.
  */
-require_once realpath(dirname(__DIR__) . '/../vendor' . '/autoload.php');
+require_once __DIR__ . '/../vendor/autoload.php';
 
-define('WPSTARTER_PATH', dirname(__DIR__));
+define('WPSTARTER_PATH', __DIR__);
 
 /**
  * Configuration constants.
@@ -18,7 +23,9 @@ define('WPSTARTER_PATH', dirname(__DIR__));
  *
  * @var array $env All the variables stored in environment variables
  */
-$env = WCM\WPStarter\Helpers::settings(dirname(__DIR__), '.env');
+$env = is_readable(__DIR__ . '/.env')
+    ? WCM\WPStarter\Helpers::settings(__DIR__, '.env')
+    : [];
 
 global $table_prefix;
 array_walk($env, function ($value, $name) {
@@ -48,9 +55,6 @@ defined('DB_HOST') or define('DB_HOST', 'db');
 
 /** WP_HOME URL */
 defined('WP_HOME') || define('WP_HOME', 'https://wp-theme-docs.ddev.site');
-
-/** WP_SITEURL location */
-defined('WP_SITEURL') || define('WP_SITEURL', WP_HOME . '/');
 
 /** Enable debug */
 defined('WP_DEBUG') || define('WP_DEBUG', true);
@@ -160,26 +164,26 @@ if (!defined('WP_HOME')) {
 }
 
 defined('ABSPATH') or
-    define('ABSPATH', realpath(dirname(__DIR__) . '/public/wordpress'));
+    define('ABSPATH', __DIR__ . '/wordpress/');
 defined('WP_SITEURL') or
     define('WP_SITEURL', rtrim(WP_HOME, '/') . '/wordpress');
 
 /**
- * Define content constants only if needed, or network install screen will complain for no reason
+ * Plugins and themes live in ./wp-content, outside the core folder. The default
+ * themes bundled with core are registered further down (loadThemeFolder).
  */
-//$custom_content_dir =
-//    realpath(dirname(__DIR__) . '/public/wp-content') !==
-//    realpath(ABSPATH . '/wp-content');
-//if ($custom_content_dir && !defined('WP_CONTENT_DIR')) {
-//    define('WP_CONTENT_DIR', realpath(dirname(__DIR__) . '/public/wp-content'));
-//}
-//if (
-//    $custom_content_dir &&
-//    !(defined('MULTISITE') && MULTISITE) &&
-//    !defined('WP_CONTENT_URL')
-//) {
-//    define('WP_CONTENT_URL', rtrim(WP_HOME, '/') . '/wp-content');
-//}
+$custom_content_dir =
+    realpath(__DIR__ . '/wp-content') !== realpath(ABSPATH . 'wp-content');
+if ($custom_content_dir && !defined('WP_CONTENT_DIR')) {
+    define('WP_CONTENT_DIR', __DIR__ . '/wp-content');
+}
+if (
+    $custom_content_dir &&
+    !(defined('MULTISITE') && MULTISITE) &&
+    !defined('WP_CONTENT_URL')
+) {
+    define('WP_CONTENT_URL', rtrim(WP_HOME, '/') . '/wp-content');
+}
 
 /**
  * Remove theme file editing rights from all users

@@ -1,6 +1,6 @@
 name: wp-theme-docs
 type: wordpress
-docroot: .wp/wordpress
+docroot: .wp
 php_version: "8.4"
 webserver_type: nginx-fpm
 xdebug_enabled: false
@@ -13,6 +13,8 @@ use_dns_when_possible: true
 composer_version: "2"
 web_environment: []
 corepack_enable: false
+# wp-config.php is maintained in .wp/; keep DDEV from generating its own.
+disable_settings_management: true
 nodejs_version: "26"
 
 # Key features of DDEV's config.yaml:

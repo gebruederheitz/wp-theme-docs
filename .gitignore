@@ -4,3 +4,10 @@ util/node_modules/
 .task
 .env
 .wp/wordpress
+/.wp/wp-content/*
+!/.wp/wp-content/plugins/
+/.wp/wp-content/plugins/*
+!/.wp/wp-content/plugins/demo/
+!/.wp/wp-content/themes/
+/.wp/wp-content/themes/*
+!/.wp/wp-content/themes/testomato/
