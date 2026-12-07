@@ -22,8 +22,8 @@
     },
     "homepage": "https://github.com/gebruederheitz/wp-theme-docs#readme",
     "dependencies": {
-        "@prettier/plugin-php": "^0.24.0",
-        "prettier": "^3.8.1",
-        "release-it": "^19.2.4"
+        "@prettier/plugin-php": "^0.26.0",
+        "prettier": "^3.10.2",
+        "release-it": "^21.2.0"
     }
 }
