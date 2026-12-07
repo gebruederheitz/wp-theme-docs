@@ -490,6 +490,16 @@ Same as [with the Shortcodes section](#using-a-different-template-partial-locati
 The minimum PHP version supported by the package is the `require.php`
 constraint in `composer.json`; prettier reads it from there.
 
+### Tests
+
+```shell
+task test   # syntax check and PHPUnit suite
+task lint   # prettier and PHPStan
+```
+
+The suite needs no WordPress installation; `tests/Support/` stands in for the
+WordPress functions the package calls. CI runs it on every supported PHP line.
+
 
 ## Migration
 

@@ -12,13 +12,16 @@ Tooling runs through [go-task](https://taskfile.dev) (`Taskfile.yaml`). Node and
 
 ```bash
 task install    # composer install + npm install in util/
+task test       # php -l on src/, templates/, tests/, then the PHPUnit suite
 task lint       # prettier check on src/ + phpstan
 task prettier   # prettier --write on src/
 task release    # lint, then release-it (see Releases)
 composer lint   # phpstan only (level 5, WordPress extension, config in .phpstan.neon)
+vendor/bin/phpunit --filter AdminPageTest                 # one test class
+vendor/bin/phpunit --filter testRendersTheDefaultPageTemplate  # one test method
 ```
 
-There is no automated test suite. Behaviour is checked manually in the DDEV WordPress install (see below).
+CI (`.github/workflows/test.yml`) runs `task test` on every supported PHP line and `task lint` on the versions in `.tool-versions`. The DDEV WordPress install (see below) is for manual end-to-end checks.
 
 Prettier with `@prettier/plugin-php` (config `.prettierrc`, node tooling lives in `util/`) only covers `src/`, not `templates/`.
 
@@ -28,6 +31,7 @@ Two PHP versions matter:
 
 - **Minimum supported** (what consumers may run): `require.php` in `composer.json`, the single source; prettier reads it via `phpVersion: composer`. Library code in `src/` and `templates/` must not use language features newer than this minimum.
 - **Development**: `.tool-versions` and `php_version` in `.ddev/config.yaml`, which move together. It may be newer than the minimum, so code that runs locally is not proof that it runs on the minimum.
+- **Lockfile platform**: `config.platform.php` in `composer.json` matches `require.php`, so the locked dependencies install on every line in the CI matrix. Raising the minimum means changing `require.php`, `config.platform.php` and the CI `php` matrix together, then re-locking.
 
 Don't copy version numbers into docs or configs; point to these files.
 
@@ -46,6 +50,14 @@ Everything is wired through WordPress filter hooks; there is no central registry
 - Page styles can be extended through the `ghwp_filter_documentation_page_styles` filter in the page template. Default template strings are partly German (e.g. `Beschreibung`, `Beispiele`) and go through `__()` with the page's i18n namespace (default `ghwp`).
 
 Hook names, override paths and template `$args` shapes are public API that consuming themes depend on: changing them is a breaking change and needs a README migration note.
+
+## Tests
+
+PHPUnit (config `phpunit.xml.dist`) runs without a WordPress runtime. Deprecations, notices, warnings and risky tests fail the run.
+
+- `tests/Support/wp-functions.php` defines stand-ins for exactly the WordPress functions `src/` and `templates/` call. They delegate to `tests/Support/WpEnv.php`, an in-memory hook registry (`add_filter`/`apply_filters` with priorities, accepted args and WordPress's duplicate-callback behaviour) that also records calls (`WpEnv::callsTo()`) and resolves theme overrides from `WpEnv::$themeTemplates` and `WpEnv::$themeDir`. When code starts calling another WordPress function, add a stand-in there.
+- Tests extend `tests/Support/TestCase.php`, which resets `WpEnv` before each test and provides `fixture()` and `capture()` (output buffering for templates). Trigger actions with `WpEnv::doAction('admin_menu')`.
+- `tests/Fixtures/` holds attribute-annotated classes, a minimal custom section and a fake theme (`theme/`) with override templates and SVG partials.
 
 ## Local WordPress (DDEV)
 

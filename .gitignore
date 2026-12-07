@@ -11,3 +11,4 @@ util/node_modules/
 !/.wp/wp-content/themes/
 /.wp/wp-content/themes/*
 !/.wp/wp-content/themes/testomato/
+.phpunit.cache/
