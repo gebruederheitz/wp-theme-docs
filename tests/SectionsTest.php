@@ -253,11 +253,11 @@ class SectionsTest extends TestCase
             $html,
         );
         $this->assertStringContainsString(
-            '<svg class="facebook"></svg>',
+            '<svg class="facebook" aria-hidden="true"></svg>',
             $html,
         );
         $this->assertStringContainsString(
-            '<svg class="arrow-right"></svg>',
+            '<svg class="arrow-right" aria-hidden="true"></svg>',
             $html,
         );
     }
