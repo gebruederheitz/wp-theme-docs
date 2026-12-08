@@ -14,10 +14,12 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
-  # The PHP matrix, with the dependencies (and WordPress stubs) composer.lock
-  # pins. Prebuilt PHP from setup-php, so no PHP is compiled here.
+  # Every supported PHP line against the WordPress core composer.lock pins
+  # and against the minimum WordPress version this package supports: the
+  # unit suite, then the integration suite on that WordPress. Prebuilt PHP
+  # from setup-php, so no PHP is compiled here.
   test:
-    name: Test (PHP ${{ matrix.php }}${{ matrix.canary && ', canary' || '' }})
+    name: Test (PHP ${{ matrix.php }}, WordPress ${{ matrix.wordpress }}${{ matrix.canary && ', canary' || '' }})
     runs-on: ubuntu-latest
     # A canary may fail without failing the workflow.
     continue-on-error: ${{ matrix.canary }}
@@ -28,9 +30,16 @@ jobs:
         # the newest one the package supports. Raising the minimum means
         # changing require.php and config.platform.php in composer.json as well.
         php: ['8.3', '8.4', '8.5', '8.6']
+        # "locked": the version in composer.lock (Dependabot bumps it). The
+        # other entry is the minimum WordPress version stated in the README,
+        # the lowest minor that passes the strict setup on every PHP line
+        # above (see gebruederheitz/wp-test-support); change both together.
+        # While it matches the locked minor, both rows test the same.
+        wordpress: ['locked', '7.1']
         canary: [false]
         # Canaries: PHP lines not supported yet, tested early without blocking.
-        # Add one as an include entry, e.g. `- php: '8.7'` with `canary: true`.
+        # Add one as an include entry, e.g. `- php: '8.7'` with
+        # `wordpress: locked` and `canary: true`.
 
     steps:
       - name: Checkout code
@@ -46,10 +55,16 @@ jobs:
       - name: Set up go-task
         uses: go-task/setup-task@v2
 
+      # Caches vendor/, and with it the SQLite integration wp-test-support
+      # downloads into vendor/.cache/wp-test-support.
       - name: Composer Cache
         uses: gebruederheitz/actions/composer-cache@v1
 
-      - name: Run the test suite
+      - name: Use WordPress ${{ matrix.wordpress }}
+        if: matrix.wordpress != 'locked'
+        run: composer require --dev --no-interaction --update-with-all-dependencies "johnpbloch/wordpress-core:${{ matrix.wordpress }}.*"
+
+      - name: Run the test suites
         run: task test
 
   # Prettier and PHPStan on the PHP line and the Node.js version pinned in
