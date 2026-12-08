@@ -13,12 +13,12 @@
             "Gebruederheitz\\Wordpress\\AdminPage\\Tests\\": "tests/"
         }
     },
-    "repositories": [
-        {
+    "repositories": {
+        "wp-test-support-pr-branch-until-released": {
             "type": "vcs",
             "url": "https://github.com/gebruederheitz/wp-test-support"
         }
-    ],
+    },
     "authors": [
         {
             "name": "Andreas Maros",
