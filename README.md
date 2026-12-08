@@ -50,7 +50,7 @@ AdminPage::__construct(
 | title | A title displayed as `<h1>` at the top of the page, will be run through `__()`. |
 | menuLocation | Where to append the new submenu. Popular places are `themes.php` or `tools.php`. |
 | menuTitle | An alternative text for the menu entry. Defaults to `$title`. |
-| overridePath | An alternative path where consumers can put overrides templates to use instead of `template-parts/meta/docs/documentation-page.php`. |
+| overridePath | An alternative path, relative to the theme root, where consumers can put overrides templates to use instead of `template-parts/meta/docs/documentation-page.php`. |
 | i18nNamespace | The namespace used for translations for menu titles, titles and within the default templates (`__(somestring, 'ghwp')`) |
 
 ### Adding sections
@@ -113,7 +113,7 @@ class MyDocsSection extends AbstractAdminPageSection {
     }
     /* Optional: Define an override path that can be used instead of your default */
     protected function getOverridePath() : string{
-        return get_theme_file_path('template-parts/meta/overrides/feature.php');
+        return 'template-parts/meta/overrides/feature.php';
     }
     
     /* Optional: Expose public methods for your template to use */
@@ -125,6 +125,15 @@ class MyDocsSection extends AbstractAdminPageSection {
 
 The above example sets up a section with the title `Documentation for my amazing feature` 
 rendering from the template partial at the given path.
+
+> **Note**
+>
+> Override paths – for sections as well as for the page itself – are relative
+> to the theme root and resolved with WordPress' `locate_template()`, which
+> looks in the child theme first, then in the parent theme. Don't pass an
+> absolute path (e.g. the result of `get_theme_file_path()`): it will never be
+> found, and the default template is rendered instead.
+
 The template is passed the instance of `AdminPage` and the current
 section:
 
@@ -221,8 +230,8 @@ new \Gebruederheitz\Wordpress\Documentation\DocumentationMenu(null, 'Theme Docs!
 You can override the default template by creating a file in your theme's root
 directory under `template-parts/meta/docs/documentation-page.php`.
 
-Alternatively you may override this default path by supplying a second argument
-to the constructor:
+Alternatively you may override this default path by supplying a third argument
+to the constructor (relative to the theme root, like the default):
 
 ```php
 new DocumentationMenu(null, null, 'template-parts/special/docs.php');
@@ -492,6 +501,32 @@ constraint in `composer.json`; prettier reads it from there.
 
 
 ## Migration
+
+### Upcoming release (number assigned at tagging)
+
+Override paths are relative to the theme root. If your theme returns an absolute
+path from `getOverridePath()` (or passes one as `$overridePath` to the
+constructor), most likely copied from the custom section example in earlier
+versions of this README, the override was never found: the default template was
+rendered and nothing indicated the problem. This is fixed in the documentation
+only; the library behaves as before.
+
+To migrate, make the path relative to the theme root:
+
+```php
+protected function getOverridePath(): string
+{
+-    return get_theme_file_path('template-parts/meta/overrides/feature.php');
++    return 'template-parts/meta/overrides/feature.php';
+}
+```
+
+Once the path is relative, **the override takes effect for the first time**, so
+before releasing, check that the override template still works with the
+arguments it is now called with: `[$page, $section] = $args;` (the page template
+receives `[$page]`), and compare it with the current default template. If you
+would rather keep the default output, remove the override file or the
+`getOverridePath()` method.
 
 ### v2 to v3
 
