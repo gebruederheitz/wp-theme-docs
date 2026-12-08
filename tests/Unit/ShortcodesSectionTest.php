@@ -9,6 +9,7 @@ use Gebruederheitz\Wordpress\AdminPage\Documentation\Section\Shortcodes;
 use Gebruederheitz\Wordpress\AdminPage\Helper\AttributeReader;
 use Gebruederheitz\Wordpress\AdminPage\Tests\Fixtures\ShortcodeWithoutParameters;
 use Gebruederheitz\Wordpress\AdminPage\Tests\Fixtures\ShortcodeWithParameters;
+use Gebruederheitz\Wordpress\AdminPage\Tests\Fixtures\UndocumentedClass;
 use Gebruederheitz\Wordpress\AdminPage\Tests\Unit\Support\TestCase;
 
 class ShortcodesSectionTest extends TestCase
@@ -24,6 +25,19 @@ class ShortcodesSectionTest extends TestCase
         // ShortcodeWithParameters < ShortcodeWithoutParameters.
         $this->assertSame(
             ['with-parameters', 'without-parameters'],
+            array_map(fn($doc) => $doc->shortcode, $docs),
+        );
+    }
+
+    public function testSkipsRegisteredClassesWithoutTheAttribute(): void
+    {
+        ShortcodeDocumentation::register(UndocumentedClass::class);
+        ShortcodeDocumentation::register(ShortcodeWithParameters::class);
+
+        $docs = (new Shortcodes())->getDocumentedShortcodes();
+
+        $this->assertSame(
+            ['with-parameters'],
             array_map(fn($doc) => $doc->shortcode, $docs),
         );
     }
