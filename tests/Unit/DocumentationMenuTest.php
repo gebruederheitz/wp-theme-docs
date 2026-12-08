@@ -20,8 +20,8 @@ class DocumentationMenuTest extends TestCase
 
         $menu->onAdminMenu();
 
-        $this->assertContains(
-            [$menu, 'onAdminMenu'],
+        $this->assertSame(
+            [[$menu, 'onAdminMenu']],
             $this->wp->actionsFor('admin_menu'),
         );
         $this->assertSame('Help for the /ghWP theme', $menu->getTitle());

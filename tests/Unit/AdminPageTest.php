@@ -18,8 +18,8 @@ class AdminPageTest extends TestCase
     {
         $page = new AdminPage('extras');
 
-        $this->assertContains(
-            [$page, 'onAdminMenu'],
+        $this->assertSame(
+            [[$page, 'onAdminMenu']],
             $this->wp->actionsFor('admin_menu'),
         );
         $this->assertSame([], $this->wp->callsTo('addSubmenuPage'));
