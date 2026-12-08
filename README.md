@@ -497,8 +497,10 @@ task test   # syntax check and PHPUnit suite
 task lint   # prettier and PHPStan
 ```
 
-The suite needs no WordPress installation; `tests/Support/` stands in for the
-WordPress functions the package calls. CI runs it on every supported PHP line.
+The unit suite (`tests/Unit/`) needs no WordPress installation: library code
+calls WordPress only through the `Helper\WordPress` wrapper, which the tests
+replace with a recording double. Templates are not covered by it. CI runs the
+suite on every supported PHP line.
 
 
 ## Migration

@@ -39,6 +39,7 @@ Don't copy version numbers into docs or configs; point to these files.
 
 Everything is wired through WordPress filter hooks; there is no central registry object.
 
+- **WordPress calls** in `src/` go through the `Helper\WordPress` wrapper (see Tests); templates call WordPress directly.
 - **`AdminPage`** registers a submenu page on `admin_menu`. Its sections are the result of `apply_filters('ghwp_filter_sections_{menuSlug}', [])` (`getSectionsHook()`). `addSection()` / `addSections()` just `add_filter` the section's `onPageSections()` callback onto that hook, so sections can also be added from anywhere with a plain `add_filter`.
 - **`DocumentationMenu`** is a preconfigured `AdminPage` (slug `ghwp-help`, under `themes.php`) with a different constructor signature. The inherited static `AdminPage::factory()` returns a plain `AdminPage`, not a `DocumentationMenu`.
 - **Sections** implement `AdminPageSectionInterface`. `AbstractAdminPageSection` provides the template mechanics: `render()` calls `load_template()` with `$args = [$page, $section]`, using `getOverridePath()` if `locate_template()` finds it in the active theme, else `getDefaultPartial()` (a file in `templates/`). Templates unpack `[$page, $section] = $args`. The page template itself (`templates/documentation-page.php`) works the same way, with `$args = [$page]` and override path `template-parts/meta/docs/documentation-page.php`.
@@ -53,11 +54,11 @@ Hook names, override paths and template `$args` shapes are public API that consu
 
 ## Tests
 
-PHPUnit (config `phpunit.xml.dist`) runs without a WordPress runtime. Deprecations, notices, warnings and risky tests fail the run.
+PHPUnit (config `phpunit.xml.dist`), suite `unit` in `tests/Unit/`, runs without WordPress. Deprecations, notices, warnings and risky tests fail the run.
 
-- `tests/Support/wp-functions.php` defines stand-ins for exactly the WordPress functions `src/` and `templates/` call. They delegate to `tests/Support/WpEnv.php`, an in-memory hook registry (`add_filter`/`apply_filters` with priorities, accepted args and WordPress's duplicate-callback behaviour) that also records calls (`WpEnv::callsTo()`) and resolves theme overrides from `WpEnv::$themeTemplates` and `WpEnv::$themeDir`. When code starts calling another WordPress function, add a stand-in there.
-- Tests extend `tests/Support/TestCase.php`, which resets `WpEnv` before each test and provides `fixture()` and `capture()` (output buffering for templates). Trigger actions with `WpEnv::doAction('admin_menu')`.
-- `tests/Fixtures/` holds attribute-annotated classes, a minimal custom section and a fake theme (`theme/`) with override templates and SVG partials.
+- Library code in `src/` reaches WordPress only through `Helper\WordPress` (`@internal`, not public API), a shared instance (`gebruederheitz/simple-singleton`) with one method per WordPress function, each delegating 1:1 with no logic and exposing only the parameters the library passes. When `src/` needs another WordPress function or parameter, add it to the wrapper and to the double. Templates call WordPress directly and are not unit-tested.
+- `tests/Unit/Support/TestCase.php` puts a fresh `WordPressDouble` in place of the wrapper before each test (`WordPress::replaceInstance()`, `resetInstance()` afterwards) as `$this->wp`. The double records calls (`callsTo('loadTemplate')`), chains filters in registration order (value only, no priorities), returns theme templates from `$themeTemplates`, translations from `$translations` and the theme path from `$themeDir`. Actions are recorded but never run: assert the registration with `actionsFor('admin_menu')` and call the handler (`onAdminMenu()`) directly.
+- `tests/Fixtures/` holds attribute-annotated classes, a minimal custom section and a theme directory with SVG partials for the icon list.
 
 ## Local WordPress (DDEV)
 
