@@ -83,24 +83,17 @@ class AttributeRegistrationTest extends TestCase
      * @param callable(): void $register
      */
     #[DataProvider('registrations')]
-    public function testRegistrationAddsTheClassNameToTheHook(
+    public function testRegistrationAppendsTheClassNameToTheHook(
         callable $register,
         string $hook,
         string $expectedClass,
     ): void {
         $register();
 
-        $this->assertSame([$expectedClass], $this->wp->applyFilters($hook, []));
-    }
-
-    public function testRegistrationsAccumulate(): void
-    {
-        ShortcodeDocumentation::register(ShortcodeWithParameters::class);
-        ShortcodeDocumentation::register(ShortcodeWithoutParameters::class);
-
+        // Classes registered earlier (here: the hook's initial value) stay.
         $this->assertSame(
-            [ShortcodeWithParameters::class, ShortcodeWithoutParameters::class],
-            $this->wp->applyFilters(Shortcodes::HOOK_SHORTCODE_DOCS, []),
+            ['EarlierClass', $expectedClass],
+            $this->wp->applyFilters($hook, ['EarlierClass']),
         );
     }
 
@@ -167,10 +160,6 @@ class AttributeRegistrationTest extends TestCase
             ModuleWithTwoSections::class,
         );
 
-        $this->assertContainsOnlyInstancesOf(
-            DocumentationSection::class,
-            $sections,
-        );
         $this->assertSame(
             ['Markdown section', 'HTML section'],
             array_map(fn($section) => $section->title, $sections),

@@ -24,7 +24,7 @@ class ShortcodesSectionTest extends TestCase
         // ShortcodeWithParameters < ShortcodeWithoutParameters.
         $this->assertSame(
             ['with-parameters', 'without-parameters'],
-            array_map(fn($doc) => $doc?->shortcode, $docs),
+            array_map(fn($doc) => $doc->shortcode, $docs),
         );
     }
 

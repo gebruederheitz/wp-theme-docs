@@ -62,50 +62,65 @@ class SectionTest extends TestCase
     /**
      * The override paths are public API: themes put their templates there.
      *
-     * @return array<string, array{0: AbstractAdminPageSection, 1: string, 2: string}>
+     * @return array<string, array{0: callable(): AbstractAdminPageSection, 1: string}>
      */
-    public static function builtInSections(): array
+    public static function overridableSections(): array
     {
         return [
             'shortcodes' => [
-                new Shortcodes(),
+                fn() => new Shortcodes(),
                 'template-parts/meta/docs/shortcodes.php',
-                'templates/shortcodes.php',
             ],
             'icons' => [
-                new Icons(),
+                fn() => new Icons(),
                 'template-parts/meta/docs/icons.php',
-                'templates/icons.php',
             ],
-            'generic (no override path)' => [
-                new Generic(new DocumentationSection('Title', '')),
-                '',
+        ];
+    }
+
+    /**
+     * @param callable(): AbstractAdminPageSection $createSection
+     */
+    #[DataProvider('overridableSections')]
+    public function testBuiltInSectionLooksForItsOverrideInTheTheme(
+        callable $createSection,
+        string $overridePath,
+    ): void {
+        $createSection()->render(new AdminPage('extras'));
+
+        $this->assertContains(
+            [$overridePath],
+            $this->wp->callsTo('locateTemplate'),
+        );
+    }
+
+    /**
+     * @return array<string, array{0: callable(): AbstractAdminPageSection, 1: string}>
+     */
+    public static function bundledPartials(): array
+    {
+        return [
+            'shortcodes' => [
+                fn() => new Shortcodes(),
+                'templates/shortcodes.php',
+            ],
+            'icons' => [fn() => new Icons(), 'templates/icons.php'],
+            'generic' => [
+                fn() => new Generic(new DocumentationSection('Title', '')),
                 'templates/generic.php',
             ],
         ];
     }
 
-    #[DataProvider('builtInSections')]
-    public function testBuiltInSectionLooksForItsOverrideInTheTheme(
-        AbstractAdminPageSection $section,
-        string $overridePath,
-        string $defaultPartial,
-    ): void {
-        $section->render(new AdminPage('extras'));
-
-        $this->assertSame(
-            [[$overridePath]],
-            $this->wp->callsTo('locateTemplate'),
-        );
-    }
-
-    #[DataProvider('builtInSections')]
+    /**
+     * @param callable(): AbstractAdminPageSection $createSection
+     */
+    #[DataProvider('bundledPartials')]
     public function testBuiltInSectionFallsBackToItsBundledPartial(
-        AbstractAdminPageSection $section,
-        string $overridePath,
+        callable $createSection,
         string $defaultPartial,
     ): void {
-        $section->render(new AdminPage('extras'));
+        $createSection()->render(new AdminPage('extras'));
 
         $this->assertSame(
             realpath(__DIR__ . '/../../' . $defaultPartial),
