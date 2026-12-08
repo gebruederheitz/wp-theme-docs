@@ -12,7 +12,7 @@ class IconsSectionTest extends TestCase
     protected function setUp(): void
     {
         parent::setUp();
-        $this->wp->themeDir = $this->fixture('theme');
+        $this->wp->themeDir = $this->fixture('themes/ghwp-fixture-child');
     }
 
     public function testListsSvgPartialsInTheThemeAndOneLevelBelow(): void

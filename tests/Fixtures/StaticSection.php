@@ -11,8 +11,7 @@ use Gebruederheitz\Wordpress\AdminPage\AbstractAdminPageSection;
  */
 class StaticSection extends AbstractAdminPageSection
 {
-    /** Only ever passed to the WordPress double, never loaded. */
-    public const DEFAULT_PARTIAL = '/plugin/partials/static-section.php';
+    public const DEFAULT_PARTIAL = __DIR__ . '/partials/static-section.php';
 
     public function __construct(
         private string $title = 'Static section',
