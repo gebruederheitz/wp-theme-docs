@@ -5,6 +5,7 @@ namespace Gebruederheitz\Wordpress\AdminPage;
 use Gebruederheitz\Wordpress\AdminPage\Documentation\Attributes\DocumentationSection;
 use Gebruederheitz\Wordpress\AdminPage\Documentation\Section\Generic;
 use Gebruederheitz\Wordpress\AdminPage\Helper\AttributeReader;
+use Gebruederheitz\Wordpress\AdminPage\Helper\WordPress;
 use ReflectionException;
 
 class AdminPage
@@ -73,7 +74,10 @@ class AdminPage
             $this->menuLocation = $menuLocation;
         }
 
-        add_action('admin_menu', [$this, 'onAdminMenu']);
+        WordPress::getInstance()->addAction('admin_menu', [
+            $this,
+            'onAdminMenu',
+        ]);
     }
 
     public function getSectionsHook(): string
@@ -83,7 +87,10 @@ class AdminPage
 
     public function addSection(AdminPageSectionInterface $section): self
     {
-        add_filter($this->getSectionsHook(), [$section, 'onPageSections']);
+        WordPress::getInstance()->addFilter($this->getSectionsHook(), [
+            $section,
+            'onPageSections',
+        ]);
 
         return $this;
     }
@@ -95,7 +102,10 @@ class AdminPage
     {
         $hook = $this->getSectionsHook();
         foreach ($sections as $section) {
-            add_filter($hook, [$section, 'onPageSections']);
+            WordPress::getInstance()->addFilter($hook, [
+                $section,
+                'onPageSections',
+            ]);
         }
 
         return $this;
@@ -108,7 +118,10 @@ class AdminPage
 
     public function getSections(): array
     {
-        return apply_filters($this->getSectionsHook(), []);
+        return WordPress::getInstance()->applyFilters(
+            $this->getSectionsHook(),
+            [],
+        );
     }
 
     public function getTitle(): string
@@ -125,11 +138,17 @@ class AdminPage
     {
         $templatePathUsed = static::PAGE_TEMPLATE_PATH;
 
-        if ($overriddenTemplate = locate_template($this->overridePath)) {
+        if (
+            $overriddenTemplate = WordPress::getInstance()->locateTemplate(
+                $this->overridePath,
+            )
+        ) {
             $templatePathUsed = $overriddenTemplate;
         }
 
-        load_template($templatePathUsed, false, [$this]);
+        WordPress::getInstance()->loadTemplate($templatePathUsed, false, [
+            $this,
+        ]);
     }
 
     public function processGenericSections(): self
@@ -152,7 +171,10 @@ class AdminPage
      */
     private function getGenericSections(): array
     {
-        $annotatedClasses = apply_filters(self::HOOK_DOC_SECTIONS, []);
+        $annotatedClasses = WordPress::getInstance()->applyFilters(
+            self::HOOK_DOC_SECTIONS,
+            [],
+        );
 
         sort($annotatedClasses);
 
@@ -165,10 +187,11 @@ class AdminPage
 
     protected function registerSubmenu(): void
     {
-        add_submenu_page(
+        $wordPress = WordPress::getInstance();
+        $wordPress->addSubmenuPage(
             $this->menuLocation,
-            __($this->menuTitle, $this->i18nNamespace),
-            __($this->menuTitle, $this->i18nNamespace),
+            $wordPress->translate($this->menuTitle, $this->i18nNamespace),
+            $wordPress->translate($this->menuTitle, $this->i18nNamespace),
             'edit_posts',
             $this->menuSlug,
             [$this, 'renderSubmenu'],

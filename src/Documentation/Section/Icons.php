@@ -4,8 +4,7 @@ namespace Gebruederheitz\Wordpress\AdminPage\Documentation\Section;
 
 use Gebruederheitz\Wordpress\AdminPage\AdminPageSectionInterface;
 use Gebruederheitz\Wordpress\AdminPage\AbstractAdminPageSection;
-
-use function get_theme_file_path;
+use Gebruederheitz\Wordpress\AdminPage\Helper\WordPress;
 
 class Icons extends AbstractAdminPageSection implements
     AdminPageSectionInterface
@@ -43,7 +42,8 @@ class Icons extends AbstractAdminPageSection implements
 
     public function getIconList(): array
     {
-        $iconDir = get_theme_file_path() . $this->iconsPath;
+        $iconDir =
+            WordPress::getInstance()->getThemeFilePath() . $this->iconsPath;
         $icons = glob($iconDir . '{**/*.php,*.php}', GLOB_BRACE);
 
         $escapedIconDir = preg_quote($iconDir, '/');

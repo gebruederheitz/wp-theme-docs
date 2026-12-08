@@ -6,9 +6,7 @@ use Gebruederheitz\Wordpress\AdminPage\Documentation\Attributes\ShortcodeDocumen
 use Gebruederheitz\Wordpress\AdminPage\AdminPageSectionInterface;
 use Gebruederheitz\Wordpress\AdminPage\Helper\AttributeReader;
 use Gebruederheitz\Wordpress\AdminPage\AbstractAdminPageSection;
-
-use function apply_filters;
-use function load_template;
+use Gebruederheitz\Wordpress\AdminPage\Helper\WordPress;
 
 class Shortcodes extends AbstractAdminPageSection implements
     AdminPageSectionInterface
@@ -44,7 +42,7 @@ class Shortcodes extends AbstractAdminPageSection implements
 
     public function getDocumentedShortcodes(): array
     {
-        $annotatedShortcodeClasses = apply_filters(
+        $annotatedShortcodeClasses = WordPress::getInstance()->applyFilters(
             self::HOOK_SHORTCODE_DOCS,
             [],
         );
@@ -58,7 +56,7 @@ class Shortcodes extends AbstractAdminPageSection implements
 
     public function renderRow(ShortcodeDocumentation $doc): void
     {
-        load_template(
+        WordPress::getInstance()->loadTemplate(
             __DIR__ . '/../../../templates/shortcode-table-row.php',
             false,
             [$doc],

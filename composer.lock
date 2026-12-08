@@ -4,28 +4,28 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "28f16d0103a9f278425950160fa3202e",
+    "content-hash": "06aeabbf9d0980d1b2496e39add2ac57",
     "packages": [
         {
             "name": "gebruederheitz/simple-singleton",
-            "version": "v1.0.1",
+            "version": "v2.0.0",
             "source": {
                 "type": "git",
                 "url": "https://github.com/gebruederheitz/simple-singleton.git",
-                "reference": "7633cdbe54ddfb7c551b637e490b0c034681629a"
+                "reference": "06130dfa6d3cf4b1b98794870a3384839cf2acf9"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/gebruederheitz/simple-singleton/zipball/7633cdbe54ddfb7c551b637e490b0c034681629a",
-                "reference": "7633cdbe54ddfb7c551b637e490b0c034681629a",
+                "url": "https://api.github.com/repos/gebruederheitz/simple-singleton/zipball/06130dfa6d3cf4b1b98794870a3384839cf2acf9",
+                "reference": "06130dfa6d3cf4b1b98794870a3384839cf2acf9",
                 "shasum": ""
             },
             "require": {
-                "php": ">=7.3"
+                "php": ">=8.3"
             },
             "require-dev": {
-                "phpstan/phpstan": "^1.4",
-                "szepeviktor/phpstan-wordpress": "^1.0"
+                "phpstan/phpstan": "^2.4",
+                "phpunit/phpunit": "^12.5"
             },
             "type": "library",
             "autoload": {
@@ -46,9 +46,9 @@
             "description": "A simple implementation of a singleton as an extensible abstract class or as a trait.",
             "support": {
                 "issues": "https://github.com/gebruederheitz/simple-singleton/issues",
-                "source": "https://github.com/gebruederheitz/simple-singleton/tree/v1.0.1"
+                "source": "https://github.com/gebruederheitz/simple-singleton/tree/v2.0.0"
             },
-            "time": "2022-02-08T19:07:25+00:00"
+            "time": "2026-12-08T22:12:21+00:00"
         }
     ],
     "packages-dev": [
