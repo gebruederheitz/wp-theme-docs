@@ -45,6 +45,22 @@ class GenericSectionTest extends TestCase
         );
     }
 
+    public function testSanitisesHtmlInMarkdownDescriptions(): void
+    {
+        $section = new Generic(
+            new DocumentationSection(
+                'Title',
+                '**bold** <script>alert(1)</script>',
+                markdown: true,
+            ),
+        );
+
+        $content = $section->renderContent();
+
+        $this->assertStringContainsString('<strong>bold</strong>', $content);
+        $this->assertStringNotContainsString('<script>', $content);
+    }
+
     public function testEmptyDescriptionRendersNothing(): void
     {
         $section = new Generic(

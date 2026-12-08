@@ -15,6 +15,7 @@ class DocumentationMenuTest extends TestCase
 {
     public function testIsTheThemeHelpPageUnderAppearance(): void
     {
+        $this->wp->translations['ghwp']['Theme-Help'] = 'Theme-Hilfe';
         $menu = new DocumentationMenu();
 
         $menu->onAdminMenu();
@@ -32,18 +33,14 @@ class DocumentationMenuTest extends TestCase
             [
                 [
                     'themes.php',
-                    'Theme-Help',
-                    'Theme-Help',
+                    'Theme-Hilfe',
+                    'Theme-Hilfe',
                     'edit_posts',
                     'ghwp-help',
                     [$menu, 'renderSubmenu'],
                 ],
             ],
             $this->wp->callsTo('addSubmenuPage'),
-        );
-        $this->assertContains(
-            ['Theme-Help', 'ghwp'],
-            $this->wp->callsTo('translate'),
         );
     }
 
