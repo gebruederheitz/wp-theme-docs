@@ -13,8 +13,8 @@ Tooling runs through [go-task](https://taskfile.dev) (`Taskfile.yaml`). Node and
 ```bash
 task install    # composer install + npm install in util/
 task test       # php -l on src/, templates/, tests/, then the PHPUnit suite
-task lint       # prettier check on src/ + phpstan
-task prettier   # prettier --write on src/
+task lint       # prettier check on src/ and tests/ + phpstan
+task prettier   # prettier --write on src/ and tests/
 task release    # lint, then release-it (see Releases)
 composer lint   # phpstan only (level 5, WordPress extension, config in .phpstan.neon)
 vendor/bin/phpunit --filter AdminPageTest                 # one test class
@@ -23,7 +23,7 @@ vendor/bin/phpunit --filter testRendersTheDefaultPageTemplate  # one test method
 
 CI (`.github/workflows/test.yml`) runs `task test` on every supported PHP line and `task lint` on the versions in `.tool-versions`. The DDEV WordPress install (see below) is for manual end-to-end checks.
 
-Prettier with `@prettier/plugin-php` (config `.prettierrc`, node tooling lives in `util/`) only covers `src/`, not `templates/`.
+Prettier with `@prettier/plugin-php` (config `.prettierrc`, node tooling lives in `util/`) covers `src/` and `tests/`, not `templates/`. PHPStan (`.phpstan.neon`) analyses `src/` and `tests/`.
 
 ## PHP versions
 

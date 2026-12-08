@@ -18,13 +18,6 @@ tasks:
   test:
     desc: Syntax-check and run the PHPUnit test suite on the PHP in use (CI runs it on every supported PHP line)
     deps: [install:php]
-    sources:
-      - src/**/*.php
-      - templates/**/*.php
-      - tests/**/*.php
-      - phpunit.xml.dist
-      - composer.lock
-      - .tool-versions
     cmds:
       - php --version | head -n 1
       # phpunit only loads what the tests use, so lint every file as well;
@@ -39,10 +32,10 @@ tasks:
       - composer test
 
   prettier:
-    desc: Make prettier process and fix all files in src/
+    desc: Make prettier process and fix all files in src/ and tests/
     dir: util
     deps: [install]
-    cmd: npx prettier -w ../src
+    cmd: npx prettier -w ../src ../tests
 
   release:
     desc: Create a tagged release to publish a new version of the package
