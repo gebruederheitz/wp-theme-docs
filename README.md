@@ -501,7 +501,16 @@ constraint in `composer.json`; prettier reads it from there.
 
 ## Migration
 
-### Override paths must be relative to the theme root
+### v3 to v4
+
+#### 1. PHP 8.3 or newer
+
+The package now requires a newer PHP version than v3 did; the constraint is the
+`require.php` entry in `composer.json`. Projects running an older PHP can't
+install v4: Composer keeps them on the latest v3 release. Upgrade PHP first,
+then the package.
+
+#### 2. Override paths must be relative to the theme root
 
 Override paths are relative to the theme root. If your theme returns an absolute
 path from `getOverridePath()` (or passes one as `$overridePath` to the
