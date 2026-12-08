@@ -71,12 +71,11 @@ class AdminMenuTest extends TestCase
     }
 
     /**
-     * DocumentationMenu adds its admin_menu callback a second time after the
-     * AdminPage constructor has added it. WordPress keys callbacks by object
-     * and method, so the second registration replaces the first and the page
-     * is added and rendered once.
+     * DocumentationMenu inherits AdminPage's admin_menu callback (and used to
+     * add it a second time, #11). WordPress keys callbacks by object and
+     * method, so it is stored once and the page is added and rendered once.
      */
-    public function testDocumentationMenuIsAddedOnceAlthoughItHooksInTwice(): void
+    public function testDocumentationMenuIsAddedAndRenderedOnce(): void
     {
         $menu = $this->themeHelpPage();
         $callbacks = array_filter(
