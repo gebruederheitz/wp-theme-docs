@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "06aeabbf9d0980d1b2496e39add2ac57",
+    "content-hash": "be6f57d1315c029137d1fa3a32ce7c06",
     "packages": [
         {
             "name": "gebruederheitz/simple-singleton",
@@ -109,6 +109,77 @@
                 "source": "https://github.com/fastvolt/markdown/tree/v0.2.5"
             },
             "time": "2025-11-11T22:50:44+00:00"
+        },
+        {
+            "name": "gebruederheitz/wp-test-support",
+            "version": "dev-feat/first-version",
+            "source": {
+                "type": "git",
+                "url": "https://github.com/gebruederheitz/wp-test-support.git",
+                "reference": "31a2266c798800a4694368a9a31b98ada74b8326"
+            },
+            "dist": {
+                "type": "zip",
+                "url": "https://api.github.com/repos/gebruederheitz/wp-test-support/zipball/31a2266c798800a4694368a9a31b98ada74b8326",
+                "reference": "31a2266c798800a4694368a9a31b98ada74b8326",
+                "shasum": ""
+            },
+            "require": {
+                "composer-runtime-api": "^2.2",
+                "ext-openssl": "*",
+                "ext-pdo_sqlite": "*",
+                "ext-zip": "*",
+                "php": ">=8.3",
+                "phpunit/phpunit": "^12.0"
+            },
+            "require-dev": {
+                "johnpbloch/wordpress-core": "7.1.*@stable",
+                "phpstan/phpstan": "^2.3.7",
+                "szepeviktor/phpstan-wordpress": "^v2.0.4"
+            },
+            "suggest": {
+                "johnpbloch/wordpress-core": "The WordPress core the tests boot; found automatically when installed."
+            },
+            "type": "library",
+            "autoload": {
+                "psr-4": {
+                    "Gebruederheitz\\WpTestSupport\\": "src/"
+                }
+            },
+            "autoload-dev": {
+                "psr-4": {
+                    "Gebruederheitz\\WpTestSupport\\Tests\\": "tests/"
+                }
+            },
+            "scripts": {
+                "lint": [
+                    "phpstan analyse -c .phpstan.neon --memory-limit=2G"
+                ],
+                "test": [
+                    "phpunit"
+                ]
+            },
+            "license": [
+                "Unlicense"
+            ],
+            "authors": [
+                {
+                    "name": "/gebrüderheitz",
+                    "email": "kontakt@gebruederheitz.de"
+                }
+            ],
+            "description": "Run PHPUnit integration tests against real WordPress, in-process, on SQLite.",
+            "keywords": [
+                "phpunit",
+                "sqlite",
+                "testing",
+                "wordpress"
+            ],
+            "support": {
+                "source": "https://github.com/gebruederheitz/wp-test-support/tree/feat/first-version",
+                "issues": "https://github.com/gebruederheitz/wp-test-support/issues"
+            },
+            "time": "2026-12-08T23:12:06+00:00"
         },
         {
             "name": "johnpbloch/wordpress",
@@ -2409,6 +2480,7 @@
     "aliases": [],
     "minimum-stability": "stable",
     "stability-flags": {
+        "gebruederheitz/wp-test-support": 20,
         "johnpbloch/wordpress-core": 0
     },
     "prefer-stable": false,

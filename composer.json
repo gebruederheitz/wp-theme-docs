@@ -13,6 +13,12 @@
             "Gebruederheitz\\Wordpress\\AdminPage\\Tests\\": "tests/"
         }
     },
+    "repositories": [
+        {
+            "type": "vcs",
+            "url": "https://github.com/gebruederheitz/wp-test-support"
+        }
+    ],
     "authors": [
         {
             "name": "Andreas Maros",
@@ -29,11 +35,17 @@
         "wecodemore/wpstarter": "~2.0",
         "johnpbloch/wordpress-core": "7.1.*@stable",
         "fastvolt/markdown": "^0.2.5",
-        "phpunit/phpunit": "^12.0"
+        "phpunit/phpunit": "^12.0",
+        "gebruederheitz/wp-test-support": "dev-feat/first-version"
     },
     "scripts": {
         "lint": "phpstan analyse -c .phpstan.neon --memory-limit=2G",
-        "test": "phpunit"
+        "test": [
+            "@test:unit",
+            "@test:integration"
+        ],
+        "test:unit": "phpunit --testsuite unit",
+        "test:integration": "phpunit --testsuite integration"
     },
     "config": {
         "allow-plugins": {

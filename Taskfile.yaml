@@ -16,12 +16,12 @@ tasks:
     cmd: npm run lint
 
   test:
-    desc: Syntax-check and run the PHPUnit test suite on the PHP in use (CI runs it on every supported PHP line)
+    desc: Syntax-check, then run the unit and the integration suite, each in its own PHPUnit process, on the PHP in use (CI runs them on every supported PHP line)
     deps: [install:php]
     sources:
       - src/**/*.php
       - templates/**/*.php
-      - tests/**/*.php
+      - tests/**/*
       - phpunit.xml.dist
       - composer.lock
       - .tool-versions
@@ -36,6 +36,7 @@ tasks:
           echo "$errors" >&2
           exit 1
         fi
+      # The unit suite, then the integration suite against real WordPress.
       - composer test
 
   prettier:

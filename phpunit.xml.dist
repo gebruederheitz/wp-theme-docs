@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <phpunit xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
          xsi:noNamespaceSchemaLocation="vendor/phpunit/phpunit/phpunit.xsd"
-         bootstrap="vendor/autoload.php"
+         bootstrap="tests/bootstrap.php"
          cacheDirectory=".phpunit.cache"
          colors="true"
          failOnDeprecation="true"
@@ -14,9 +14,16 @@
          displayDetailsOnTestsThatTriggerNotices="true"
          displayDetailsOnTestsThatTriggerWarnings="true"
 >
+    <!-- Run each suite in its own process (composer test does): once the
+         integration suite has loaded WordPress, it stays loaded. -->
     <testsuites>
+        <!-- No WordPress: the library against a double of its wrapper. -->
         <testsuite name="unit">
             <directory>tests/Unit</directory>
+        </testsuite>
+        <!-- Real WordPress on SQLite, through gebruederheitz/wp-test-support. -->
+        <testsuite name="integration">
+            <directory>tests/Integration</directory>
         </testsuite>
     </testsuites>
     <!-- Deprecations count as first-party (and fail the run) when triggered
