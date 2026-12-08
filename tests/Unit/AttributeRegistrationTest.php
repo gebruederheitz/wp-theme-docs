@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace Gebruederheitz\Wordpress\AdminPage\Tests;
+namespace Gebruederheitz\Wordpress\AdminPage\Tests\Unit;
 
 use Gebruederheitz\Wordpress\AdminPage\AdminPage;
 use Gebruederheitz\Wordpress\AdminPage\Documentation\Attributes\DocumentationSection;
@@ -15,7 +15,7 @@ use Gebruederheitz\Wordpress\AdminPage\Tests\Fixtures\ModuleWithTwoSections;
 use Gebruederheitz\Wordpress\AdminPage\Tests\Fixtures\ShortcodeWithoutParameters;
 use Gebruederheitz\Wordpress\AdminPage\Tests\Fixtures\ShortcodeWithParameters;
 use Gebruederheitz\Wordpress\AdminPage\Tests\Fixtures\UndocumentedClass;
-use Gebruederheitz\Wordpress\AdminPage\Tests\Support\TestCase;
+use Gebruederheitz\Wordpress\AdminPage\Tests\Unit\Support\TestCase;
 use PHPUnit\Framework\Attributes\DataProvider;
 
 class AttributeRegistrationTest extends TestCase
@@ -90,7 +90,7 @@ class AttributeRegistrationTest extends TestCase
     ): void {
         $register();
 
-        $this->assertSame([$expectedClass], apply_filters($hook, []));
+        $this->assertSame([$expectedClass], $this->wp->applyFilters($hook, []));
     }
 
     public function testRegistrationsAccumulate(): void
@@ -100,7 +100,7 @@ class AttributeRegistrationTest extends TestCase
 
         $this->assertSame(
             [ShortcodeWithParameters::class, ShortcodeWithoutParameters::class],
-            apply_filters(Shortcodes::HOOK_SHORTCODE_DOCS, []),
+            $this->wp->applyFilters(Shortcodes::HOOK_SHORTCODE_DOCS, []),
         );
     }
 

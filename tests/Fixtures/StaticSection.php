@@ -11,6 +11,9 @@ use Gebruederheitz\Wordpress\AdminPage\AbstractAdminPageSection;
  */
 class StaticSection extends AbstractAdminPageSection
 {
+    /** Only ever passed to the WordPress double, never loaded. */
+    public const DEFAULT_PARTIAL = '/plugin/partials/static-section.php';
+
     public function __construct(
         private string $title = 'Static section',
         private string $overridePath = '',
@@ -23,7 +26,7 @@ class StaticSection extends AbstractAdminPageSection
 
     protected function getDefaultPartial(): string
     {
-        return __DIR__ . '/partials/static-section.php';
+        return self::DEFAULT_PARTIAL;
     }
 
     protected function getOverridePath(): string

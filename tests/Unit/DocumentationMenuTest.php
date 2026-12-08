@@ -2,23 +2,27 @@
 
 declare(strict_types=1);
 
-namespace Gebruederheitz\Wordpress\AdminPage\Tests;
+namespace Gebruederheitz\Wordpress\AdminPage\Tests\Unit;
 
 use Gebruederheitz\Wordpress\AdminPage\Documentation\Attributes\DocumentationSection;
 use Gebruederheitz\Wordpress\AdminPage\Documentation\DocumentationMenu;
 use Gebruederheitz\Wordpress\AdminPage\Documentation\Section\Generic;
 use Gebruederheitz\Wordpress\AdminPage\Tests\Fixtures\ModuleWithOneSection;
 use Gebruederheitz\Wordpress\AdminPage\Tests\Fixtures\StaticSection;
-use Gebruederheitz\Wordpress\AdminPage\Tests\Support\TestCase;
-use Gebruederheitz\Wordpress\AdminPage\Tests\Support\WpEnv;
+use Gebruederheitz\Wordpress\AdminPage\Tests\Unit\Support\TestCase;
 
 class DocumentationMenuTest extends TestCase
 {
     public function testIsTheThemeHelpPageUnderAppearance(): void
     {
         $menu = new DocumentationMenu();
-        WpEnv::doAction('admin_menu');
 
+        $menu->onAdminMenu();
+
+        $this->assertContains(
+            [$menu, 'onAdminMenu'],
+            $this->wp->actionsFor('admin_menu'),
+        );
         $this->assertSame('Help for the /ghWP theme', $menu->getTitle());
         $this->assertSame(
             'ghwp_filter_sections_ghwp-help',
@@ -35,7 +39,11 @@ class DocumentationMenuTest extends TestCase
                     [$menu, 'renderSubmenu'],
                 ],
             ],
-            WpEnv::callsTo('add_submenu_page'),
+            $this->wp->callsTo('addSubmenuPage'),
+        );
+        $this->assertContains(
+            ['Theme-Help', 'ghwp'],
+            $this->wp->callsTo('translate'),
         );
     }
 
@@ -49,21 +57,37 @@ class DocumentationMenuTest extends TestCase
         $this->assertSame([$section], $menu->getSections());
     }
 
-    public function testProcessesGenericSectionsOnlyWhenAsked(): void
+    public function testOverridePathArgumentReplacesTheDefaultOverridePath(): void
+    {
+        $this->wp->themeTemplates['custom/help.php'] = '/theme/custom/help.php';
+        $menu = new DocumentationMenu(overridePath: 'custom/help.php');
+
+        $menu->renderSubmenu();
+
+        $this->assertSame(
+            [['/theme/custom/help.php', false, [$menu]]],
+            $this->wp->callsTo('loadTemplate'),
+        );
+    }
+
+    public function testDoesNotProcessGenericSectionsByDefault(): void
     {
         DocumentationSection::register(ModuleWithOneSection::class);
 
-        $without = new DocumentationMenu();
-        $this->assertSame([], $without->getSections());
+        $menu = new DocumentationMenu();
 
-        WpEnv::reset();
+        $this->assertSame([], $menu->getSections());
+    }
+
+    public function testProcessesGenericSectionsWhenAsked(): void
+    {
         DocumentationSection::register(ModuleWithOneSection::class);
 
-        $with = new DocumentationMenu(processGenericSections: true);
-        $this->assertContainsOnlyInstancesOf(
-            Generic::class,
-            $with->getSections(),
-        );
-        $this->assertCount(1, $with->getSections());
+        $menu = new DocumentationMenu(processGenericSections: true);
+
+        $sections = $menu->getSections();
+        $this->assertCount(1, $sections);
+        $this->assertContainsOnlyInstancesOf(Generic::class, $sections);
+        $this->assertSame('Another module', $sections[0]->getTitle());
     }
 }
