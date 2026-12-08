@@ -12,16 +12,17 @@ Tooling runs through [go-task](https://taskfile.dev) (`Taskfile.yaml`). Node and
 
 ```bash
 task install    # composer install + npm install in util/
-task test       # php -l on src/, templates/, tests/, then the PHPUnit suite
+task test       # php -l on src/, templates/, tests/, then the unit and the integration suite
 task lint       # prettier check on src/ + phpstan
 task prettier   # prettier --write on src/
 task release    # lint, then release-it (see Releases)
 composer lint   # phpstan only (level 5, WordPress extension, config in .phpstan.neon)
+vendor/bin/phpunit --testsuite integration               # one suite (never both in one process)
 vendor/bin/phpunit --filter AdminPageTest                 # one test class
 vendor/bin/phpunit --filter testRendersTheDefaultPageTemplate  # one test method
 ```
 
-CI (`.github/workflows/test.yml`) runs `task test` on every supported PHP line and `task lint` on the versions in `.tool-versions`. The DDEV WordPress install (see below) is for manual end-to-end checks.
+CI (`.github/workflows/test.yml`) runs `task test` on every supported PHP line, each against the locked WordPress and the minimum WordPress version (the `wordpress` matrix entry, stated in the README; change both together), and `task lint` on the versions in `.tool-versions`. The DDEV WordPress install (see below) is for manual end-to-end checks.
 
 Prettier with `@prettier/plugin-php` (config `.prettierrc`, node tooling lives in `util/`) only covers `src/`, not `templates/`.
 
@@ -54,11 +55,13 @@ Hook names, override paths and template `$args` shapes are public API that consu
 
 ## Tests
 
-PHPUnit (config `phpunit.xml.dist`), suite `unit` in `tests/Unit/`, runs without WordPress. Deprecations, notices, warnings and risky tests fail the run.
+PHPUnit (config `phpunit.xml.dist`, bootstrap `tests/bootstrap.php`) with two suites, which `composer test` runs in separate processes: once WordPress is loaded it stays loaded. Deprecations, notices, warnings and risky tests fail the run.
 
-- Library code in `src/` reaches WordPress only through `Helper\WordPress` (`@internal`, not public API), a shared instance (`gebruederheitz/simple-singleton`) with one method per WordPress function, each delegating 1:1 with no logic and exposing only the parameters the library passes. When `src/` needs another WordPress function or parameter, add it to the wrapper and to the double. Templates call WordPress directly and are not unit-tested.
-- `tests/Unit/Support/TestCase.php` puts a fresh `WordPressDouble` in place of the wrapper before each test (`WordPress::replaceInstance()`, `resetInstance()` afterwards) as `$this->wp`. The double records calls (`callsTo('loadTemplate')`), chains filters in registration order (value only, no priorities), returns theme templates from `$themeTemplates`, translations from `$translations` and the theme path from `$themeDir`. Actions are recorded but never run: assert the registration with `actionsFor('admin_menu')` and call the handler (`onAdminMenu()`) directly.
-- `tests/Fixtures/` holds attribute-annotated classes, a minimal custom section and a theme directory with SVG partials for the icon list.
+- Library code in `src/` reaches WordPress only through `Helper\WordPress` (`@internal`, not public API), a shared instance (`gebruederheitz/simple-singleton`) with one method per WordPress function, each delegating 1:1 with no logic and exposing only the parameters the library passes. When `src/` needs another WordPress function or parameter, add it to the wrapper and to the double.
+- **`unit`** (`tests/Unit/`) runs without WordPress. `tests/Unit/Support/TestCase.php` puts a fresh `WordPressDouble` in place of the wrapper before each test (`WordPress::replaceInstance()`, `resetInstance()` afterwards) as `$this->wp`. The double records calls (`callsTo('loadTemplate')`), chains filters in registration order (value only, no priorities), returns theme templates from `$themeTemplates`, translations from `$translations` and the theme path from `$themeDir`. Actions are recorded but never run: assert the registration with `actionsFor('admin_menu')` and call the handler (`onAdminMenu()`) directly.
+- **`integration`** (`tests/Integration/`) runs against real WordPress through `gebruederheitz/wp-test-support`: the locked `johnpbloch/wordpress-core`, loaded in-process on a temporary SQLite database by the first test, with the **real** wrapper (never replace it here). Tests extend `tests/Integration/Support/TestCase.php`; wp-test-support restores hooks, the admin menu, the current user and the database after each test. Test only what the double can't show (admin menu, rendered templates, `locate_template()`, hook timing); don't repeat unit assertions. `tests/bootstrap.php` configures WordPress (aliasing wp-test-support's `WordPress` class, which clashes with the wrapper's name) and loads nothing.
+- `tests/Fixtures/` is shared by both suites: attribute-annotated classes and a minimal custom section (`StaticSection`, with a real default partial in `partials/`); `themes/ghwp-fixture-child` (active for the whole run, holds the SVG partials and builds the help page in `functions.php`) and its parent `themes/ghwp-fixture-parent`, with template overrides in the child only, the parent only and both; `plugins/ghwp-fixture` registers documented classes when it loads and on `init`. Anything the theme or plugin registers during the boot is present in every integration test, and the theme can't be switched within a run.
+- wp-test-support is required from its pull request branch through a `vcs` repository in `composer.json` until it is released; then require the release and drop the repository entry.
 
 ## Local WordPress (DDEV)
 

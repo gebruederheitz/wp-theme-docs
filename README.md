@@ -13,6 +13,10 @@ via composer:
 
 Make sure you have Composer autoload or an alternative class loader present.
 
+Requires WordPress 7.1 or later, the oldest version the tests run against
+(see [Tests](#tests)), and the PHP version in `require.php` of
+`composer.json`.
+
 ## Usage
 
 ```php
@@ -493,14 +497,26 @@ constraint in `composer.json`; prettier reads it from there.
 ### Tests
 
 ```shell
-task test   # syntax check and PHPUnit suite
+task test   # syntax check, unit suite, integration suite
 task lint   # prettier and PHPStan
 ```
 
-The unit suite (`tests/Unit/`) needs no WordPress installation: library code
-calls WordPress only through the `Helper\WordPress` wrapper, which the tests
-replace with a recording double. Templates are not covered by it. CI runs the
-suite on every supported PHP line.
+Two PHPUnit suites, run one after the other in separate processes:
+
+- **unit** (`tests/Unit/`) needs no WordPress: library code calls WordPress
+  only through the `Helper\WordPress` wrapper, which the tests replace with a
+  recording double.
+- **integration** (`tests/Integration/`) runs the same features against real
+  WordPress, through
+  [gebruederheitz/wp-test-support](https://github.com/gebruederheitz/wp-test-support):
+  the WordPress core from `composer.lock`, loaded in the test process on a
+  temporary SQLite database, with a fixture theme and plugin from
+  `tests/Fixtures/`. It covers what the double can't: the admin menu,
+  template rendering and theme overrides. No database server, DDEV or Docker
+  is needed; the first run downloads the SQLite integration.
+
+CI runs both suites on every supported PHP line, against the WordPress in
+`composer.lock` and against the minimum WordPress version above.
 
 
 ## Migration
