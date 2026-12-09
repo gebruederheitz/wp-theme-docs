@@ -49,7 +49,10 @@
         "wp-plugin/sqlite-database-integration": "^3.2"
     },
     "conflict": {
-        "johnpbloch/wordpress-core": "<6.4"
+        "johnpbloch/wordpress-core": "<6.4",
+        "roots/wordpress": "<6.4",
+        "roots/wordpress-full": "<6.4",
+        "roots/wordpress-no-content": "<6.4"
     },
     "scripts": {
         "lint": "phpstan analyse -c .phpstan.neon --memory-limit=2G",
