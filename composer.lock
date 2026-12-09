@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "bd49c8f7b4efa2b89d7efce6993c1f90",
+    "content-hash": "e813f89efe026ec83b793a1418263083",
     "packages": [
         {
             "name": "gebruederheitz/simple-singleton",
@@ -258,16 +258,16 @@
         },
         {
             "name": "gebruederheitz/wp-test-support",
-            "version": "dev-main",
+            "version": "1.0.0",
             "source": {
                 "type": "git",
                 "url": "https://github.com/gebruederheitz/wp-test-support.git",
-                "reference": "9575c2c3cf814b97ecc2179ff506f042e9a84f3e"
+                "reference": "c8e888482a3899e44f36a9ee1105bb2ee9748ec3"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/gebruederheitz/wp-test-support/zipball/9575c2c3cf814b97ecc2179ff506f042e9a84f3e",
-                "reference": "9575c2c3cf814b97ecc2179ff506f042e9a84f3e",
+                "url": "https://api.github.com/repos/gebruederheitz/wp-test-support/zipball/c8e888482a3899e44f36a9ee1105bb2ee9748ec3",
+                "reference": "c8e888482a3899e44f36a9ee1105bb2ee9748ec3",
                 "shasum": ""
             },
             "require": {
@@ -278,11 +278,12 @@
             },
             "conflict": {
                 "composer/installers": "<1.9",
+                "johnpbloch/wordpress-core": "<6.4",
                 "wp-plugin/sqlite-database-integration": "<3.1",
                 "wpackagist-plugin/sqlite-database-integration": "<3.1"
             },
             "require-dev": {
-                "johnpbloch/wordpress-core": "7.1.*@stable",
+                "johnpbloch/wordpress-core": ">=6.4",
                 "phpstan/phpstan": "^2.3.7",
                 "phpstan/phpstan-deprecation-rules": "^2.0",
                 "szepeviktor/phpstan-wordpress": "^v2.0.4",
@@ -293,7 +294,6 @@
                 "wp-plugin/sqlite-database-integration": "The SQLite integration the tests run WordPress on (from repo.wp-packages.org); found automatically when installed. This or the WPackagist package is required.",
                 "wpackagist-plugin/sqlite-database-integration": "The same plugin from WPackagist."
             },
-            "default-branch": true,
             "type": "library",
             "extra": {
                 "installer-paths": {
@@ -307,19 +307,7 @@
                     "Gebruederheitz\\WpTestSupport\\": "src/"
                 }
             },
-            "autoload-dev": {
-                "psr-4": {
-                    "Gebruederheitz\\WpTestSupport\\Tests\\": "tests/"
-                }
-            },
-            "scripts": {
-                "lint": [
-                    "phpstan analyse -c .phpstan.neon --memory-limit=2G"
-                ],
-                "test": [
-                    "phpunit"
-                ]
-            },
+            "notification-url": "https://packagist.org/downloads/",
             "license": [
                 "MIT"
             ],
@@ -336,7 +324,11 @@
                 "testing",
                 "wordpress"
             ],
-            "time": "2026-12-09T17:36:59+00:00"
+            "support": {
+                "issues": "https://github.com/gebruederheitz/wp-test-support/issues",
+                "source": "https://github.com/gebruederheitz/wp-test-support/tree/1.0.0"
+            },
+            "time": "2026-12-09T20:07:56+00:00"
         },
         {
             "name": "johnpbloch/wordpress",
@@ -2717,9 +2709,7 @@
     ],
     "aliases": [],
     "minimum-stability": "stable",
-    "stability-flags": {
-        "gebruederheitz/wp-test-support": 20
-    },
+    "stability-flags": {},
     "prefer-stable": false,
     "prefer-lowest": false,
     "platform": {
