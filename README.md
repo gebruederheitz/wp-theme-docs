@@ -543,6 +543,22 @@ receives `[$page]`), and compare it with the current default template. If you
 would rather keep the default output, remove the override file or the
 `getOverridePath()` method.
 
+#### 4. Filtered sections and class names are checked
+
+Values returned on the registration hooks are now validated; anything else
+throws an `UnexpectedValueException` that names the hook:
+
+- `ghwp_filter_sections_{slug}` may only return sections that implement
+  `AdminPageSectionInterface` (as documented above). Before, any object with
+  `getTitle()` and `render()` was rendered.
+- `ghwp_filter_documented_shortcodes` and `ghwp_filter_documentation_sections`
+  may only receive class-name strings. Other entries failed before as well, with
+  a less helpful error.
+
+Check the callbacks you added to these hooks, whether directly via
+`add_filter()` or through `addSection()`, `ShortcodeDocumentation::register()`
+and `DocumentationSection::register()`.
+
 ### v2 to v3
 
 We've removed the deprecated Doctrine\Annotations and replaced them with native
