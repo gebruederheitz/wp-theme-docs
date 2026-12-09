@@ -15,7 +15,10 @@ Make sure you have Composer autoload or an alternative class loader present.
 
 Requires WordPress 6.4 or later: that's the oldest version tested (see
 [Tests](#tests)), and Composer won't install this package next to an older
-`johnpbloch/wordpress-core` (`conflict` in `composer.json`). Requires the PHP
+WordPress from `johnpbloch/wordpress-core` or Roots' packages (Bedrock's
+`roots/wordpress`, `roots/wordpress-no-content` and `roots/wordpress-full`);
+see `conflict` in `composer.json`. WordPress installed by other means isn't
+checked. Requires the PHP
 version in `require.php` of `composer.json`.
 
 ## Usage
