@@ -116,12 +116,12 @@
             "source": {
                 "type": "git",
                 "url": "https://github.com/gebruederheitz/wp-test-support.git",
-                "reference": "bc86ef38c24283ae7ff50d9893ca9ef576f53066"
+                "reference": "34decf23ce80718412b4247c4b107337349837c3"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/gebruederheitz/wp-test-support/zipball/bc86ef38c24283ae7ff50d9893ca9ef576f53066",
-                "reference": "bc86ef38c24283ae7ff50d9893ca9ef576f53066",
+                "url": "https://api.github.com/repos/gebruederheitz/wp-test-support/zipball/34decf23ce80718412b4247c4b107337349837c3",
+                "reference": "34decf23ce80718412b4247c4b107337349837c3",
                 "shasum": ""
             },
             "require": {
@@ -179,7 +179,7 @@
                 "source": "https://github.com/gebruederheitz/wp-test-support/tree/feat/first-version",
                 "issues": "https://github.com/gebruederheitz/wp-test-support/issues"
             },
-            "time": "2026-12-08T23:55:33+00:00"
+            "time": "2026-12-09T00:03:12+00:00"
         },
         {
             "name": "johnpbloch/wordpress",
