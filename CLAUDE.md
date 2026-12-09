@@ -22,7 +22,7 @@ vendor/bin/phpunit --filter AdminPageTest                 # one test class
 vendor/bin/phpunit --filter testRendersTheDefaultPageTemplate  # one test method
 ```
 
-CI (`.github/workflows/test.yml`) runs `task test` on every supported PHP line, each against the locked WordPress and the minimum WordPress version (the `wordpress` matrix entry, stated in the README; change both together), and `task lint` on the versions in `.tool-versions`. The DDEV WordPress install (see below) is for manual end-to-end checks.
+CI (`.github/workflows/test.yml`) runs `task test` on every supported PHP line, each against the locked WordPress and the oldest WordPress version tested (the `wordpress` matrix entry, stated in the README; change both together), and `task lint` on the versions in `.tool-versions`. The DDEV WordPress install (see below) is for manual end-to-end checks.
 
 Prettier with `@prettier/plugin-php` (config `.prettierrc`, node tooling lives in `util/`) covers `src/` and `tests/`, not `templates/`. PHPStan (`.phpstan.neon`) analyses `src/` and `tests/`.
 

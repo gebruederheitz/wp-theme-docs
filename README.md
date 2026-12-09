@@ -13,8 +13,8 @@ via composer:
 
 Make sure you have Composer autoload or an alternative class loader present.
 
-Requires WordPress 7.1 or later, the oldest version the tests run against
-(see [Tests](#tests)), and the PHP version in `require.php` of
+Tested with WordPress 7.1 and later (older versions aren't tested, see
+[Tests](#tests)). Requires the PHP version in `require.php` of
 `composer.json`.
 
 ## Usage
@@ -516,7 +516,7 @@ Two PHPUnit suites, run one after the other in separate processes:
   is needed; the first run downloads the SQLite integration.
 
 CI runs both suites on every supported PHP line, against the WordPress in
-`composer.lock` and against the minimum WordPress version above.
+`composer.lock` and against the oldest WordPress version tested (see above).
 
 
 ## Migration
