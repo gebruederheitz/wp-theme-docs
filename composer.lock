@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "cda175c0b8a2659f8b5751009e6628cc",
+    "content-hash": "85d4c88a2816e692c9efd0eb7530ae1d",
     "packages": [
         {
             "name": "gebruederheitz/simple-singleton",
@@ -258,16 +258,16 @@
         },
         {
             "name": "gebruederheitz/wp-test-support",
-            "version": "dev-feat/sqlite-peer-dependency",
+            "version": "dev-main",
             "source": {
                 "type": "git",
                 "url": "https://github.com/gebruederheitz/wp-test-support.git",
-                "reference": "5f876952250e030628a3eb8094012a311d5a0ed9"
+                "reference": "9575c2c3cf814b97ecc2179ff506f042e9a84f3e"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/gebruederheitz/wp-test-support/zipball/5f876952250e030628a3eb8094012a311d5a0ed9",
-                "reference": "5f876952250e030628a3eb8094012a311d5a0ed9",
+                "url": "https://api.github.com/repos/gebruederheitz/wp-test-support/zipball/9575c2c3cf814b97ecc2179ff506f042e9a84f3e",
+                "reference": "9575c2c3cf814b97ecc2179ff506f042e9a84f3e",
                 "shasum": ""
             },
             "require": {
@@ -293,6 +293,7 @@
                 "wp-plugin/sqlite-database-integration": "The SQLite integration the tests run WordPress on (from repo.wp-packages.org); found automatically when installed. This or the WPackagist package is required.",
                 "wpackagist-plugin/sqlite-database-integration": "The same plugin from WPackagist."
             },
+            "default-branch": true,
             "type": "library",
             "extra": {
                 "installer-paths": {
@@ -335,11 +336,7 @@
                 "testing",
                 "wordpress"
             ],
-            "support": {
-                "source": "https://github.com/gebruederheitz/wp-test-support/tree/feat/sqlite-peer-dependency",
-                "issues": "https://github.com/gebruederheitz/wp-test-support/issues"
-            },
-            "time": "2026-12-09T12:26:34+00:00"
+            "time": "2026-12-09T17:36:59+00:00"
         },
         {
             "name": "johnpbloch/wordpress",
