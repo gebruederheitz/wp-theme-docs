@@ -510,7 +510,14 @@ The package now requires a newer PHP version than v3 did; the constraint is the
 install v4: Composer keeps them on the latest v3 release. Upgrade PHP first,
 then the package.
 
-#### 2. Override paths must be relative to the theme root
+#### 2. WordPress 6.4 or newer
+
+4.x declares its WordPress minimum for the first time: 6.4. Projects that
+install WordPress through `johnpbloch/wordpress-core` can't install 4.x with an
+older core, because `composer.json` declares a `conflict` for it. Update
+WordPress to 6.4 or later, or stay on 3.x.
+
+#### 3. Override paths must be relative to the theme root
 
 Override paths are relative to the theme root. If your theme returns an absolute
 path from `getOverridePath()` (or passes one as `$overridePath` to the
