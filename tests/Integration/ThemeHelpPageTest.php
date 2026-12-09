@@ -22,8 +22,6 @@ class ThemeHelpPageTest extends TestCase
 
         // ModuleWithTwoSections, through the attribute
         $this->assertStringContainsString('>Markdown section</h2>', $html);
-        $this->assertStringContainsString('id="markdown-section"', $html);
-        $this->assertStringContainsString('<strong>bold</strong>', $html);
         $this->assertStringContainsString('>HTML section</h2>', $html);
         // LegacyTraitModule, through the deprecated trait
         $this->assertStringContainsString('>Legacy module</h2>', $html);

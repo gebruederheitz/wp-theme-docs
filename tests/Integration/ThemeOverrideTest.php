@@ -51,6 +51,25 @@ class ThemeOverrideTest extends TestCase
     }
 
     /**
+     * As the README documents (#7), for a section's getOverridePath(): an
+     * absolute path is not found even though the file exists.
+     */
+    public function testSectionIgnoresAnAbsoluteOverridePath(): void
+    {
+        $absolute = get_theme_file_path(
+            'template-parts/ghwp-fixture/section-in-both.php',
+        );
+        $this->assertFileExists($absolute);
+        $page = new AdminPage('ghwp-test', 'My Page');
+        $section = new StaticSection('Static', $absolute);
+
+        $this->assertSame(
+            '<p class="default-partial">Static on My Page</p>',
+            trim($this->capture(static fn() => $section->render($page))),
+        );
+    }
+
+    /**
      * As the README documents (#7): override paths are relative to the
      * theme root. An absolute path, as get_theme_file_path() returns it, is
      * not found even though the file exists, and the bundled template is used.

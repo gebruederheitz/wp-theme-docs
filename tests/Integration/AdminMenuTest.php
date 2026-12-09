@@ -78,14 +78,7 @@ class AdminMenuTest extends TestCase
     public function testDocumentationMenuIsAddedAndRenderedOnce(): void
     {
         $menu = $this->themeHelpPage();
-        $callbacks = array_filter(
-            $GLOBALS['wp_filter']['admin_menu']->callbacks[10] ?? [],
-            static fn(array $callback) => $callback['function'] === [
-                $menu,
-                'onAdminMenu',
-            ],
-        );
-        $this->assertCount(1, $callbacks);
+        $this->assertSame(10, has_action('admin_menu', [$menu, 'onAdminMenu']));
 
         $this->buildAdminMenu();
 
