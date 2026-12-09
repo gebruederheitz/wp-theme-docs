@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "22223ca03e817bb5d3cd4c99a654df93",
+    "content-hash": "1f4b5c6916996477ae44bde1651b94d9",
     "packages": [
         {
             "name": "gebruederheitz/simple-singleton",
@@ -112,16 +112,16 @@
         },
         {
             "name": "gebruederheitz/wp-test-support",
-            "version": "dev-feat/first-version",
+            "version": "dev-chore/mit-licence-wp-6.4",
             "source": {
                 "type": "git",
                 "url": "https://github.com/gebruederheitz/wp-test-support.git",
-                "reference": "34decf23ce80718412b4247c4b107337349837c3"
+                "reference": "be7bca96cc36d170c808f5039bef5de53baa64ec"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/gebruederheitz/wp-test-support/zipball/34decf23ce80718412b4247c4b107337349837c3",
-                "reference": "34decf23ce80718412b4247c4b107337349837c3",
+                "url": "https://api.github.com/repos/gebruederheitz/wp-test-support/zipball/be7bca96cc36d170c808f5039bef5de53baa64ec",
+                "reference": "be7bca96cc36d170c808f5039bef5de53baa64ec",
                 "shasum": ""
             },
             "require": {
@@ -130,7 +130,7 @@
                 "ext-pdo_sqlite": "*",
                 "ext-zip": "*",
                 "php": ">=8.3",
-                "phpunit/phpunit": "^12.0"
+                "phpunit/phpunit": "^12.5.13"
             },
             "require-dev": {
                 "johnpbloch/wordpress-core": "7.1.*@stable",
@@ -160,7 +160,7 @@
                 ]
             },
             "license": [
-                "Unlicense"
+                "MIT"
             ],
             "authors": [
                 {
@@ -176,10 +176,10 @@
                 "wordpress"
             ],
             "support": {
-                "source": "https://github.com/gebruederheitz/wp-test-support/tree/feat/first-version",
+                "source": "https://github.com/gebruederheitz/wp-test-support/tree/chore/mit-licence-wp-6.4",
                 "issues": "https://github.com/gebruederheitz/wp-test-support/issues"
             },
-            "time": "2026-12-09T00:03:12+00:00"
+            "time": "2026-12-09T09:10:20+00:00"
         },
         {
             "name": "johnpbloch/wordpress",
@@ -1039,16 +1039,16 @@
         },
         {
             "name": "phpunit/phpunit",
-            "version": "12.5.47",
+            "version": "12.5.48",
             "source": {
                 "type": "git",
                 "url": "https://github.com/sebastianbergmann/phpunit.git",
-                "reference": "d3418c200210c3c9a5e8a5b68b7e6e601d1f21d3"
+                "reference": "6f479ab46541b693771345c3ffeebf9292dae37a"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/sebastianbergmann/phpunit/zipball/d3418c200210c3c9a5e8a5b68b7e6e601d1f21d3",
-                "reference": "d3418c200210c3c9a5e8a5b68b7e6e601d1f21d3",
+                "url": "https://api.github.com/repos/sebastianbergmann/phpunit/zipball/6f479ab46541b693771345c3ffeebf9292dae37a",
+                "reference": "6f479ab46541b693771345c3ffeebf9292dae37a",
                 "shasum": ""
             },
             "require": {
@@ -1117,7 +1117,7 @@
             "support": {
                 "issues": "https://github.com/sebastianbergmann/phpunit/issues",
                 "security": "https://github.com/sebastianbergmann/phpunit/security/policy",
-                "source": "https://github.com/sebastianbergmann/phpunit/tree/12.5.47"
+                "source": "https://github.com/sebastianbergmann/phpunit/tree/12.5.48"
             },
             "funding": [
                 {
@@ -1125,7 +1125,7 @@
                     "type": "other"
                 }
             ],
-            "time": "2026-12-04T09:21:11+00:00"
+            "time": "2026-12-08T13:04:50+00:00"
         },
         {
             "name": "sebastian/cli-parser",
