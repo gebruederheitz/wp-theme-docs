@@ -7,5 +7,5 @@
 [$page, $genericSection] = $args; ?>
 <?= $genericSection->renderAnchor() ?>
 <div class="section-content">
-    <?= $genericSection->renderContent() ?>
+    <?= wp_kses_post($genericSection->renderContent()) ?>
 </div>

@@ -13,23 +13,23 @@
 ?>
 <tr>
     <td <?= $rowspan ?>>
-        <pre><code><?= $doc->shortcode ?></code></pre>
+        <pre><code><?= esc_html($doc->shortcode) ?></code></pre>
     </td>
     <?php if ($doc->hasParameters()): ?>
     <?php foreach ($parameters as $parameterName => $parameterDescription): ?>
     <?php if ($index > 0): ?></tr><tr><?php endif; ?>
-    <td><?= $parameterName ?></td>
-    <td><?= $parameterDescription ?></td>
+    <td><?= esc_html($parameterName) ?></td>
+    <td><?= wp_kses_post($parameterDescription) ?></td>
     <?php if ($index === 0): ?>
         <td <?= $rowspan ?>>
             <p>
-                <?= $doc->description ?>
+                <?= wp_kses_post($doc->description) ?>
             </p>
         </td>
         <td <?= $rowspan ?>>
             <ul>
                 <?php foreach ($doc->examples as $example): ?>
-                    <li><pre><code lang="html"><?= $example ?></code></pre></li>
+                    <li><pre><code lang="html"><?= esc_html($example) ?></code></pre></li>
                 <?php endforeach; ?>
             </ul>
         </td>
@@ -43,13 +43,13 @@
     <?php if (!$parameterCount): ?>
         <td <?= $rowspan ?>>
             <p>
-                <?= $doc->description ?>
+                <?= wp_kses_post($doc->description) ?>
             </p>
         </td>
         <td <?= $rowspan ?>>
             <ul>
                 <?php foreach ($doc->examples as $example): ?>
-                    <li><pre><code lang="html"><?= $example ?></code></pre></li>
+                    <li><pre><code lang="html"><?= esc_html($example) ?></code></pre></li>
                 <?php endforeach; ?>
             </ul>
         </td>

@@ -55,6 +55,14 @@ class WordPress extends Singleton
     }
 
     /**
+     * @see esc_attr()
+     */
+    public function escAttr(string $text): string
+    {
+        return esc_attr($text);
+    }
+
+    /**
      * @see add_submenu_page()
      */
     public function addSubmenuPage(

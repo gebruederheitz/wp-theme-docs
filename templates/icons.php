@@ -21,22 +21,22 @@
 <table class="wp-list-table widefat fixed striped table-view-list">
     <thead>
     <tr>
-        <th><?= __('Partial-Name', $page->getI18nNamespace()) ?></th>
-        <th><?= __('Preview', $page->getI18nNamespace()) ?></th>
+        <th><?= esc_html__('Partial-Name', $page->getI18nNamespace()) ?></th>
+        <th><?= esc_html__('Preview', $page->getI18nNamespace()) ?></th>
     </tr>
     </thead>
     <tbody>
     <?php foreach($icons->getIconList() as $icon): ?>
         <tr>
             <td style="vertical-align: middle;">
-                <input type="text" readonly value="<?= $icon ?>" />
+                <input type="text" readonly value="<?= esc_attr($icon) ?>" />
             </td>
             <td>
                 <button type="button" class="button">
                     <div class="button__left-icon">
                         <?php get_template_part('template-parts/svg/' . stripslashes($icon)); ?>
                     </div>
-                    <?= $icons->getIconPrettyName($icon) ?>
+                    <?= esc_html($icons->getIconPrettyName($icon)) ?>
                 </button>
             </td>
         </tr>
