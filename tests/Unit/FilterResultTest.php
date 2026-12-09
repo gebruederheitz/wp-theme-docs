@@ -7,6 +7,7 @@ namespace Gebruederheitz\Wordpress\AdminPage\Tests\Unit;
 use Gebruederheitz\Wordpress\AdminPage\AdminPage;
 use Gebruederheitz\Wordpress\AdminPage\Documentation\Section\Shortcodes;
 use Gebruederheitz\Wordpress\AdminPage\Helper\AttributeReader;
+use Gebruederheitz\Wordpress\AdminPage\Tests\Fixtures\PlainTrait;
 use Gebruederheitz\Wordpress\AdminPage\Tests\Unit\Support\TestCase;
 use ReflectionException;
 use UnexpectedValueException;
@@ -72,10 +73,14 @@ class FilterResultTest extends TestCase
         (new Shortcodes())->getDocumentedShortcodes();
     }
 
-    public function testReaderAcceptsInterfacesLikeReflection(): void
+    public function testReaderAcceptsInterfacesAndTraitsLikeReflection(): void
     {
         $this->assertNull(
             AttributeReader::getShortcodeDocumentation(\Countable::class),
+        );
+        $this->assertSame(
+            [],
+            AttributeReader::getDocumentationSections(PlainTrait::class),
         );
     }
 
