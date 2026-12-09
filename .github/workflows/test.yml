@@ -31,11 +31,10 @@ jobs:
         # changing require.php and config.platform.php in composer.json as well.
         php: ['8.3', '8.4', '8.5', '8.6']
         # "locked": the version in composer.lock (Dependabot bumps it). The
-        # other entry is the minimum WordPress version stated in the README,
-        # the lowest minor that passes the strict setup on every PHP line
-        # above (see gebruederheitz/wp-test-support); change both together.
-        # While it matches the locked minor, both rows test the same.
-        wordpress: ['locked', '7.1']
+        # other entry is the minimum WordPress version stated in the README;
+        # change both together. PHP deprecations that core raises on newer PHP
+        # lines don't fail the run (phpunit.xml.dist ignores indirect ones).
+        wordpress: ['locked', '6.4']
         canary: [false]
         # Canaries: PHP lines not supported yet, tested early without blocking.
         # Add one as an include entry, e.g. `- php: '8.7'` with
@@ -62,9 +61,14 @@ jobs:
       - name: Install PHP dependencies
         run: composer install --no-interaction --no-progress
 
+      # wpstarter requires johnpbloch/wordpress, which pins core to its own
+      # version, so both move together.
       - name: Use WordPress ${{ matrix.wordpress }}
         if: matrix.wordpress != 'locked'
-        run: composer require --dev --no-interaction --update-with-all-dependencies "johnpbloch/wordpress-core:${{ matrix.wordpress }}.*"
+        run: >-
+          composer require --dev --no-interaction --update-with-all-dependencies
+          "johnpbloch/wordpress-core:${{ matrix.wordpress }}.*"
+          "johnpbloch/wordpress:${{ matrix.wordpress }}.*"
 
       # The SQLite integration wp-test-support downloads, keyed on the file
       # that pins its version. The vendor/ cache alone may have been saved by
