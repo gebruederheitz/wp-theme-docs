@@ -4,7 +4,6 @@ namespace Gebruederheitz\Wordpress\AdminPage\Documentation;
 
 use Gebruederheitz\Wordpress\AdminPage\AdminPage;
 use Gebruederheitz\Wordpress\AdminPage\AdminPageSectionInterface;
-use Gebruederheitz\Wordpress\AdminPage\Helper\WordPress;
 
 class DocumentationMenu extends AdminPage
 {
@@ -33,11 +32,6 @@ class DocumentationMenu extends AdminPage
             $overridePath,
             static::MENU_TITLE_NAMESPACE,
         );
-
-        WordPress::getInstance()->addAction('admin_menu', [
-            $this,
-            'onAdminMenu',
-        ]);
 
         if (!empty($sections)) {
             $this->addSections($sections);
