@@ -1,6 +1,6 @@
 # Wordpress Theme Admin Page and Documentation Maker
 
-_Add simply admin pages or a Wordpress theme documentation page to the editor._
+_Add simple admin pages or a Wordpress theme documentation page to the editor, using a modern interface._
 
 ---
 
