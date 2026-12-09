@@ -13,5 +13,5 @@ use Gebruederheitz\Wordpress\AdminPage\Documentation\Traits\WithDocumentationSec
 )]
 class LegacyTraitModule
 {
-    use WithDocumentationSection;
+    use WithDocumentationSection; // @phpstan-ignore traitUse.deprecatedTrait (keeps the backwards-compatible trait path covered)
 }

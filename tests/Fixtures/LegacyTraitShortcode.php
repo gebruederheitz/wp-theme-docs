@@ -13,5 +13,5 @@ use Gebruederheitz\Wordpress\AdminPage\Documentation\Traits\WithShortcodeDocumen
 )]
 class LegacyTraitShortcode
 {
-    use WithShortcodeDocumentation;
+    use WithShortcodeDocumentation; // @phpstan-ignore traitUse.deprecatedTrait (keeps the backwards-compatible trait path covered)
 }
