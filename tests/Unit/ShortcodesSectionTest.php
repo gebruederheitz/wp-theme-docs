@@ -7,8 +7,10 @@ namespace Gebruederheitz\Wordpress\AdminPage\Tests\Unit;
 use Gebruederheitz\Wordpress\AdminPage\Documentation\Attributes\ShortcodeDocumentation;
 use Gebruederheitz\Wordpress\AdminPage\Documentation\Section\Shortcodes;
 use Gebruederheitz\Wordpress\AdminPage\Helper\AttributeReader;
+use Gebruederheitz\Wordpress\AdminPage\Tests\Fixtures\ModuleWithOneSection;
 use Gebruederheitz\Wordpress\AdminPage\Tests\Fixtures\ShortcodeWithoutParameters;
 use Gebruederheitz\Wordpress\AdminPage\Tests\Fixtures\ShortcodeWithParameters;
+use Gebruederheitz\Wordpress\AdminPage\Tests\Fixtures\UndocumentedClass;
 use Gebruederheitz\Wordpress\AdminPage\Tests\Unit\Support\TestCase;
 
 class ShortcodesSectionTest extends TestCase
@@ -30,15 +32,17 @@ class ShortcodesSectionTest extends TestCase
 
     public function testSkipsRegisteredClassesWithoutTheAttribute(): void
     {
-        ShortcodeDocumentation::register(\stdClass::class);
+        // Sorted by class name, the skipped classes come first and last,
+        // so the list has to be re-indexed.
+        ShortcodeDocumentation::register(UndocumentedClass::class);
         ShortcodeDocumentation::register(ShortcodeWithParameters::class);
+        ShortcodeDocumentation::register(ModuleWithOneSection::class);
+
+        $docs = (new Shortcodes())->getDocumentedShortcodes();
 
         $this->assertSame(
             ['with-parameters'],
-            array_map(
-                fn($doc) => $doc->shortcode,
-                (new Shortcodes())->getDocumentedShortcodes(),
-            ),
+            array_map(fn($doc) => $doc->shortcode, $docs),
         );
     }
 

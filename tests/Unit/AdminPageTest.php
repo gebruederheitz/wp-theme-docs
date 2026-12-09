@@ -63,10 +63,6 @@ class AdminPageTest extends TestCase
         $this->assertSame('Tools Title', $page->getTitle());
         $this->assertSame('my-domain', $page->getI18nNamespace());
         $this->assertSame(
-            'ghwp',
-            (new AdminPage('extras', i18nNamespace: null))->getI18nNamespace(),
-        );
-        $this->assertSame(
             [
                 [
                     'tools.php',
@@ -102,6 +98,15 @@ class AdminPageTest extends TestCase
         [[, $pageTitle, $menuTitle]] = $this->wp->callsTo('addSubmenuPage');
         $this->assertSame('Werkzeuge', $pageTitle);
         $this->assertSame('Werkzeuge', $menuTitle);
+    }
+
+    public function testNullTextDomainFallsBackToTheDefault(): void
+    {
+        $page = new AdminPage('extras', i18nNamespace: null);
+        $fromFactory = AdminPage::factory('extras', i18nNamespace: null);
+
+        $this->assertSame('ghwp', $page->getI18nNamespace());
+        $this->assertSame('ghwp', $fromFactory->getI18nNamespace());
     }
 
     public function testSectionsHookIsPrefixedWithTheMenuSlug(): void

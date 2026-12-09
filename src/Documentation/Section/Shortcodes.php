@@ -42,8 +42,10 @@ class Shortcodes extends AbstractAdminPageSection implements
     }
 
     /**
-     * @return list<ShortcodeDocumentation> Registered classes without the
-     *     attribute are skipped.
+     * The documentation of every class registered on the hook, sorted by
+     * class name. Classes without the attribute are skipped.
+     *
+     * @return list<ShortcodeDocumentation>
      *
      * @throws \ReflectionException If a registered class doesn't exist.
      * @throws \UnexpectedValueException If a callback on the hook returns
@@ -65,12 +67,7 @@ class Shortcodes extends AbstractAdminPageSection implements
             return AttributeReader::getShortcodeDocumentation($className);
         }, $annotatedShortcodeClasses);
 
-        return array_values(
-            array_filter(
-                $docs,
-                fn(?ShortcodeDocumentation $doc) => $doc !== null,
-            ),
-        );
+        return array_values(array_filter($docs, fn($doc) => $doc !== null));
     }
 
     public function renderRow(ShortcodeDocumentation $doc): void
