@@ -76,12 +76,16 @@ class AttributeReader
     /**
      * @return ReflectionClass<object>
      *
-     * @throws ReflectionException If the class doesn't exist, as
-     *     ReflectionClass itself would.
+     * @throws ReflectionException If no class, interface or trait of that
+     *     name exists, as ReflectionClass itself would.
      */
     private static function reflect(string $className): ReflectionClass
     {
-        if (!class_exists($className)) {
+        if (
+            !class_exists($className) &&
+            !interface_exists($className) &&
+            !trait_exists($className)
+        ) {
             throw new ReflectionException(
                 sprintf('Class "%s" does not exist', $className),
             );

@@ -72,6 +72,13 @@ class FilterResultTest extends TestCase
         (new Shortcodes())->getDocumentedShortcodes();
     }
 
+    public function testReaderAcceptsInterfacesLikeReflection(): void
+    {
+        $this->assertNull(
+            AttributeReader::getShortcodeDocumentation(\Countable::class),
+        );
+    }
+
     public function testReaderThrowsAReflectionExceptionForAMissingClass(): void
     {
         $this->expectException(ReflectionException::class);
