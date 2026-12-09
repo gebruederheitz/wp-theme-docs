@@ -17,6 +17,13 @@
         "wp-test-support-pr-branch-until-released": {
             "type": "vcs",
             "url": "https://github.com/gebruederheitz/wp-test-support"
+        },
+        "wp-packages": {
+            "type": "composer",
+            "url": "https://repo.wp-packages.org",
+            "only": [
+                "wp-plugin/*"
+            ]
         }
     },
     "authors": [
@@ -36,8 +43,9 @@
         "johnpbloch/wordpress-core": "7.1.*@stable",
         "fastvolt/markdown": "^0.2.5",
         "phpunit/phpunit": "^12.5.13",
-        "gebruederheitz/wp-test-support": "dev-chore/mit-licence-wp-6.4",
-        "phpstan/phpstan-deprecation-rules": "^2.0"
+        "gebruederheitz/wp-test-support": "dev-feat/sqlite-peer-dependency",
+        "phpstan/phpstan-deprecation-rules": "^2.0",
+        "wp-plugin/sqlite-database-integration": "^3.2"
     },
     "scripts": {
         "lint": "phpstan analyse -c .phpstan.neon --memory-limit=2G",
@@ -50,7 +58,8 @@
     },
     "config": {
         "allow-plugins": {
-            "johnpbloch/wordpress-core-installer": true
+            "johnpbloch/wordpress-core-installer": true,
+            "composer/installers": true
         },
         "platform": {
             "php": "8.3.0"
@@ -58,7 +67,12 @@
     },
     "extra": {
         "wordpress-content-dir": ".wp/wp-content",
-        "wordpress-install-dir": ".wp/wordpress"
+        "wordpress-install-dir": ".wp/wordpress",
+        "installer-paths": {
+            ".wp/wp-content/plugins/{$name}/": [
+                "wp-plugin/sqlite-database-integration"
+            ]
+        }
     },
     "suggest": {
         "fastvolt/markdown": "^0.2.5: For rendering markdown documentation."

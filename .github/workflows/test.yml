@@ -57,10 +57,6 @@ jobs:
       - name: Composer Cache
         uses: gebruederheitz/actions/composer-cache@v1
 
-      # Before the SQLite cache step, whose key hashes a vendored file.
-      - name: Install PHP dependencies
-        run: composer install --no-interaction --no-progress
-
       # wpstarter requires johnpbloch/wordpress, which pins core to its own
       # version, so both move together.
       - name: Use WordPress ${{ matrix.wordpress }}
@@ -69,15 +65,6 @@ jobs:
           composer require --dev --no-interaction --update-with-all-dependencies
           "johnpbloch/wordpress-core:${{ matrix.wordpress }}.*"
           "johnpbloch/wordpress:${{ matrix.wordpress }}.*"
-
-      # The SQLite integration wp-test-support downloads, keyed on the file
-      # that pins its version. The vendor/ cache alone may have been saved by
-      # a job that never ran the integration suite.
-      - name: SQLite integration cache
-        uses: actions/cache@v6
-        with:
-          path: vendor/.cache/wp-test-support
-          key: wp-test-support-sqlite-${{ hashFiles('vendor/gebruederheitz/wp-test-support/src/Sqlite/SqliteIntegration.php') }}
 
       - name: Run the test suites
         run: task test

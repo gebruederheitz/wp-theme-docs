@@ -510,10 +510,11 @@ Two PHPUnit suites, run one after the other in separate processes:
   WordPress, through
   [gebruederheitz/wp-test-support](https://github.com/gebruederheitz/wp-test-support):
   the WordPress core from `composer.lock`, loaded in the test process on a
-  temporary SQLite database, with a fixture theme and plugin from
-  `tests/Fixtures/`. It covers what the double can't: the admin menu,
-  template rendering and theme overrides. No database server, DDEV or Docker
-  is needed; the first run downloads the SQLite integration.
+  temporary SQLite database through the SQLite integration plugin (a dev
+  dependency from the [WP Packages](https://wp-packages.org) repository),
+  with a fixture theme and plugin from `tests/Fixtures/`. It covers what the
+  double can't: the admin menu, template rendering and theme overrides. No
+  database server, DDEV or Docker is needed.
 
 CI runs both suites on every supported PHP line, against the WordPress in
 `composer.lock` and against the oldest WordPress version tested (see above).

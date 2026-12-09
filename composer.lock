@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "423ebcd6ec19a9e359db17203a0649b3",
+    "content-hash": "cda175c0b8a2659f8b5751009e6628cc",
     "packages": [
         {
             "name": "gebruederheitz/simple-singleton",
@@ -52,6 +52,152 @@
         }
     ],
     "packages-dev": [
+        {
+            "name": "composer/installers",
+            "version": "v2.3.0",
+            "source": {
+                "type": "git",
+                "url": "https://github.com/composer/installers.git",
+                "reference": "12fb2dfe5e16183de69e784a7b84046c43d97e8e"
+            },
+            "dist": {
+                "type": "zip",
+                "url": "https://api.github.com/repos/composer/installers/zipball/12fb2dfe5e16183de69e784a7b84046c43d97e8e",
+                "reference": "12fb2dfe5e16183de69e784a7b84046c43d97e8e",
+                "shasum": ""
+            },
+            "require": {
+                "composer-plugin-api": "^1.0 || ^2.0",
+                "php": "^7.2 || ^8.0"
+            },
+            "require-dev": {
+                "composer/composer": "^1.10.27 || ^2.7",
+                "composer/semver": "^1.7.2 || ^3.4.0",
+                "phpstan/phpstan": "^1.11",
+                "phpstan/phpstan-phpunit": "^1",
+                "symfony/phpunit-bridge": "^7.1.1",
+                "symfony/process": "^5 || ^6 || ^7"
+            },
+            "type": "composer-plugin",
+            "extra": {
+                "class": "Composer\\Installers\\Plugin",
+                "branch-alias": {
+                    "dev-main": "2.x-dev"
+                },
+                "plugin-modifies-install-path": true
+            },
+            "autoload": {
+                "psr-4": {
+                    "Composer\\Installers\\": "src/Composer/Installers"
+                }
+            },
+            "notification-url": "https://packagist.org/downloads/",
+            "license": [
+                "MIT"
+            ],
+            "authors": [
+                {
+                    "name": "Kyle Robinson Young",
+                    "email": "kyle@dontkry.com",
+                    "homepage": "https://github.com/shama"
+                }
+            ],
+            "description": "A multi-framework Composer library installer",
+            "homepage": "https://composer.github.io/installers/",
+            "keywords": [
+                "Dolibarr",
+                "Eliasis",
+                "Hurad",
+                "ImageCMS",
+                "Kanboard",
+                "Lan Management System",
+                "MODX Evo",
+                "MantisBT",
+                "Mautic",
+                "Maya",
+                "OXID",
+                "Plentymarkets",
+                "Porto",
+                "RadPHP",
+                "SMF",
+                "Starbug",
+                "Thelia",
+                "Whmcs",
+                "WolfCMS",
+                "agl",
+                "annotatecms",
+                "attogram",
+                "bitrix",
+                "cakephp",
+                "chef",
+                "cockpit",
+                "codeigniter",
+                "concrete5",
+                "concreteCMS",
+                "croogo",
+                "dokuwiki",
+                "drupal",
+                "eZ Platform",
+                "elgg",
+                "expressionengine",
+                "fuelphp",
+                "grav",
+                "installer",
+                "itop",
+                "known",
+                "kohana",
+                "laravel",
+                "lavalite",
+                "lithium",
+                "magento",
+                "majima",
+                "mako",
+                "matomo",
+                "mediawiki",
+                "miaoxing",
+                "modulework",
+                "modx",
+                "moodle",
+                "osclass",
+                "pantheon",
+                "phpbb",
+                "piwik",
+                "ppi",
+                "processwire",
+                "puppet",
+                "pxcms",
+                "reindex",
+                "roundcube",
+                "shopware",
+                "silverstripe",
+                "sydes",
+                "sylius",
+                "tastyigniter",
+                "wordpress",
+                "yawik",
+                "zend",
+                "zikula"
+            ],
+            "support": {
+                "issues": "https://github.com/composer/installers/issues",
+                "source": "https://github.com/composer/installers/tree/v2.3.0"
+            },
+            "funding": [
+                {
+                    "url": "https://packagist.com",
+                    "type": "custom"
+                },
+                {
+                    "url": "https://github.com/composer",
+                    "type": "github"
+                },
+                {
+                    "url": "https://tidelift.com/funding/github/packagist/composer/composer",
+                    "type": "tidelift"
+                }
+            ],
+            "time": "2024-06-24T20:46:46+00:00"
+        },
         {
             "name": "fastvolt/markdown",
             "version": "v0.2.5",
@@ -112,35 +258,49 @@
         },
         {
             "name": "gebruederheitz/wp-test-support",
-            "version": "dev-chore/mit-licence-wp-6.4",
+            "version": "dev-feat/sqlite-peer-dependency",
             "source": {
                 "type": "git",
                 "url": "https://github.com/gebruederheitz/wp-test-support.git",
-                "reference": "be7bca96cc36d170c808f5039bef5de53baa64ec"
+                "reference": "9b8a955ac0ecf1ee368a8a1b1c2ad805e783d166"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/gebruederheitz/wp-test-support/zipball/be7bca96cc36d170c808f5039bef5de53baa64ec",
-                "reference": "be7bca96cc36d170c808f5039bef5de53baa64ec",
+                "url": "https://api.github.com/repos/gebruederheitz/wp-test-support/zipball/9b8a955ac0ecf1ee368a8a1b1c2ad805e783d166",
+                "reference": "9b8a955ac0ecf1ee368a8a1b1c2ad805e783d166",
                 "shasum": ""
             },
             "require": {
                 "composer-runtime-api": "^2.2",
-                "ext-openssl": "*",
                 "ext-pdo_sqlite": "*",
-                "ext-zip": "*",
                 "php": ">=8.3",
                 "phpunit/phpunit": "^12.5.13"
+            },
+            "conflict": {
+                "composer/installers": "<1.9",
+                "wp-plugin/sqlite-database-integration": "<3.1",
+                "wpackagist-plugin/sqlite-database-integration": "<3.1"
             },
             "require-dev": {
                 "johnpbloch/wordpress-core": "7.1.*@stable",
                 "phpstan/phpstan": "^2.3.7",
-                "szepeviktor/phpstan-wordpress": "^v2.0.4"
+                "phpstan/phpstan-deprecation-rules": "^2.0",
+                "szepeviktor/phpstan-wordpress": "^v2.0.4",
+                "wp-plugin/sqlite-database-integration": "^3.1"
             },
             "suggest": {
-                "johnpbloch/wordpress-core": "The WordPress core the tests boot; found automatically when installed."
+                "johnpbloch/wordpress-core": "The WordPress core the tests boot; found automatically when installed.",
+                "wp-plugin/sqlite-database-integration": "The SQLite integration the tests run WordPress on (from repo.wp-packages.org); found automatically when installed. This or the WPackagist package is required.",
+                "wpackagist-plugin/sqlite-database-integration": "The same plugin from WPackagist."
             },
             "type": "library",
+            "extra": {
+                "installer-paths": {
+                    "vendor/wp-plugins/{$name}/": [
+                        "wp-plugin/sqlite-database-integration"
+                    ]
+                }
+            },
             "autoload": {
                 "psr-4": {
                     "Gebruederheitz\\WpTestSupport\\": "src/"
@@ -176,10 +336,10 @@
                 "wordpress"
             ],
             "support": {
-                "source": "https://github.com/gebruederheitz/wp-test-support/tree/chore/mit-licence-wp-6.4",
+                "source": "https://github.com/gebruederheitz/wp-test-support/tree/feat/sqlite-peer-dependency",
                 "issues": "https://github.com/gebruederheitz/wp-test-support/issues"
             },
-            "time": "2026-12-09T09:10:20+00:00"
+            "time": "2026-12-09T12:04:01+00:00"
         },
         {
             "name": "johnpbloch/wordpress",
@@ -2526,6 +2686,36 @@
                 "source": "https://github.com/wecodemore/wpstarter"
             },
             "time": "2019-03-15T16:07:30+00:00"
+        },
+        {
+            "name": "wp-plugin/sqlite-database-integration",
+            "version": "3.2.0",
+            "source": {
+                "type": "svn",
+                "url": "https://plugins.svn.wordpress.org/sqlite-database-integration/",
+                "reference": "tags/3.2.0"
+            },
+            "dist": {
+                "type": "zip",
+                "url": "https://downloads.wordpress.org/plugin/sqlite-database-integration.3.2.0.zip"
+            },
+            "require": {
+                "composer/installers": "~1.0|~2.0"
+            },
+            "type": "wordpress-plugin",
+            "notification-url": "https://wp-packages.org/downloads",
+            "authors": [
+                {
+                    "name": "WordPress.org"
+                }
+            ],
+            "description": "Run WordPress on SQLite.",
+            "support": {
+                "changelog": "https://wordpress.org/plugins/sqlite-database-integration/#developers",
+                "issues": "https://wordpress.org/support/plugin/sqlite-database-integration",
+                "source": "https://plugins.svn.wordpress.org/sqlite-database-integration"
+            },
+            "time": "2026-12-07T12:50:34+00:00"
         }
     ],
     "aliases": [],
