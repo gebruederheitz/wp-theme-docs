@@ -5,6 +5,7 @@ namespace Gebruederheitz\Wordpress\AdminPage;
 use Gebruederheitz\Wordpress\AdminPage\Documentation\Attributes\DocumentationSection;
 use Gebruederheitz\Wordpress\AdminPage\Documentation\Section\Generic;
 use Gebruederheitz\Wordpress\AdminPage\Helper\AttributeReader;
+use Gebruederheitz\Wordpress\AdminPage\Helper\FilterResult;
 use Gebruederheitz\Wordpress\AdminPage\Helper\WordPress;
 use ReflectionException;
 
@@ -62,7 +63,7 @@ class AdminPage
     ) {
         $this->menuSlug = $menuSlug;
         $this->overridePath = $overridePath ?: static::DEFAULT_OVERRIDE_PATH;
-        $this->i18nNamespace = $i18nNamespace;
+        $this->i18nNamespace = $i18nNamespace ?? $this->i18nNamespace;
 
         if (!empty($title)) {
             $this->title = $title;
@@ -80,6 +81,9 @@ class AdminPage
         ]);
     }
 
+    /**
+     * @return non-empty-string
+     */
     public function getSectionsHook(): string
     {
         return self::HOOK_SECTIONS_PREFIX . $this->menuSlug;
@@ -116,11 +120,21 @@ class AdminPage
         return $this->i18nNamespace;
     }
 
+    /**
+     * @return array<AdminPageSectionInterface>
+     *
+     * @throws \UnexpectedValueException If a callback on the sections hook
+     *     returns anything but an array of sections.
+     */
     public function getSections(): array
     {
-        return WordPress::getInstance()->applyFilters(
+        return FilterResult::instancesOf(
+            WordPress::getInstance()->applyFilters(
+                $this->getSectionsHook(),
+                [],
+            ),
             $this->getSectionsHook(),
-            [],
+            AdminPageSectionInterface::class,
         );
     }
 
@@ -134,6 +148,9 @@ class AdminPage
         $this->registerSubmenu();
     }
 
+    /**
+     * @return void
+     */
     public function renderSubmenu()
     {
         $templatePathUsed = static::PAGE_TEMPLATE_PATH;
@@ -171,9 +188,9 @@ class AdminPage
      */
     private function getGenericSections(): array
     {
-        $annotatedClasses = WordPress::getInstance()->applyFilters(
+        $annotatedClasses = FilterResult::strings(
+            WordPress::getInstance()->applyFilters(self::HOOK_DOC_SECTIONS, []),
             self::HOOK_DOC_SECTIONS,
-            [],
         );
 
         sort($annotatedClasses);

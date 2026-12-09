@@ -81,6 +81,7 @@ class AttributeRegistrationTest extends TestCase
 
     /**
      * @param callable(): void $register
+     * @param non-empty-string $hook
      */
     #[DataProvider('registrations')]
     public function testRegistrationAppendsTheClassNameToTheHook(

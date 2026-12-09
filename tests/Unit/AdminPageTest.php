@@ -100,6 +100,15 @@ class AdminPageTest extends TestCase
         $this->assertSame('Werkzeuge', $menuTitle);
     }
 
+    public function testNullTextDomainFallsBackToTheDefault(): void
+    {
+        $page = new AdminPage('extras', i18nNamespace: null);
+        $fromFactory = AdminPage::factory('extras', i18nNamespace: null);
+
+        $this->assertSame('ghwp', $page->getI18nNamespace());
+        $this->assertSame('ghwp', $fromFactory->getI18nNamespace());
+    }
+
     public function testSectionsHookIsPrefixedWithTheMenuSlug(): void
     {
         $page = new AdminPage('extras');
@@ -155,6 +164,7 @@ class AdminPageTest extends TestCase
             $this->wp->callsTo('locateTemplate')[0],
         );
         [[$template, $loadOnce, $args]] = $this->wp->callsTo('loadTemplate');
+        $this->assertIsString($template);
         $this->assertSame(
             realpath(__DIR__ . '/../../templates/documentation-page.php'),
             realpath($template),

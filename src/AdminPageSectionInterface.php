@@ -6,6 +6,9 @@ interface AdminPageSectionInterface
 {
     public function getTitle(): string;
 
+    /**
+     * @return void
+     */
     public function render(AdminPage $page);
 
     /**

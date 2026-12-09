@@ -5,6 +5,7 @@ namespace Gebruederheitz\Wordpress\AdminPage\Documentation\Section;
 use Gebruederheitz\Wordpress\AdminPage\Documentation\Attributes\ShortcodeDocumentation;
 use Gebruederheitz\Wordpress\AdminPage\AdminPageSectionInterface;
 use Gebruederheitz\Wordpress\AdminPage\Helper\AttributeReader;
+use Gebruederheitz\Wordpress\AdminPage\Helper\FilterResult;
 use Gebruederheitz\Wordpress\AdminPage\AbstractAdminPageSection;
 use Gebruederheitz\Wordpress\AdminPage\Helper\WordPress;
 
@@ -40,18 +41,33 @@ class Shortcodes extends AbstractAdminPageSection implements
         return 'template-parts/meta/docs/shortcodes.php';
     }
 
+    /**
+     * The documentation of every class registered on the hook, sorted by
+     * class name. Classes without the attribute are skipped.
+     *
+     * @return list<ShortcodeDocumentation>
+     *
+     * @throws \ReflectionException If a registered class doesn't exist.
+     * @throws \UnexpectedValueException If a callback on the hook returns
+     *     anything but an array of class names.
+     */
     public function getDocumentedShortcodes(): array
     {
-        $annotatedShortcodeClasses = WordPress::getInstance()->applyFilters(
+        $annotatedShortcodeClasses = FilterResult::strings(
+            WordPress::getInstance()->applyFilters(
+                self::HOOK_SHORTCODE_DOCS,
+                [],
+            ),
             self::HOOK_SHORTCODE_DOCS,
-            [],
         );
 
         sort($annotatedShortcodeClasses);
 
-        return array_map(function ($className) {
+        $docs = array_map(function ($className) {
             return AttributeReader::getShortcodeDocumentation($className);
         }, $annotatedShortcodeClasses);
+
+        return array_values(array_filter($docs, fn($doc) => $doc !== null));
     }
 
     public function renderRow(ShortcodeDocumentation $doc): void

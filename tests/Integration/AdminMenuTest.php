@@ -36,7 +36,7 @@ class AdminMenuTest extends TestCase
 
         $this->assertContains(
             ['Test Menu', 'edit_posts', 'ghwp-test', 'Test Menu'],
-            $GLOBALS['submenu'][$parentSlug],
+            $this->submenu($parentSlug),
         );
         $this->assertStringEndsWith(
             "/wp-admin/$parentSlug?page=ghwp-test",
@@ -63,10 +63,10 @@ class AdminMenuTest extends TestCase
 
         $this->assertNotContains(
             'ghwp-test',
-            array_column($GLOBALS['submenu']['themes.php'] ?? [], 2),
+            array_column($this->submenu('themes.php'), 2),
         );
         $this->assertTrue(
-            $GLOBALS['_wp_submenu_nopriv']['themes.php']['ghwp-test'],
+            $this->globalArray('_wp_submenu_nopriv', 'themes.php')['ghwp-test'],
         );
     }
 
@@ -86,7 +86,7 @@ class AdminMenuTest extends TestCase
             [DocumentationMenu::MENU_SLUG],
             array_values(
                 array_filter(
-                    array_column($GLOBALS['submenu']['themes.php'], 2),
+                    array_column($this->submenu('themes.php'), 2),
                     static fn(string $slug) => $slug ===
                         DocumentationMenu::MENU_SLUG,
                 ),
@@ -102,5 +102,32 @@ class AdminMenuTest extends TestCase
                 '<h1 class="ghwp-docs-title">',
             ),
         );
+    }
+
+    /**
+     * The entries WordPress added to the submenu of $parentSlug.
+     *
+     * @return array<mixed>
+     */
+    private function submenu(string $parentSlug): array
+    {
+        return $this->globalArray('submenu', $parentSlug);
+    }
+
+    /**
+     * An array in a WordPress global, by global name and key; empty if
+     * either isn't set.
+     *
+     * @return array<mixed>
+     */
+    private function globalArray(string $global, string $key): array
+    {
+        // WordPress leaves the menu globals unset for a user who gets no menu.
+        $array = $GLOBALS[$global] ?? [];
+        $this->assertIsArray($array);
+        $value = $array[$key] ?? [];
+        $this->assertIsArray($value);
+
+        return $value;
     }
 }
