@@ -7,17 +7,20 @@ namespace Gebruederheitz\Wordpress\AdminPage\Tests\Integration;
 use Gebruederheitz\Wordpress\AdminPage\AdminPage;
 use Gebruederheitz\Wordpress\AdminPage\Documentation\Attributes\DocumentationSection;
 use Gebruederheitz\Wordpress\AdminPage\Documentation\Section\Generic;
+use Gebruederheitz\Wordpress\AdminPage\Documentation\Section\Icons;
 use Gebruederheitz\Wordpress\AdminPage\Documentation\Section\Shortcodes;
 use Gebruederheitz\Wordpress\AdminPage\Helper\AttributeReader;
 use Gebruederheitz\Wordpress\AdminPage\Tests\Fixtures\IconsWithUnusualNames;
 use Gebruederheitz\Wordpress\AdminPage\Tests\Fixtures\ShortcodeWithMarkup;
+use Gebruederheitz\Wordpress\AdminPage\Tests\Fixtures\ShortcodeWithMarkupWithoutParameters;
 use Gebruederheitz\Wordpress\AdminPage\Tests\Fixtures\StaticSection;
 use Gebruederheitz\Wordpress\AdminPage\Tests\Integration\Support\TestCase;
+use PHPUnit\Framework\Attributes\DataProvider;
 
 /**
  * The bundled templates escape late, by kind of value: plain text with
  * esc_html()/esc_attr(), intended HTML with wp_kses_post(), the styles
- * filter with wp_strip_all_tags(). esc_html() and esc_attr() leave existing
+ * filter only kept from closing <style>. esc_html() and esc_attr() leave existing
  * entities alone, so values that already contain `&amp;` aren't encoded twice.
  */
 class TemplateEscapingTest extends TestCase
@@ -82,58 +85,110 @@ class TemplateEscapingTest extends TestCase
 
     public function testTranslatedHeadingsAreText(): void
     {
-        (new AdminPage('ghwp-test'))->addSection(new Shortcodes());
+        (new AdminPage('ghwp-test', i18nNamespace: 'ghwp-escaping'))
+            ->addSection(new Shortcodes())
+            ->addSection(new Icons());
         add_filter(
             'gettext',
-            static fn(string $translation, string $text): string => $text ===
-            'Beschreibung'
-                ? 'Notes & <hints>'
+            static fn(
+                string $translation,
+                string $text,
+                string $domain,
+            ): string => $domain === 'ghwp-escaping'
+                ? $translation . ' & <i>'
                 : $translation,
             10,
-            2,
+            3,
         );
 
-        $this->assertStringContainsString(
-            '<th>Notes &amp; &lt;hints&gt;</th>',
-            $this->renderPage(),
-        );
+        $html = $this->renderPage();
+
+        foreach (
+            [
+                '<th>Shortcode',
+                '<th colspan="2">Parameter',
+                '<th>Beschreibung',
+                '<th>Beispiele',
+                '<th>Partial-Name',
+                '<th>Preview',
+            ]
+            as $heading
+        ) {
+            $this->assertStringContainsString(
+                $heading . ' &amp; &lt;i&gt;</th>',
+                $html,
+            );
+        }
     }
 
-    public function testStylesFilterCannotCloseTheStyleElement(): void
+    /**
+     * CSS passes unchanged, including a "<" in range media queries and
+     * strings; only "</style", in any case, is written as "<\\/style".
+     */
+    public function testStylesFilterKeepsCssButCannotCloseTheStyleElement(): void
     {
         new AdminPage('ghwp-test');
         add_filter(
             'ghwp_filter_documentation_page_styles',
             static fn(string $styles): string => $styles .
-                '.list > li { color: red; }' .
-                '</style><script>alert("styles")</script><style>',
+                '@media (width<600px){a{color:red}} .list > li{content:"<b>"}' .
+                '</style><script>alert("styles")</script></STYLE >',
         );
 
         $html = $this->renderPage();
 
-        $this->assertStringContainsString('.list > li { color: red; }', $html);
-        $this->assertStringNotContainsString('alert("styles")', $html);
-        $this->assertSame(1, substr_count($html, '<style>'));
-        $this->assertSame(1, substr_count($html, '</style>'));
+        $this->assertStringContainsString(
+            '@media (width<600px){a{color:red}} .list > li{content:"<b>"}' .
+                '<\\/style><script>alert("styles")</script><\\/style >',
+            $html,
+        );
+        $this->assertSame(1, preg_match_all('~</style~i', $html));
     }
 
-    public function testShortcodeNamesAndParameterNamesAreText(): void
+    /**
+     * The row template renders shortcodes with and without parameters in
+     * separate branches.
+     *
+     * @return array<string, array{0: class-string}>
+     */
+    public static function shortcodesWithMarkup(): array
     {
-        $html = $this->renderShortcodeRow();
+        return [
+            'with parameters' => [ShortcodeWithMarkup::class],
+            'without parameters' => [
+                ShortcodeWithMarkupWithoutParameters::class,
+            ],
+        ];
+    }
 
+    /**
+     * @param class-string $class
+     */
+    #[DataProvider('shortcodesWithMarkup')]
+    public function testShortcodeNamesAreText(string $class): void
+    {
         $this->assertStringContainsString(
             '<pre><code>q&amp;a &quot;&lt;faq&gt;&quot;</code></pre>',
-            $html,
-        );
-        $this->assertStringContainsString(
-            '<td>open&lt;&quot;&amp;</td>',
-            $html,
+            $this->renderShortcodeRow($class),
         );
     }
 
-    public function testShortcodeExamplesShowTheirHtmlAsCode(): void
+    public function testParameterNamesAreText(): void
     {
-        $html = $this->renderShortcodeRow();
+        $this->assertStringContainsString(
+            '<td>open&lt;&quot;&amp;</td>',
+            $this->renderShortcodeRow(ShortcodeWithMarkup::class),
+        );
+    }
+
+    /**
+     * @param class-string $class
+     */
+    #[DataProvider('shortcodesWithMarkup')]
+    public function testShortcodeExamplesShowTheirHtmlAsCode(
+        string $class,
+    ): void {
+        $html = $this->renderShortcodeRow($class);
 
         $this->assertStringContainsString(
             '<code lang="html">[q&amp;a]&lt;b&gt;Why?&lt;/b&gt;[/q&amp;a]</code>',
@@ -145,11 +200,23 @@ class TemplateEscapingTest extends TestCase
         );
     }
 
-    public function testShortcodeDescriptionsKeepAllowedHtmlButNoScripts(): void
-    {
-        $html = $this->renderShortcodeRow();
+    /**
+     * @param class-string $class
+     */
+    #[DataProvider('shortcodesWithMarkup')]
+    public function testShortcodeDescriptionsKeepAllowedHtmlButNoScripts(
+        string $class,
+    ): void {
+        $html = $this->renderShortcodeRow($class);
 
         $this->assertStringContainsString('Lists <em>questions</em>.', $html);
+        $this->assertStringNotContainsString('<script>', $html);
+    }
+
+    public function testParameterDescriptionsKeepAllowedHtmlButNoScripts(): void
+    {
+        $html = $this->renderShortcodeRow(ShortcodeWithMarkup::class);
+
         $this->assertStringContainsString(
             '<td>Opens the <strong>first</strong> answer.',
             $html,
@@ -226,11 +293,12 @@ class TemplateEscapingTest extends TestCase
         return $this->renderAdminPage('themes.php', 'ghwp-test');
     }
 
-    private function renderShortcodeRow(): string
+    /**
+     * @param class-string $class
+     */
+    private function renderShortcodeRow(string $class): string
     {
-        $doc = AttributeReader::getShortcodeDocumentation(
-            ShortcodeWithMarkup::class,
-        );
+        $doc = AttributeReader::getShortcodeDocumentation($class);
         $this->assertNotNull($doc);
 
         return $this->capture(

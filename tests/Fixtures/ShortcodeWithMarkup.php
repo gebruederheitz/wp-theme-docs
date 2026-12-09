@@ -11,12 +11,22 @@ use Gebruederheitz\Wordpress\AdminPage\Documentation\Attributes\ShortcodeDocumen
  * allowed and disallowed HTML, and an example containing HTML.
  */
 #[ShortcodeDocumentation(
-    shortcode: 'q&a "<faq>"',
-    description: 'Lists <em>questions</em>.<script>alert("description")</script>',
+    shortcode: self::SHORTCODE,
+    description: self::DESCRIPTION,
     parameters: [
         'open<"&' =>
             'Opens the <strong>first</strong> answer.<script>alert("parameter")</script>',
     ],
-    examples: ['[q&a]<b>Why?</b>[/q&a]', '[q&a title="Q&amp;A" /]'],
+    examples: self::EXAMPLES,
 )]
-class ShortcodeWithMarkup {}
+class ShortcodeWithMarkup
+{
+    public const SHORTCODE = 'q&a "<faq>"';
+
+    public const DESCRIPTION = 'Lists <em>questions</em>.<script>alert("description")</script>';
+
+    public const EXAMPLES = [
+        '[q&a]<b>Why?</b>[/q&a]',
+        '[q&a title="Q&amp;A" /]',
+    ];
+}

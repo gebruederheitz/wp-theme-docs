@@ -50,7 +50,7 @@ Everything is wired through WordPress filter hooks; there is no central registry
   - `Generic` renders `description` as Markdown only if `markdown: true` and the optional `fastvolt/markdown` package is installed; otherwise the description is output as raw HTML.
 - **`Documentation/Traits/*`** are the deprecated pre-attribute registration path (`addDocumentation()`), kept for backwards compatibility. `util/phpstan_trait_test_dummy.php` exists only so phpstan analyses these traits (it is listed in `.phpstan.neon` paths); remove both together when the traits go.
 - Page styles can be extended through the `ghwp_filter_documentation_page_styles` filter in the page template. Default template strings are partly German (e.g. `Beschreibung`, `Beispiele`) and go through `esc_html__()` with the page's i18n namespace (default `ghwp`).
-- Templates escape late, by kind of value: plain text through `esc_html()`/`esc_attr()`, intended HTML (descriptions, `Generic` content) through `wp_kses_post()`, the styles filter through `wp_strip_all_tags()`; `Generic::renderAnchor()` builds markup in `src/` and escapes there. Existing entities such as `&amp;` aren't encoded twice.
+- Templates escape late, by kind of value: plain text through `esc_html()`/`esc_attr()`, intended HTML (descriptions, `Generic` content) through `wp_kses_post()`, the styles filter only with `</style` neutralised, so CSS containing `<` survives; `Generic::renderAnchor()` builds markup in `src/` and escapes there. Existing entities such as `&amp;` aren't encoded twice.
 
 Hook names, override paths and template `$args` shapes are public API that consuming themes depend on: changing them is a breaking change and needs a README migration note.
 

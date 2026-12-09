@@ -55,7 +55,9 @@
     }
     <?php
         $styles = apply_filters('ghwp_filter_documentation_page_styles', '', $page);
-        echo is_string($styles) ? wp_strip_all_tags($styles) : '';
+        // Only "</style" can end the element early. Written as "<\/style", it
+        // means the same inside a CSS string, and all other CSS stays intact.
+        echo is_string($styles) ? str_ireplace('</style', '<\/style', $styles) : '';
     ?>
 </style>
 <h1 class="ghwp-docs-title"><?= esc_html($page->getTitle()) ?></h1>
