@@ -8,10 +8,10 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## Commands
 
-Tooling runs through [go-task](https://taskfile.dev) (`Taskfile.yaml`). Node and PHP versions are pinned in `.tool-versions` (asdf; it is resolved from `util/` too). `.ddev/config.yaml` repeats both (`php_version`, `nodejs_version`) and moves with it.
+Tooling runs through [go-task](https://taskfile.dev) (`Taskfile.yaml`). Node and PHP versions are pinned in `.tool-versions` (asdf). `.ddev/config.yaml` repeats both (`php_version`, `nodejs_version`) and moves with it.
 
 ```bash
-task install    # composer install + npm install in util/
+task install    # composer install + npm install
 task test       # php -l on src/, templates/, tests/, then the unit and the integration suite
 task lint       # prettier check on src/ and tests/ + phpstan
 task prettier   # prettier --write on src/ and tests/
@@ -24,7 +24,7 @@ vendor/bin/phpunit --filter testRendersTheDefaultPageTemplate  # one test method
 
 CI (`.github/workflows/test.yml`) runs `task test` on every supported PHP line, each against the locked WordPress and the oldest WordPress version tested (the `wordpress` matrix entry, stated in the README; change both together), and `task lint` on the versions in `.tool-versions`. The DDEV WordPress install (see below) is for manual end-to-end checks.
 
-Prettier with `@prettier/plugin-php` (config `.prettierrc`, node tooling lives in `util/`) covers `src/` and `tests/`, not `templates/`. PHPStan (`.phpstan.neon`) analyses `src/`, `templates/` (which call WordPress directly, so deprecated API shows up there) and `tests/`; templates declare their `$args` in a `@var` docblock.
+Prettier with `@prettier/plugin-php` (config `.prettierrc`; the Node tooling, `package.json`, lives in the repository root) covers `src/` and `tests/`, not `templates/`. PHPStan (`.phpstan.neon`) analyses `src/`, `templates/` (which call WordPress directly, so deprecated API shows up there) and `tests/`; templates declare their `$args` in a `@var` docblock.
 
 ## PHP versions
 
@@ -80,4 +80,4 @@ The tracked test fixture lives in `.wp/wp-content/`. Everything else there (uplo
 ## Releases and commits
 
 - Commit messages follow Conventional Commits (`feat:`, `fix:`, `chore:`, `docs:`, `style:`).
-- `task release` runs release-it from `util/` (config `util/.release-it.yaml`): it must run on `main`, asks interactively for the version, bumps `util/package.json`, commits `[chore] Release v<version>`, tags, **pushes**, and opens a prefilled GitHub release in the browser. Only run it when the user asks for a release. Nothing is published to npm. Composer versions come from the git tags; `composer.json` holds no version.
+- `task release` runs release-it (config `.release-it.yaml`): it must run on `main`, asks interactively for the version, bumps `package.json`, commits `chore: Release v<version>`, tags, **pushes**, and opens a prefilled GitHub release in the browser. Only run it when the user asks for a release. Nothing is published to npm. Composer versions come from the git tags; `composer.json` holds no version.
