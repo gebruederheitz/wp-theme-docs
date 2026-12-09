@@ -559,6 +559,21 @@ Check the callbacks you added to these hooks, whether directly via
 `add_filter()` or through `addSection()`, `ShortcodeDocumentation::register()`
 and `DocumentationSection::register()`.
 
+#### 5. The default templates escape their output
+
+- Titles, shortcode and parameter names, icon names and examples are output as
+  plain text, so HTML in them is displayed as text. Examples are displayed as
+  code instead of being rendered.
+- Shortcode and parameter descriptions and the content of generic sections
+  still allow HTML, but are filtered through `wp_kses_post()`: scripts and other
+  tags it doesn't allow are removed.
+- The result of the `ghwp_filter_documentation_page_styles` filter is stripped
+  of tags.
+
+Check whether you put HTML into titles or names on purpose, and whether your
+descriptions use markup beyond what `wp_kses_post()` allows. Themes that
+override the templates are not affected, but should escape their output as well.
+
 ### v2 to v3
 
 We've removed the deprecated Doctrine\Annotations and replaced them with native
