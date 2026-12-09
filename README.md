@@ -13,9 +13,10 @@ via composer:
 
 Make sure you have Composer autoload or an alternative class loader present.
 
-Tested with WordPress 6.4 and later (older versions aren't tested, see
-[Tests](#tests)). Requires the PHP version in `require.php` of
-`composer.json`.
+Requires WordPress 6.4 or later: that's the oldest version tested (see
+[Tests](#tests)), and Composer won't install this package next to an older
+`johnpbloch/wordpress-core` (`conflict` in `composer.json`). Requires the PHP
+version in `require.php` of `composer.json`.
 
 ## Usage
 
@@ -517,7 +518,9 @@ Two PHPUnit suites, run one after the other in separate processes:
   database server, DDEV or Docker is needed.
 
 CI runs both suites on every supported PHP line, against the WordPress in
-`composer.lock` and against the oldest WordPress version tested (see above).
+`composer.lock` and against the oldest WordPress version supported (see above).
+The lock follows the latest WordPress release: Dependabot opens a pull request
+for each one.
 Deprecations fail the run only when our code raises them; those that
 WordPress core raises within itself on newer PHP lines are ignored.
 

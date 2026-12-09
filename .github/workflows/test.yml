@@ -31,9 +31,10 @@ jobs:
         # changing require.php and config.platform.php in composer.json as well.
         php: ['8.3', '8.4', '8.5', '8.6']
         # "locked": the version in composer.lock (Dependabot bumps it). The
-        # other entry is the minimum WordPress version stated in the README;
-        # change both together. PHP deprecations that core raises on newer PHP
-        # lines don't fail the run (phpunit.xml.dist ignores indirect ones).
+        # other entry is the minimum WordPress version: the `conflict` in
+        # composer.json and the README state it; change them together. PHP
+        # deprecations that core raises on newer PHP lines don't fail the run
+        # (phpunit.xml.dist ignores indirect ones).
         wordpress: ['locked', '6.4']
         canary: [false]
         # Canaries: PHP lines not supported yet, tested early without blocking.

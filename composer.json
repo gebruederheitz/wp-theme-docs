@@ -40,12 +40,15 @@
         "phpstan/phpstan": "^2.3.7",
         "szepeviktor/phpstan-wordpress": "^v2.0.4",
         "wecodemore/wpstarter": "~2.0",
-        "johnpbloch/wordpress-core": "7.1.*@stable",
+        "johnpbloch/wordpress-core": ">=6.4",
         "fastvolt/markdown": "^0.2.5",
         "phpunit/phpunit": "^12.5.13",
         "gebruederheitz/wp-test-support": "dev-feat/sqlite-peer-dependency",
         "phpstan/phpstan-deprecation-rules": "^2.0",
         "wp-plugin/sqlite-database-integration": "^3.2"
+    },
+    "conflict": {
+        "johnpbloch/wordpress-core": "<6.4"
     },
     "scripts": {
         "lint": "phpstan analyse -c .phpstan.neon --memory-limit=2G",

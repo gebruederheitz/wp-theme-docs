@@ -22,7 +22,7 @@ vendor/bin/phpunit --filter AdminPageTest                 # one test class
 vendor/bin/phpunit --filter testRendersTheDefaultPageTemplate  # one test method
 ```
 
-CI (`.github/workflows/test.yml`) runs `task test` on every supported PHP line, each against the locked WordPress and the oldest WordPress version tested (the `wordpress` matrix entry, stated in the README; change both together), and `task lint` on the versions in `.tool-versions`. The DDEV WordPress install (see below) is for manual end-to-end checks.
+CI (`.github/workflows/test.yml`) runs `task test` on every supported PHP line, each against the locked WordPress and the oldest WordPress version supported (the `wordpress` matrix entry), and `task lint` on the versions in `.tool-versions`. The lock follows the latest WordPress release (`require-dev` has no upper bound; Dependabot opens a pull request for each release). The minimum is enforced for consumers by `conflict` in `composer.json` and tested by that matrix entry: change the matrix entry, the `conflict`, the `require-dev` floor and the README together. The DDEV WordPress install (see below) is for manual end-to-end checks.
 
 Prettier with `@prettier/plugin-php` (config `.prettierrc`; the Node tooling, `package.json`, lives in the repository root) covers `src/` and `tests/`, not `templates/`. PHPStan (`.phpstan.neon`) analyses `src/`, `templates/` (which call WordPress directly, so deprecated API shows up there) and `tests/`; templates declare their `$args` in a `@var` docblock. At level 9, values typed `mixed` (filter results, globals) are narrowed before use, not cast or ignored; public methods that lack a native return type get it as PHPDoc only, because adding a native one would break subclasses that override them.
 

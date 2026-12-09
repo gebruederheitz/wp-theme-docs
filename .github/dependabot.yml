@@ -1,0 +1,8 @@
+version: 2
+updates:
+  # Composer dev dependencies, among them WordPress core: the lock follows
+  # each new release through a pull request, which CI tests on every row.
+  - package-ecosystem: composer
+    directory: /
+    schedule:
+      interval: weekly
