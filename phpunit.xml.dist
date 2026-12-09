@@ -26,12 +26,16 @@
             <directory>tests/Integration</directory>
         </testsuite>
     </testsuites>
-    <!-- Deprecations count as first-party (and fail the run) when triggered
-         from these paths, e.g. a call to a #[Deprecated] library method. -->
-    <source>
+    <!-- Only first-party deprecations fail the run: those raised in these
+         paths (tests/ holds the integration helpers and the fixture theme and
+         plugin), or raised by third-party code that these paths call. PHP
+         deprecations that WordPress core raises on its own are ignored
+         (decision on #5). -->
+    <source ignoreIndirectDeprecations="true">
         <include>
             <directory>src</directory>
             <directory>templates</directory>
+            <directory>tests</directory>
         </include>
     </source>
 </phpunit>
