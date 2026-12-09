@@ -64,4 +64,4 @@ The tracked test fixture lives in `.wp/wp-content/`. Everything else there (uplo
 ## Releases and commits
 
 - Commit messages follow Conventional Commits (`feat:`, `fix:`, `chore:`, `docs:`, `style:`).
-- `task release` runs release-it from `util/` (config `util/.release-it.yaml`): it must run on `main`, asks interactively for the version, bumps `util/package.json`, commits `[chore] Release v<version>`, tags, **pushes**, and opens a prefilled GitHub release in the browser. Only run it when the user asks for a release. Nothing is published to npm. Composer versions come from the git tags; `composer.json` holds no version.
+- `task release` runs release-it from `util/` (config `util/.release-it.yaml`): it must run on `main`, asks interactively for the version, bumps `util/package.json`, commits `chore: Release v<version>`, tags, **pushes**, and opens a prefilled GitHub release in the browser. Only run it when the user asks for a release. Nothing is published to npm. Composer versions come from the git tags; `composer.json` holds no version.
