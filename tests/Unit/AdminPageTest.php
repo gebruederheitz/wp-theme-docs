@@ -18,8 +18,8 @@ class AdminPageTest extends TestCase
     {
         $page = new AdminPage('extras');
 
-        $this->assertContains(
-            [$page, 'onAdminMenu'],
+        $this->assertSame(
+            [[$page, 'onAdminMenu']],
             $this->wp->actionsFor('admin_menu'),
         );
         $this->assertSame([], $this->wp->callsTo('addSubmenuPage'));
@@ -98,6 +98,15 @@ class AdminPageTest extends TestCase
         [[, $pageTitle, $menuTitle]] = $this->wp->callsTo('addSubmenuPage');
         $this->assertSame('Werkzeuge', $pageTitle);
         $this->assertSame('Werkzeuge', $menuTitle);
+    }
+
+    public function testNullTextDomainFallsBackToTheDefault(): void
+    {
+        $page = new AdminPage('extras', i18nNamespace: null);
+        $fromFactory = AdminPage::factory('extras', i18nNamespace: null);
+
+        $this->assertSame('ghwp', $page->getI18nNamespace());
+        $this->assertSame('ghwp', $fromFactory->getI18nNamespace());
     }
 
     public function testSectionsHookIsPrefixedWithTheMenuSlug(): void

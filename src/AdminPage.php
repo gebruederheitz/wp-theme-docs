@@ -62,7 +62,7 @@ class AdminPage
     ) {
         $this->menuSlug = $menuSlug;
         $this->overridePath = $overridePath ?: static::DEFAULT_OVERRIDE_PATH;
-        $this->i18nNamespace = $i18nNamespace;
+        $this->i18nNamespace = $i18nNamespace ?? $this->i18nNamespace;
 
         if (!empty($title)) {
             $this->title = $title;
