@@ -14,10 +14,6 @@
         }
     },
     "repositories": {
-        "wp-test-support-main-until-released": {
-            "type": "vcs",
-            "url": "https://github.com/gebruederheitz/wp-test-support"
-        },
         "wp-packages": {
             "type": "composer",
             "url": "https://repo.wp-packages.org",
@@ -44,7 +40,7 @@
         "johnpbloch/wordpress": ">=6.4",
         "fastvolt/markdown": "^0.2.5",
         "phpunit/phpunit": "^12.5.13",
-        "gebruederheitz/wp-test-support": "dev-main",
+        "gebruederheitz/wp-test-support": "^1.0",
         "phpstan/phpstan-deprecation-rules": "^2.0",
         "wp-plugin/sqlite-database-integration": "^3.2"
     },
