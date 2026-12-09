@@ -3,6 +3,7 @@
 namespace Gebruederheitz\Wordpress\AdminPage\Documentation;
 
 use Gebruederheitz\Wordpress\AdminPage\AdminPage;
+use Gebruederheitz\Wordpress\AdminPage\AdminPageSectionInterface;
 use Gebruederheitz\Wordpress\AdminPage\Helper\WordPress;
 
 class DocumentationMenu extends AdminPage
@@ -15,6 +16,9 @@ class DocumentationMenu extends AdminPage
 
     protected const MENU_TITLE_NAMESPACE = 'ghwp';
 
+    /**
+     * @param array<AdminPageSectionInterface>|null $sections
+     */
     public function __construct(
         ?array $sections = [],
         ?string $title = null,

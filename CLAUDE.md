@@ -16,7 +16,7 @@ task test       # php -l on src/, templates/, tests/, then the unit and the inte
 task lint       # prettier check on src/ and tests/ + phpstan
 task prettier   # prettier --write on src/ and tests/
 task release    # lint, then release-it (see Releases)
-composer lint   # phpstan only (level 5, WordPress extension, config in .phpstan.neon)
+composer lint   # phpstan only (level 9, WordPress extension, deprecation rules, config in .phpstan.neon)
 vendor/bin/phpunit --testsuite integration               # one suite
 vendor/bin/phpunit --filter AdminPageTest                 # one test class
 vendor/bin/phpunit --filter testRendersTheDefaultPageTemplate  # one test method
@@ -24,7 +24,7 @@ vendor/bin/phpunit --filter testRendersTheDefaultPageTemplate  # one test method
 
 CI (`.github/workflows/test.yml`) runs `task test` on every supported PHP line, each against the locked WordPress and the oldest WordPress version tested (the `wordpress` matrix entry, stated in the README; change both together), and `task lint` on the versions in `.tool-versions`. The DDEV WordPress install (see below) is for manual end-to-end checks.
 
-Prettier with `@prettier/plugin-php` (config `.prettierrc`; the Node tooling, `package.json`, lives in the repository root) covers `src/` and `tests/`, not `templates/`. PHPStan (`.phpstan.neon`) analyses `src/`, `templates/` (which call WordPress directly, so deprecated API shows up there) and `tests/`; templates declare their `$args` in a `@var` docblock.
+Prettier with `@prettier/plugin-php` (config `.prettierrc`; the Node tooling, `package.json`, lives in the repository root) covers `src/` and `tests/`, not `templates/`. PHPStan (`.phpstan.neon`) analyses `src/`, `templates/` (which call WordPress directly, so deprecated API shows up there) and `tests/`; templates declare their `$args` in a `@var` docblock. At level 9, values typed `mixed` (filter results, globals) are narrowed before use, not cast or ignored; public methods that lack a native return type get it as PHPDoc only, because adding a native one would break subclasses that override them.
 
 ## PHP versions
 
@@ -40,7 +40,7 @@ Don't copy version numbers into docs or configs; point to these files.
 
 Everything is wired through WordPress filter hooks; there is no central registry object.
 
-- **WordPress calls** in `src/` go through the `Helper\WordPress` wrapper (see Tests); templates call WordPress directly.
+- **WordPress calls** in `src/` go through the `Helper\WordPress` wrapper (see Tests); templates call WordPress directly. Filter results are checked with `Helper\FilterResult` (`@internal`), which throws an `UnexpectedValueException` naming the hook when a callback returns the wrong type.
 - **`AdminPage`** registers a submenu page on `admin_menu`. Its sections are the result of `apply_filters('ghwp_filter_sections_{menuSlug}', [])` (`getSectionsHook()`). `addSection()` / `addSections()` just `add_filter` the section's `onPageSections()` callback onto that hook, so sections can also be added from anywhere with a plain `add_filter`.
 - **`DocumentationMenu`** is a preconfigured `AdminPage` (slug `ghwp-help`, under `themes.php`) with a different constructor signature. The inherited static `AdminPage::factory()` returns a plain `AdminPage`, not a `DocumentationMenu`.
 - **Sections** implement `AdminPageSectionInterface`. `AbstractAdminPageSection` provides the template mechanics: `render()` calls `load_template()` with `$args = [$page, $section]`, using `getOverridePath()` if `locate_template()` finds it in the active theme, else `getDefaultPartial()` (a file in `templates/`). Templates unpack `[$page, $section] = $args`. The page template itself (`templates/documentation-page.php`) works the same way, with `$args = [$page]` and override path `template-parts/meta/docs/documentation-page.php`.

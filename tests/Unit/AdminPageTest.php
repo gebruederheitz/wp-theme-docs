@@ -63,6 +63,10 @@ class AdminPageTest extends TestCase
         $this->assertSame('Tools Title', $page->getTitle());
         $this->assertSame('my-domain', $page->getI18nNamespace());
         $this->assertSame(
+            'ghwp',
+            (new AdminPage('extras', i18nNamespace: null))->getI18nNamespace(),
+        );
+        $this->assertSame(
             [
                 [
                     'tools.php',
@@ -155,6 +159,7 @@ class AdminPageTest extends TestCase
             $this->wp->callsTo('locateTemplate')[0],
         );
         [[$template, $loadOnce, $args]] = $this->wp->callsTo('loadTemplate');
+        $this->assertIsString($template);
         $this->assertSame(
             realpath(__DIR__ . '/../../templates/documentation-page.php'),
             realpath($template),

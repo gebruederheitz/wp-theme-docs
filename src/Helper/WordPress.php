@@ -36,6 +36,8 @@ class WordPress extends Singleton
 
     /**
      * @see apply_filters()
+     *
+     * @param non-empty-string $hookName
      */
     public function applyFilters(string $hookName, mixed $value): mixed
     {

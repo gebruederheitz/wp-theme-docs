@@ -10,11 +10,15 @@ use ReflectionException;
 
 class AttributeReader
 {
+    /** @var ReflectionClass<object> */
     private ReflectionClass $reflectionClass;
 
+    /**
+     * @throws ReflectionException
+     */
     public function __construct(string $className)
     {
-        $this->reflectionClass = new ReflectionClass($className);
+        $this->reflectionClass = self::reflect($className);
     }
 
     public function getShortcodeDocumentationReader(): ShortcodeDocumentation|null
@@ -37,7 +41,7 @@ class AttributeReader
     public static function getShortcodeDocumentation(
         string $className,
     ): ShortcodeDocumentation|null {
-        $reflectionClass = new ReflectionClass($className);
+        $reflectionClass = self::reflect($className);
         /** @var array<ReflectionAttribute<ShortcodeDocumentation>> $attributes */
         $attributes = $reflectionClass->getAttributes(
             ShortcodeDocumentation::class,
@@ -56,7 +60,7 @@ class AttributeReader
      */
     public static function getDocumentationSections(string $className): array
     {
-        $reflectionClass = new ReflectionClass($className);
+        $reflectionClass = self::reflect($className);
         /** @var array<ReflectionAttribute<DocumentationSection>> $attributes */
         $attributes = $reflectionClass->getAttributes(
             DocumentationSection::class,
@@ -67,5 +71,22 @@ class AttributeReader
         }
 
         return [];
+    }
+
+    /**
+     * @return ReflectionClass<object>
+     *
+     * @throws ReflectionException If the class doesn't exist, as
+     *     ReflectionClass itself would.
+     */
+    private static function reflect(string $className): ReflectionClass
+    {
+        if (!class_exists($className)) {
+            throw new ReflectionException(
+                sprintf('Class "%s" does not exist', $className),
+            );
+        }
+
+        return new ReflectionClass($className);
     }
 }

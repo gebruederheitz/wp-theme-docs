@@ -28,6 +28,20 @@ class ShortcodesSectionTest extends TestCase
         );
     }
 
+    public function testSkipsRegisteredClassesWithoutTheAttribute(): void
+    {
+        ShortcodeDocumentation::register(\stdClass::class);
+        ShortcodeDocumentation::register(ShortcodeWithParameters::class);
+
+        $this->assertSame(
+            ['with-parameters'],
+            array_map(
+                fn($doc) => $doc->shortcode,
+                (new Shortcodes())->getDocumentedShortcodes(),
+            ),
+        );
+    }
+
     public function testListsNothingWithoutRegisteredShortcodes(): void
     {
         $this->assertSame([], (new Shortcodes())->getDocumentedShortcodes());
@@ -43,6 +57,7 @@ class ShortcodesSectionTest extends TestCase
         (new Shortcodes())->renderRow($doc);
 
         [[$template, $loadOnce, $args]] = $this->wp->callsTo('loadTemplate');
+        $this->assertIsString($template);
         $this->assertSame(
             realpath(__DIR__ . '/../../templates/shortcode-table-row.php'),
             realpath($template),

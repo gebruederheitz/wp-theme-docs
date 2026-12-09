@@ -122,9 +122,11 @@ class SectionTest extends TestCase
     ): void {
         $createSection()->render(new AdminPage('extras'));
 
+        $template = $this->wp->callsTo('loadTemplate')[0][0];
+        $this->assertIsString($template);
         $this->assertSame(
             realpath(__DIR__ . '/../../' . $defaultPartial),
-            realpath($this->wp->callsTo('loadTemplate')[0][0]),
+            realpath($template),
         );
     }
 
