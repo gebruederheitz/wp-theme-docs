@@ -11,20 +11,17 @@ tasks:
       - composer lint
 
   lint:js:
-    dir: util
     internal: true
     cmd: npm run lint
 
   prettier:
     desc: Make prettier process and fix all files in src/
-    dir: util
     deps: [install]
-    cmd: npx prettier -w ../src
+    cmd: npx prettier -w src
 
   release:
     desc: Create a tagged release to publish a new version of the package
     deps: [lint]
-    dir: util
     cmd: npm run release
 
   install-dependencies:
@@ -37,11 +34,10 @@ tasks:
 
   install:node:
     desc: Install Node.js dependencies
-    dir: util
     sources:
       - package.json
       - package-lock.json
-      - ../.tool-versions
+      - .tool-versions
     generates:
       - node_modules/**/*
     cmds:
