@@ -604,12 +604,14 @@ and `DocumentationSection::register()`.
 - Shortcode and parameter descriptions and the content of generic sections
   still allow HTML, but are filtered through `wp_kses_post()`: scripts and other
   tags it doesn't allow are removed.
-- The result of the `ghwp_filter_documentation_page_styles` filter is stripped
-  of tags.
+- The result of the `ghwp_filter_documentation_page_styles` filter is output as
+  CSS, except that `</style` is written as `<\/style`, so it can't end the
+  `<style>` element early. Anything but a string is ignored.
 
-Check whether you put HTML into titles or names on purpose, and whether your
-descriptions use markup beyond what `wp_kses_post()` allows. Themes that
-override the templates are not affected, but should escape their output as well.
+Check whether you put HTML into titles or names on purpose, whether your styles
+filter returns anything but CSS, and whether your descriptions use markup
+beyond what `wp_kses_post()` allows. Themes that override the templates are not
+affected, but should escape their output as well.
 
 ### v2 to v3
 
