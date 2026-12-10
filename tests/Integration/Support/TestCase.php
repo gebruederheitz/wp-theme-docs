@@ -8,7 +8,7 @@ use Gebruederheitz\Wordpress\AdminPage\Documentation\DocumentationMenu;
 use Gebruederheitz\WpTestSupport\TestCase as WordPressTestCase;
 
 /**
- * Runs against real WordPress: the fixture child theme
+ * Runs against real WordPress with the real wrapper: the fixture child theme
  * (tests/Fixtures/themes) is active and the fixture plugin
  * (tests/Fixtures/plugins) is loaded. wp-test-support puts hooks, the admin
  * menu, the current user and the database back after every test.

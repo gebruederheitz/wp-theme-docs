@@ -5,10 +5,9 @@ namespace Gebruederheitz\Wordpress\AdminPage\Documentation\Section;
 use Gebruederheitz\Wordpress\AdminPage\Documentation\Attributes\ShortcodeDocumentation;
 use Gebruederheitz\Wordpress\AdminPage\AdminPageSectionInterface;
 use Gebruederheitz\Wordpress\AdminPage\Helper\AttributeReader;
+use Gebruederheitz\Wordpress\AdminPage\Helper\FilterResult;
 use Gebruederheitz\Wordpress\AdminPage\AbstractAdminPageSection;
-
-use function apply_filters;
-use function load_template;
+use Gebruederheitz\Wordpress\AdminPage\Helper\WordPress;
 
 class Shortcodes extends AbstractAdminPageSection implements
     AdminPageSectionInterface
@@ -49,12 +48,17 @@ class Shortcodes extends AbstractAdminPageSection implements
      * @return list<ShortcodeDocumentation>
      *
      * @throws \ReflectionException If a registered class doesn't exist.
+     * @throws \UnexpectedValueException If a callback on the hook returns
+     *     anything but an array of class names.
      */
     public function getDocumentedShortcodes(): array
     {
-        $annotatedShortcodeClasses = apply_filters(
+        $annotatedShortcodeClasses = FilterResult::strings(
+            WordPress::getInstance()->applyFilters(
+                self::HOOK_SHORTCODE_DOCS,
+                [],
+            ),
             self::HOOK_SHORTCODE_DOCS,
-            [],
         );
 
         sort($annotatedShortcodeClasses);
@@ -68,7 +72,7 @@ class Shortcodes extends AbstractAdminPageSection implements
 
     public function renderRow(ShortcodeDocumentation $doc): void
     {
-        load_template(
+        WordPress::getInstance()->loadTemplate(
             __DIR__ . '/../../../templates/shortcode-table-row.php',
             false,
             [$doc],

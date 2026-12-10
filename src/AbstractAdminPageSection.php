@@ -2,8 +2,7 @@
 
 namespace Gebruederheitz\Wordpress\AdminPage;
 
-use function load_template;
-use function locate_template;
+use Gebruederheitz\Wordpress\AdminPage\Helper\WordPress;
 
 abstract class AbstractAdminPageSection implements AdminPageSectionInterface
 {
@@ -17,14 +16,21 @@ abstract class AbstractAdminPageSection implements AdminPageSectionInterface
 
     public function render(AdminPage $page): void
     {
-        load_template($this->getPartial(), false, [$page, $this]);
+        WordPress::getInstance()->loadTemplate($this->getPartial(), false, [
+            $page,
+            $this,
+        ]);
     }
 
     protected function getPartial(): string
     {
         $templatePathUsed = $this->getDefaultPartial();
 
-        if ($overriddenTemplate = locate_template($this->getOverridePath())) {
+        if (
+            $overriddenTemplate = WordPress::getInstance()->locateTemplate(
+                $this->getOverridePath(),
+            )
+        ) {
             $templatePathUsed = $overriddenTemplate;
         }
 
