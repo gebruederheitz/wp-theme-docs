@@ -509,12 +509,15 @@ constraint in `composer.json`; prettier reads it from there.
 ### Tests
 
 ```shell
-task test   # syntax check, integration suite
+task test   # syntax check, unit suite, integration suite
 task lint   # prettier and PHPStan
 ```
 
-PHPUnit suites:
+Two PHPUnit suites, run one after the other in separate processes:
 
+- **unit** (`tests/Unit/`) needs no WordPress: library code calls WordPress
+  only through the `Helper\WordPress` wrapper, which the tests replace with a
+  recording double.
 - **integration** (`tests/Integration/`) runs against real
   WordPress, through
   [gebruederheitz/wp-test-support](https://github.com/gebruederheitz/wp-test-support):
@@ -524,7 +527,7 @@ PHPUnit suites:
   with a fixture theme and plugin from `tests/Fixtures/`. No
   database server, DDEV or Docker is needed.
 
-CI runs the tests on every supported PHP line, against the WordPress in
+CI runs both suites on every supported PHP line, against the WordPress in
 `composer.lock` and against the oldest WordPress version supported (see above).
 The lock follows the latest WordPress release: Dependabot opens a pull request
 for each one.

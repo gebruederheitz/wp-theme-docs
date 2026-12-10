@@ -4,6 +4,7 @@ namespace Gebruederheitz\Wordpress\AdminPage\Documentation\Attributes;
 
 use Attribute;
 use Gebruederheitz\Wordpress\AdminPage\AdminPage;
+use Gebruederheitz\Wordpress\AdminPage\Helper\WordPress;
 
 #[Attribute(Attribute::TARGET_CLASS | Attribute::IS_REPEATABLE)]
 class DocumentationSection
@@ -26,7 +27,7 @@ class DocumentationSection
             $class = $identifier;
         }
 
-        add_filter(
+        WordPress::getInstance()->addFilter(
             AdminPage::HOOK_DOC_SECTIONS,
             fn($classes) => [...$classes, $class],
         );

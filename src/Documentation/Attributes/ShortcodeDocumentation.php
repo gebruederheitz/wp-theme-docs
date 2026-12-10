@@ -4,6 +4,7 @@ namespace Gebruederheitz\Wordpress\AdminPage\Documentation\Attributes;
 
 use Attribute;
 use Gebruederheitz\Wordpress\AdminPage\Documentation\Section\Shortcodes;
+use Gebruederheitz\Wordpress\AdminPage\Helper\WordPress;
 
 #[Attribute(Attribute::TARGET_CLASS)]
 class ShortcodeDocumentation
@@ -30,7 +31,7 @@ class ShortcodeDocumentation
             $class = $identifier;
         }
 
-        add_filter(
+        WordPress::getInstance()->addFilter(
             Shortcodes::HOOK_SHORTCODE_DOCS,
             fn($classes) => [...$classes, $class],
         );

@@ -14,7 +14,13 @@
          displayDetailsOnTestsThatTriggerNotices="true"
          displayDetailsOnTestsThatTriggerWarnings="true"
 >
+    <!-- Run each suite in its own process (composer test does): once the
+         integration suite has loaded WordPress, it stays loaded. -->
     <testsuites>
+        <!-- No WordPress: the library against a double of its wrapper. -->
+        <testsuite name="unit">
+            <directory>tests/Unit</directory>
+        </testsuite>
         <!-- Real WordPress on SQLite, through gebruederheitz/wp-test-support. -->
         <testsuite name="integration">
             <directory>tests/Integration</directory>
