@@ -50,7 +50,7 @@ AdminPage::__construct(
 | title | A title displayed as `<h1>` at the top of the page, will be run through `__()`. |
 | menuLocation | Where to append the new submenu. Popular places are `themes.php` or `tools.php`. |
 | menuTitle | An alternative text for the menu entry. Defaults to `$title`. |
-| overridePath | An alternative path where consumers can put overrides templates to use instead of `template-parts/meta/docs/documentation-page.php`. |
+| overridePath | An alternative path, relative to the theme root, where consumers can put override templates to use instead of `template-parts/meta/docs/documentation-page.php`. |
 | i18nNamespace | The namespace used for translations for menu titles, titles and within the default templates (`__(somestring, 'ghwp')`) |
 
 ### Adding sections
@@ -113,7 +113,7 @@ class MyDocsSection extends AbstractAdminPageSection {
     }
     /* Optional: Define an override path that can be used instead of your default */
     protected function getOverridePath() : string{
-        return get_theme_file_path('template-parts/meta/overrides/feature.php');
+        return 'template-parts/meta/overrides/feature.php';
     }
     
     /* Optional: Expose public methods for your template to use */
@@ -130,7 +130,7 @@ section:
 
 ```php
 <?php # template-parts/meta/docs/feature.php
-    [$docs, $section] = $args;
+    [$page, $section] = $args;
 ?>
 <ul>
     <?php foreach ($section->getSomeData() as $datum): ?>
@@ -140,6 +140,14 @@ section:
     <?php endforeach; ?>
 </ul>
 ```
+
+> **Note**
+>
+> Override paths – for sections as well as for the page itself – are relative
+> to the theme root and resolved with WordPress' `locate_template()`, which
+> looks in the child theme first, then in the parent theme. Don't pass an
+> absolute path (e.g. the result of `get_theme_file_path()`): it will never be
+> found, and the default template is rendered instead.
 
 Instead of setting the `$partial` property (or even extending the abstract class), 
 you can also implement a custom rendering method:
@@ -221,8 +229,8 @@ new \Gebruederheitz\Wordpress\Documentation\DocumentationMenu(null, 'Theme Docs!
 You can override the default template by creating a file in your theme's root
 directory under `template-parts/meta/docs/documentation-page.php`.
 
-Alternatively you may override this default path by supplying a second argument
-to the constructor:
+Alternatively you may override this default path by supplying a third argument
+to the constructor (relative to the theme root, like the default):
 
 ```php
 new DocumentationMenu(null, null, 'template-parts/special/docs.php');
@@ -437,7 +445,7 @@ The section template will be called with two arguments: an instance each of
 
 ```php
 <?php # template-parts/meta/docs/shortcodes.php
-    [$docs, $section] = $args;
+    [$page, $section] = $args;
 ?>
 ```
 
@@ -492,6 +500,79 @@ constraint in `composer.json`; prettier reads it from there.
 
 
 ## Migration
+
+### v3 to v4
+
+#### 1. PHP 8.3 or newer
+
+The package now requires a newer PHP version than v3 did; the constraint is the
+`require.php` entry in `composer.json`. Projects running an older PHP can't
+install v4: Composer keeps them on the latest v3 release. Upgrade PHP first,
+then the package.
+
+#### 2. WordPress 6.4 or newer
+
+4.x declares its WordPress minimum for the first time: 6.4. Projects that
+install WordPress through `johnpbloch/wordpress-core` can't install 4.x with an
+older core, because `composer.json` declares a `conflict` for it. Update
+WordPress to 6.4 or later, or stay on 3.x.
+
+#### 3. Override paths must be relative to the theme root
+
+Override paths are relative to the theme root. If your theme returns an absolute
+path from `getOverridePath()` (or passes one as `$overridePath` to the
+constructor), most likely copied from the custom section example in earlier
+versions of this README, the override was never found: the default template was
+rendered and nothing indicated the problem. This is fixed in the documentation
+only; the library behaves as before.
+
+To migrate, make the path relative to the theme root:
+
+```diff
+protected function getOverridePath(): string
+{
+-    return get_theme_file_path('template-parts/meta/overrides/feature.php');
++    return 'template-parts/meta/overrides/feature.php';
+}
+```
+
+Once the path is relative, **the override takes effect for the first time**, so
+before deploying the theme, check that the override template still works with the
+arguments it is now called with: `[$page, $section] = $args;` (the page template
+receives `[$page]`), and compare it with the current default template. If you
+would rather keep the default output, remove the override file or the
+`getOverridePath()` method.
+
+#### 4. Filtered sections and class names are checked
+
+Values returned on the registration hooks are now validated; anything else
+throws an `UnexpectedValueException` that names the hook:
+
+- `ghwp_filter_sections_{slug}` may only return sections that implement
+  `AdminPageSectionInterface` (as documented above). Before, any object with
+  `getTitle()` and `render()` was rendered.
+- `ghwp_filter_documented_shortcodes` and `ghwp_filter_documentation_sections`
+  may only receive class-name strings. Other entries failed before as well, with
+  a less helpful error.
+
+Check the callbacks you added to these hooks, whether directly via
+`add_filter()` or through `addSection()`, `ShortcodeDocumentation::register()`
+and `DocumentationSection::register()`.
+
+#### 5. The default templates escape their output
+
+- Titles, shortcode and parameter names, icon names and examples are output as
+  plain text, so HTML in them is displayed as text. Examples are displayed as
+  code instead of being rendered.
+- Shortcode and parameter descriptions and the content of generic sections
+  still allow HTML, but are filtered through `wp_kses_post()`: scripts and other
+  tags it doesn't allow are removed.
+- The result of the `ghwp_filter_documentation_page_styles` filter is stripped
+  of tags.
+
+Check whether you put HTML into titles or names on purpose, and whether your
+descriptions use markup beyond what `wp_kses_post()` allows. Themes that
+override the templates are not affected, but should escape their output as well.
 
 ### v2 to v3
 
