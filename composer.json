@@ -54,6 +54,9 @@
         "allow-plugins": {
             "johnpbloch/wordpress-core-installer": true,
             "composer/installers": true
+        },
+        "platform": {
+            "php": "8.3.0"
         }
     },
     "extra": {

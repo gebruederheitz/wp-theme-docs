@@ -516,6 +516,8 @@ PHPUnit suites:
   with a fixture theme and plugin from `tests/Fixtures/`. No
   database server, DDEV or Docker is needed.
 
+CI runs the tests on every supported PHP line, against the WordPress in
+`composer.lock`.
 Deprecations fail the run only when our code raises them; those that
 WordPress core raises within itself on newer PHP lines are ignored.
 

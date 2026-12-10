@@ -1,0 +1,26 @@
+name: CI
+
+on:
+  push:
+    branches:
+      - main
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+# The shared PHP library workflows; their inputs' descriptions and the README
+# of gebruederheitz/actions say what each does. The PHP lines come from
+# php-library-test's default (the PHP support policy).
+jobs:
+  # Every PHP line against the WordPress in composer.lock. Runs `task ci:test`.
+  test:
+    uses: gebruederheitz/actions/.github/workflows/php-library-test.yml@v1
+
+  # Prettier and PHPStan on the versions in .tool-versions. Runs `task ci:lint`.
+  lint:
+    uses: gebruederheitz/actions/.github/workflows/php-library-lint.yml@v1

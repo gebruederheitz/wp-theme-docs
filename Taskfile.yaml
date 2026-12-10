@@ -7,6 +7,16 @@ tasks:
     desc: Run basic linting with prettier & phpstan
     deps: [install]
     cmds:
+      - task: lint:run
+
+  ci:lint:
+    desc: Lint as CI does, on dependencies already installed (no install step)
+    cmds:
+      - task: lint:run
+
+  lint:run:
+    internal: true
+    cmds:
       - task: lint:js
       - composer lint
 
@@ -15,8 +25,13 @@ tasks:
     cmd: npm run lint
 
   test:
-    desc: Syntax-check, then run the integration suite on the PHP in use
+    desc: Syntax-check, then run the integration suite on the PHP in use (CI runs it on every supported PHP line)
     deps: [install:php]
+    cmds:
+      - task: test:run
+
+  ci:test:
+    desc: Test as CI does, on the dependencies a CI row has set up (no install or update step)
     cmds:
       - task: test:run
 
