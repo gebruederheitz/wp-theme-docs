@@ -1,7 +1,8 @@
 parameters:
-  level: 5
+  level: 9
   paths:
     - src/
+    - templates/
     - util/phpstan_trait_test_dummy.php
 includes:
   - vendor/szepeviktor/phpstan-wordpress/extension.neon

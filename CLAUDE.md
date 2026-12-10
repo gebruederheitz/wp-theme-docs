@@ -15,12 +15,12 @@ task install    # composer install + npm install
 task lint       # prettier check on src/ + phpstan
 task prettier   # prettier --write on src/
 task release    # lint, then release-it (see Releases)
-composer lint   # phpstan only (level 5, WordPress extension, config in .phpstan.neon)
+composer lint   # phpstan only (level 9, WordPress extension, config in .phpstan.neon)
 ```
 
 There is no automated test suite. Behaviour is checked manually in the DDEV WordPress install (see below).
 
-Prettier with `@prettier/plugin-php` (config `.prettierrc`; the Node tooling, `package.json`, lives in the repository root) only covers `src/`, not `templates/`.
+Prettier with `@prettier/plugin-php` (config `.prettierrc`; the Node tooling, `package.json`, lives in the repository root) only covers `src/`, not `templates/`. PHPStan (`.phpstan.neon`) analyses `src/` and `templates/`; templates declare their `$args` in a `@var` docblock. At level 9, values typed `mixed` (filter results, globals) are narrowed before use, not cast or ignored; public methods that lack a native return type get it as PHPDoc only, because adding a native one would break subclasses that override them.
 
 ## PHP versions
 

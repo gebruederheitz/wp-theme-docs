@@ -28,7 +28,7 @@ class Generic extends AbstractAdminPageSection implements
         ) {
             return \FastVolt\Helper\Markdown::new(sanitize: true)
                 ->setContent($this->docs->description)
-                ->getHtml();
+                ->getHtml() ?? '';
         }
 
         return $this->docs->description;

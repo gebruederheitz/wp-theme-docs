@@ -42,6 +42,14 @@ class Shortcodes extends AbstractAdminPageSection implements
         return 'template-parts/meta/docs/shortcodes.php';
     }
 
+    /**
+     * The documentation of every class registered on the hook, sorted by
+     * class name. Classes without the attribute are skipped.
+     *
+     * @return list<ShortcodeDocumentation>
+     *
+     * @throws \ReflectionException If a registered class doesn't exist.
+     */
     public function getDocumentedShortcodes(): array
     {
         $annotatedShortcodeClasses = apply_filters(
@@ -51,9 +59,11 @@ class Shortcodes extends AbstractAdminPageSection implements
 
         sort($annotatedShortcodeClasses);
 
-        return array_map(function ($className) {
+        $docs = array_map(function ($className) {
             return AttributeReader::getShortcodeDocumentation($className);
         }, $annotatedShortcodeClasses);
+
+        return array_values(array_filter($docs, fn($doc) => $doc !== null));
     }
 
     public function renderRow(ShortcodeDocumentation $doc): void

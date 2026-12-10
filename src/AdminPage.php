@@ -61,7 +61,7 @@ class AdminPage
     ) {
         $this->menuSlug = $menuSlug;
         $this->overridePath = $overridePath ?: static::DEFAULT_OVERRIDE_PATH;
-        $this->i18nNamespace = $i18nNamespace;
+        $this->i18nNamespace = $i18nNamespace ?? $this->i18nNamespace;
 
         if (!empty($title)) {
             $this->title = $title;
@@ -76,6 +76,9 @@ class AdminPage
         add_action('admin_menu', [$this, 'onAdminMenu']);
     }
 
+    /**
+     * @return non-empty-string
+     */
     public function getSectionsHook(): string
     {
         return self::HOOK_SECTIONS_PREFIX . $this->menuSlug;
@@ -106,6 +109,9 @@ class AdminPage
         return $this->i18nNamespace;
     }
 
+    /**
+     * @return array<AdminPageSectionInterface>
+     */
     public function getSections(): array
     {
         return apply_filters($this->getSectionsHook(), []);
@@ -121,6 +127,9 @@ class AdminPage
         $this->registerSubmenu();
     }
 
+    /**
+     * @return void
+     */
     public function renderSubmenu()
     {
         $templatePathUsed = static::PAGE_TEMPLATE_PATH;

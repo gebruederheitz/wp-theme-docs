@@ -1,5 +1,8 @@
 <?php
-    /** @var Gebruederheitz\Wordpress\AdminPage\Documentation\Attributes\ShortcodeDocumentation $doc */
+    /**
+     * @var array{0: \Gebruederheitz\Wordpress\AdminPage\Documentation\Attributes\ShortcodeDocumentation} $args
+     * @var \Gebruederheitz\Wordpress\AdminPage\Documentation\Attributes\ShortcodeDocumentation $doc
+     */
     [$doc] = $args;
 
     $parameters = $doc->parameters;

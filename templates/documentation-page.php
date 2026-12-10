@@ -67,8 +67,7 @@
 
 <?php foreach ($page->getSections() as $i => $section): ?>
     <div class="ghwp-docs-section">
-        <h2 id="section-<?= $i ?>" class="ghwp-docs-section"><?= $section->getTitle() ??
-    '' ?></h2>
+        <h2 id="section-<?= $i ?>" class="ghwp-docs-section"><?= $section->getTitle() ?></h2>
         <a href="#top" class="back-to-top">^ back to top</a>
         <?php $section->render($page); ?>
     </div>
