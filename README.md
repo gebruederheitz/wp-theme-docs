@@ -13,6 +13,14 @@ via composer:
 
 Make sure you have Composer autoload or an alternative class loader present.
 
+Requires WordPress 6.4 or later: that's the oldest version tested (see
+[Tests](#tests)), and Composer won't install this package next to an older
+WordPress from `johnpbloch/wordpress-core` or Roots' packages (Bedrock's
+`roots/wordpress`, `roots/wordpress-no-content` and `roots/wordpress-full`);
+see `conflict` in `composer.json`. WordPress installed by other means isn't
+checked. Requires the PHP
+version in `require.php` of `composer.json`.
+
 ## Usage
 
 ```php
@@ -517,7 +525,7 @@ PHPUnit suites:
   database server, DDEV or Docker is needed.
 
 CI runs the tests on every supported PHP line, against the WordPress in
-`composer.lock`.
+`composer.lock` and against the oldest WordPress version supported (see above).
 Deprecations fail the run only when our code raises them; those that
 WordPress core raises within itself on newer PHP lines are ignored.
 

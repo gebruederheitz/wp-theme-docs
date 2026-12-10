@@ -17,9 +17,14 @@ concurrency:
 # of gebruederheitz/actions say what each does. The PHP lines come from
 # php-library-test's default (the PHP support policy).
 jobs:
-  # Every PHP line against the WordPress in composer.lock. Runs `task ci:test`.
+  # Every PHP line against the WordPress in composer.lock
+  # and against the minimum WordPress version (keep it in step with the
+  # conflict entries and require-dev floors in composer.json and the README,
+  # see CLAUDE.md). Runs `task ci:test`.
   test:
     uses: gebruederheitz/actions/.github/workflows/php-library-test.yml@v1
+    with:
+      wordpress-versions: '["locked", "6.4"]'
 
   # Prettier and PHPStan on the versions in .tool-versions. Runs `task ci:lint`.
   lint:

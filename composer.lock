@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "ba009c92a20dc9db57c6231e06f44e92",
+    "content-hash": "69ba04f0867f09199c0c0cfdcb730df2",
     "packages": [
         {
             "name": "gebruederheitz/simple-singleton",
@@ -2709,9 +2709,7 @@
     ],
     "aliases": [],
     "minimum-stability": "stable",
-    "stability-flags": {
-        "johnpbloch/wordpress-core": 0
-    },
+    "stability-flags": {},
     "prefer-stable": false,
     "prefer-lowest": false,
     "platform": {
