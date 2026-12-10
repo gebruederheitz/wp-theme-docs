@@ -33,7 +33,7 @@ Prettier with `@prettier/plugin-php` (config `.prettierrc`; the Node tooling, `p
 
 ## PHP versions
 
-Two PHP versions matter:
+Two PHP versions matter, and the lock is resolved for the first:
 
 - **Minimum supported** (what consumers may run): `require.php` in `composer.json`, the single source; prettier reads it via `phpVersion: composer`. Library code in `src/` and `templates/` must not use language features newer than this minimum.
 - **Development**: `.tool-versions` and `php_version` in `.ddev/config.yaml`, which move together. It may be newer than the minimum, so code that runs locally is not proof that it runs on the minimum.
