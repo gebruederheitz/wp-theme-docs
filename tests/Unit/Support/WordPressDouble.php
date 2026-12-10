@@ -8,8 +8,8 @@ use Gebruederheitz\Wordpress\AdminPage\Helper\WordPress;
 
 /**
  * Test double of the WordPress wrapper: records every call and never touches
- * WordPress. Filters chain in registration order, passing the value only,
- * which is all the library uses. Actions are recorded but never run: tests
+ * WordPress. Filters chain in registration order, passing the value and any
+ * further arguments to every callback (no priorities, no accepted_args). Actions are recorded but never run: tests
  * call the registered handler themselves.
  */
 class WordPressDouble extends WordPress
@@ -84,11 +84,14 @@ class WordPressDouble extends WordPress
         return true;
     }
 
-    public function applyFilters(string $hookName, mixed $value): mixed
-    {
+    public function applyFilters(
+        string $hookName,
+        mixed $value,
+        mixed ...$args,
+    ): mixed {
         $this->record(__FUNCTION__, func_get_args());
         foreach ($this->filters[$hookName] ?? [] as $callback) {
-            $value = $callback($value);
+            $value = $callback($value, ...$args);
         }
 
         return $value;
@@ -99,6 +102,16 @@ class WordPressDouble extends WordPress
         $this->record(__FUNCTION__, func_get_args());
 
         return $this->translations[$domain][$text] ?? $text;
+    }
+
+    /**
+     * Encodes like esc_attr(), which leaves existing entities alone.
+     */
+    public function escAttr(string $text): string
+    {
+        $this->record(__FUNCTION__, func_get_args());
+
+        return htmlspecialchars($text, ENT_QUOTES, 'UTF-8', false);
     }
 
     public function addSubmenuPage(

@@ -153,6 +153,45 @@ class AdminPageTest extends TestCase
         $this->assertSame([], $other->getSections());
     }
 
+    public function testPageStylesAreEmptyWithoutCallbacks(): void
+    {
+        $this->assertSame('', (new AdminPage('extras'))->getPageStyles());
+    }
+
+    public function testPageStylesComeFromTheStylesHookWithThePage(): void
+    {
+        $page = new AdminPage('extras');
+        $received = null;
+        $this->wp->addFilter(AdminPage::HOOK_PAGE_STYLES, function (
+            string $styles,
+            AdminPage $filteredPage,
+        ) use (&$received): string {
+            $received = $filteredPage;
+
+            return $styles . '.custom { color: red; }';
+        });
+
+        $this->assertSame('.custom { color: red; }', $page->getPageStyles());
+        $this->assertSame($page, $received);
+    }
+
+    public function testPageStylesKeepCssButCannotCloseTheStyleElement(): void
+    {
+        $page = new AdminPage('extras');
+        $this->wp->addFilter(
+            AdminPage::HOOK_PAGE_STYLES,
+            fn(string $styles): string => $styles .
+                '@media (width<600px){a{color:red}} .list > li{content:"<b>"}' .
+                '</style><script>alert("styles")</script></STYLE >',
+        );
+
+        $this->assertSame(
+            '@media (width<600px){a{color:red}} .list > li{content:"<b>"}' .
+                '<\\/style><script>alert("styles")</script><\\/style >',
+            $page->getPageStyles(),
+        );
+    }
+
     public function testRendersTheDefaultPageTemplateWithThePage(): void
     {
         $page = new AdminPage('extras');

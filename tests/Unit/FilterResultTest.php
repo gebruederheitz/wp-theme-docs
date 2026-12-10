@@ -45,6 +45,19 @@ class FilterResultTest extends TestCase
         $page->getSections();
     }
 
+    public function testRejectsPageStylesThatAreNoString(): void
+    {
+        $page = new AdminPage('extras');
+        $this->wp->addFilter(AdminPage::HOOK_PAGE_STYLES, fn() => ['a{}']);
+
+        $this->expectException(UnexpectedValueException::class);
+        $this->expectExceptionMessage(
+            'Filter "ghwp_filter_documentation_page_styles" must return a string, got array.',
+        );
+
+        $page->getPageStyles();
+    }
+
     public function testRejectsClassNamesThatAreNoStrings(): void
     {
         $this->wp->addFilter(

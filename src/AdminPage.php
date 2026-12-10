@@ -16,6 +16,11 @@ class AdminPage
      */
     public const HOOK_DOC_SECTIONS = 'ghwp_filter_documentation_sections';
 
+    /**
+     * @hook ghwp_filter_documentation_page_styles: CSS added to the page's <style> element; receives the page as second argument.
+     */
+    public const HOOK_PAGE_STYLES = 'ghwp_filter_documentation_page_styles';
+
     protected const HOOK_SECTIONS_PREFIX = 'ghwp_filter_sections_';
 
     protected const DEFAULT_OVERRIDE_PATH = 'template-parts/meta/docs/documentation-page.php';
@@ -136,6 +141,29 @@ class AdminPage
             $this->getSectionsHook(),
             AdminPageSectionInterface::class,
         );
+    }
+
+    /**
+     * CSS that callbacks on the page styles hook add to the page's <style>
+     * element. "</style" is written as "<\/style", so the CSS can't end the
+     * element early: it means the same inside a CSS string, and all other CSS
+     * stays intact.
+     *
+     * @throws \UnexpectedValueException If a callback on the page styles hook
+     *     returns anything but a string.
+     */
+    public function getPageStyles(): string
+    {
+        $styles = FilterResult::string(
+            WordPress::getInstance()->applyFilters(
+                self::HOOK_PAGE_STYLES,
+                '',
+                $this,
+            ),
+            self::HOOK_PAGE_STYLES,
+        );
+
+        return str_ireplace('</style', '<\/style', $styles);
     }
 
     public function getTitle(): string

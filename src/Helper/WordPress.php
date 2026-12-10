@@ -39,9 +39,12 @@ class WordPress extends Singleton
      *
      * @param non-empty-string $hookName
      */
-    public function applyFilters(string $hookName, mixed $value): mixed
-    {
-        return apply_filters($hookName, $value);
+    public function applyFilters(
+        string $hookName,
+        mixed $value,
+        mixed ...$args,
+    ): mixed {
+        return apply_filters($hookName, $value, ...$args);
     }
 
     /**
@@ -52,6 +55,14 @@ class WordPress extends Singleton
     public function translate(string $text, string $domain = 'default'): mixed
     {
         return __($text, $domain);
+    }
+
+    /**
+     * @see esc_attr()
+     */
+    public function escAttr(string $text): string
+    {
+        return esc_attr($text);
     }
 
     /**
