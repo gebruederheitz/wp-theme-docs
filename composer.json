@@ -23,7 +23,8 @@
         "szepeviktor/phpstan-wordpress": "^v2.0.4",
         "wecodemore/wpstarter": "~2.0",
         "johnpbloch/wordpress-core": "7.1.*@stable",
-        "fastvolt/markdown": "^0.2.5"
+        "fastvolt/markdown": "^0.2.5",
+        "phpstan/phpstan-deprecation-rules": "^2.0"
     },
     "scripts": {
         "lint": "phpstan analyse -c .phpstan.neon --memory-limit=2G"

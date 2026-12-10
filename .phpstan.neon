@@ -6,3 +6,4 @@ parameters:
     - util/phpstan_trait_test_dummy.php
 includes:
   - vendor/szepeviktor/phpstan-wordpress/extension.neon
+  - vendor/phpstan/phpstan-deprecation-rules/rules.neon
