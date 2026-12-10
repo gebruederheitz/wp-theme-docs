@@ -19,9 +19,9 @@ use PHPUnit\Framework\Attributes\DataProvider;
 
 /**
  * The bundled templates escape late, by kind of value: plain text with
- * esc_html()/esc_attr(), intended HTML with wp_kses_post(), the styles
- * filter only kept from closing <style>. esc_html() and esc_attr() leave existing
- * entities alone, so values that already contain `&amp;` aren't encoded twice.
+ * esc_html()/esc_attr(), intended HTML with wp_kses_post(); page styles are
+ * kept from closing <style> in AdminPage::getPageStyles(), see the unit tests.
+ * esc_html() and esc_attr() leave existing entities alone, so values that already contain `&amp;` aren't encoded twice.
  */
 class TemplateEscapingTest extends TestCase
 {
@@ -125,26 +125,6 @@ class TemplateEscapingTest extends TestCase
      * CSS passes unchanged, including a "<" in range media queries and
      * strings; only "</style", in any case, is written as "<\\/style".
      */
-    public function testStylesFilterKeepsCssButCannotCloseTheStyleElement(): void
-    {
-        new AdminPage('ghwp-test');
-        add_filter(
-            'ghwp_filter_documentation_page_styles',
-            static fn(string $styles): string => $styles .
-                '@media (width<600px){a{color:red}} .list > li{content:"<b>"}' .
-                '</style><script>alert("styles")</script></STYLE >',
-        );
-
-        $html = $this->renderPage();
-
-        $this->assertStringContainsString(
-            '@media (width<600px){a{color:red}} .list > li{content:"<b>"}' .
-                '<\\/style><script>alert("styles")</script><\\/style >',
-            $html,
-        );
-        $this->assertSame(1, preg_match_all('~</style~i', $html));
-    }
-
     /**
      * The row template renders shortcodes with and without parameters in
      * separate branches.

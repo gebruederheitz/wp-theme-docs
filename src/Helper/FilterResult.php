@@ -13,6 +13,24 @@ use UnexpectedValueException;
 final class FilterResult
 {
     /**
+     * @throws UnexpectedValueException If the value isn't a string.
+     */
+    public static function string(mixed $value, string $hookName): string
+    {
+        if (!is_string($value)) {
+            throw new UnexpectedValueException(
+                sprintf(
+                    'Filter "%s" must return a string, got %s.',
+                    $hookName,
+                    get_debug_type($value),
+                ),
+            );
+        }
+
+        return $value;
+    }
+
+    /**
      * @return array<string>
      *
      * @throws UnexpectedValueException If the value isn't an array of strings.

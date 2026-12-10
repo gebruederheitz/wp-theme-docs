@@ -234,7 +234,10 @@ new \Gebruederheitz\Wordpress\Documentation\DocumentationMenu(null, 'Theme Docs!
 ```
 
 You can override the default template by creating a file in your theme's root
-directory under `template-parts/meta/docs/documentation-page.php`.
+directory under `template-parts/meta/docs/documentation-page.php`. It receives
+the page as `[$page] = $args;`. To keep the CSS that callbacks add on the
+`ghwp_filter_documentation_page_styles` filter, output `$page->getPageStyles()`
+inside your `<style>` element.
 
 Alternatively you may override this default path by supplying a third argument
 to the constructor (relative to the theme root, like the default):
@@ -606,12 +609,15 @@ and `DocumentationSection::register()`.
   tags it doesn't allow are removed.
 - The result of the `ghwp_filter_documentation_page_styles` filter is output as
   CSS, except that `</style` is written as `<\/style`, so it can't end the
-  `<style>` element early. Anything but a string is ignored.
+  `<style>` element early. Anything but a string throws an
+  `UnexpectedValueException` that names the hook.
 
 Check whether you put HTML into titles or names on purpose, whether your styles
 filter returns anything but CSS, and whether your descriptions use markup
 beyond what `wp_kses_post()` allows. Themes that override the templates are not
-affected, but should escape their output as well.
+affected, but should escape their output as well. An overridden page template
+can output `$page->getPageStyles()` to get the filtered styles with the same
+check, instead of calling `apply_filters()` itself.
 
 ### v2 to v3
 
