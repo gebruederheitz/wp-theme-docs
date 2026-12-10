@@ -8,7 +8,7 @@ use Gebruederheitz\WpTestSupport\WordPress as TestWordPress;
 require __DIR__ . '/../vendor/autoload.php';
 
 // Only configures WordPress: it is installed and loaded by the first
-// integration test. The unit suite never loads it.
+// integration test.
 TestWordPress::configure(
     new Config(
         themeDirectories: [__DIR__ . '/Fixtures/themes'],
