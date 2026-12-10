@@ -73,7 +73,7 @@ class SectionTemplateTest extends TestCase
     }
 
     /**
-     * Regression: a stray </td> in rows of shortcodes with parameters (#3).
+     * Regression: a stray </td> at the end of every shortcode row (#3).
      *
      * @param class-string $shortcodeClass
      */
