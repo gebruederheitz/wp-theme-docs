@@ -2678,15 +2678,15 @@
         },
         {
             "name": "wp-plugin/sqlite-database-integration",
-            "version": "3.2.0",
+            "version": "3.2.1",
             "source": {
                 "type": "svn",
                 "url": "https://plugins.svn.wordpress.org/sqlite-database-integration/",
-                "reference": "tags/3.2.0"
+                "reference": "tags/3.2.1"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://downloads.wordpress.org/plugin/sqlite-database-integration.3.2.0.zip"
+                "url": "https://downloads.wordpress.org/plugin/sqlite-database-integration.3.2.1.zip"
             },
             "require": {
                 "composer/installers": "~1.0|~2.0"
@@ -2704,7 +2704,7 @@
                 "issues": "https://wordpress.org/support/plugin/sqlite-database-integration",
                 "source": "https://plugins.svn.wordpress.org/sqlite-database-integration"
             },
-            "time": "2026-12-07T12:50:34+00:00"
+            "time": "2026-12-10T08:30:32+00:00"
         }
     ],
     "aliases": [],
