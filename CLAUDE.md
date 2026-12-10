@@ -16,9 +16,13 @@ task test       # php -l on src/, templates/, tests/, then the integration suite
 task lint       # prettier check on src/ and tests/ + phpstan
 task prettier   # prettier --write on src/ and tests/
 task release    # lint, then release-it (see Releases)
+task ci:test    # what CI runs per row: syntax check + the test suites, no install step
+task ci:lint    # what CI runs for lint: prettier check + phpstan, no install step
 composer lint   # phpstan only (level 9, WordPress extension, deprecation rules, config in .phpstan.neon)
 vendor/bin/phpunit --testsuite integration               # one suite
 ```
+
+CI (`.github/workflows/test.yml`) only calls the shared workflows `php-library-test` and `php-library-lint` from [gebruederheitz/actions](https://github.com/gebruederheitz/actions) (`@v1`; their README documents the inputs and the task contract). They install the dependencies, set up each row and run `task ci:test` / `task ci:lint`, which share their commands with `test` / `lint` but never install or update anything, so a row's WordPress stays switched. The test workflow runs every PHP line in its `php-versions` default (the lines PHP still supports), each against every WordPress version in the caller's `wordpress-versions` (default: the locked one); lint runs on the versions in `.tool-versions`. Branch protection would require `test / Result` and `lint / Lint`, not the rows, whose names change with the PHP list.
 
 The DDEV WordPress install (see below) is for manual end-to-end checks.
 
@@ -26,10 +30,11 @@ Prettier with `@prettier/plugin-php` (config `.prettierrc`; the Node tooling, `p
 
 ## PHP versions
 
-Two PHP versions matter:
+Two PHP versions matter, and the lock is resolved for the first:
 
 - **Minimum supported** (what consumers may run): `require.php` in `composer.json`, the single source; prettier reads it via `phpVersion: composer`. Library code in `src/` and `templates/` must not use language features newer than this minimum.
 - **Development**: `.tool-versions` and `php_version` in `.ddev/config.yaml`, which move together. It may be newer than the minimum, so code that runs locally is not proof that it runs on the minimum.
+- **Lockfile platform**: `config.platform.php` in `composer.json` matches `require.php`, so the locked dependencies install on every line in the CI matrix. The shared test workflow warns when `require.php` doesn't start at its oldest tested line; raising the minimum means changing `require.php` and `config.platform.php` together, then re-locking.
 
 Don't copy version numbers into docs or configs; point to these files.
 

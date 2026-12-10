@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "5c22e5a861561b45f8f1226a3deeed18",
+    "content-hash": "ba009c92a20dc9db57c6231e06f44e92",
     "packages": [
         {
             "name": "gebruederheitz/simple-singleton",
@@ -2718,5 +2718,8 @@
         "php": ">=8.3"
     },
     "platform-dev": {},
+    "platform-overrides": {
+        "php": "8.3.0"
+    },
     "plugin-api-version": "2.9.0"
 }
