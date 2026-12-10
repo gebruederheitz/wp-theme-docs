@@ -9,10 +9,10 @@
 <table class="wp-list-table widefat striped table-view-list">
     <thead>
     <tr>
-        <th><?= __('Shortcode', $page->getI18nNamespace()) ?></th>
-        <th colspan="2"><?= __('Parameter', $page->getI18nNamespace()) ?></th>
-        <th><?= __('Beschreibung', $page->getI18nNamespace()) ?></th>
-        <th><?= __('Beispiele', $page->getI18nNamespace()) ?></th>
+        <th><?= esc_html__('Shortcode', $page->getI18nNamespace()) ?></th>
+        <th colspan="2"><?= esc_html__('Parameter', $page->getI18nNamespace()) ?></th>
+        <th><?= esc_html__('Beschreibung', $page->getI18nNamespace()) ?></th>
+        <th><?= esc_html__('Beispiele', $page->getI18nNamespace()) ?></th>
     </tr>
     </thead>
     <tbody>

@@ -53,21 +53,26 @@
     #wpbody-content {
         padding-bottom: 15vh;
     }
-    <?= apply_filters('ghwp_filter_documentation_page_styles', '', $page) ?>
+    <?php
+        $styles = apply_filters('ghwp_filter_documentation_page_styles', '', $page);
+        // Only "</style" can end the element early. Written as "<\/style", it
+        // means the same inside a CSS string, and all other CSS stays intact.
+        echo is_string($styles) ? str_ireplace('</style', '<\/style', $styles) : '';
+    ?>
 </style>
-<h1 class="ghwp-docs-title"><?= $page->getTitle() ?></h1>
+<h1 class="ghwp-docs-title"><?= esc_html($page->getTitle()) ?></h1>
 
 <ul id="top">
 <?php foreach ($page->getSections() as $i => $section): ?>
     <li>
-        <a href="#section-<?= $i ?>"><?= $section->getTitle() ?></a>
+        <a href="#section-<?= esc_attr((string) $i) ?>"><?= esc_html($section->getTitle()) ?></a>
     </li>
 <?php endforeach; ?>
 </ul>
 
 <?php foreach ($page->getSections() as $i => $section): ?>
     <div class="ghwp-docs-section">
-        <h2 id="section-<?= $i ?>" class="ghwp-docs-section"><?= $section->getTitle() ?></h2>
+        <h2 id="section-<?= esc_attr((string) $i) ?>" class="ghwp-docs-section"><?= esc_html($section->getTitle()) ?></h2>
         <a href="#top" class="back-to-top">^ back to top</a>
         <?php $section->render($page); ?>
     </div>

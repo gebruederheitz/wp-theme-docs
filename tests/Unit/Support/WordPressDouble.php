@@ -101,6 +101,16 @@ class WordPressDouble extends WordPress
         return $this->translations[$domain][$text] ?? $text;
     }
 
+    /**
+     * Encodes like esc_attr(), which leaves existing entities alone.
+     */
+    public function escAttr(string $text): string
+    {
+        $this->record(__FUNCTION__, func_get_args());
+
+        return htmlspecialchars($text, ENT_QUOTES, 'UTF-8', false);
+    }
+
     public function addSubmenuPage(
         string $parentSlug,
         string $pageTitle,

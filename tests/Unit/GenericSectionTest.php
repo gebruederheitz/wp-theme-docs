@@ -83,4 +83,17 @@ class GenericSectionTest extends TestCase
         );
         $this->assertSame('', $withoutAnchor->renderAnchor());
     }
+
+    public function testEscapesTheAnchorForTheIdAttribute(): void
+    {
+        $section = new Generic(
+            new DocumentationSection('Title', '', 'a" onclick="x'),
+        );
+
+        $this->assertSame(
+            '<a href="#" class="ghwp-invisible-anchor" id="a&quot; onclick=&quot;x"></a>',
+            $section->renderAnchor(),
+        );
+        $this->assertSame([['a" onclick="x']], $this->wp->callsTo('escAttr'));
+    }
 }
