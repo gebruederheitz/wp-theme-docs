@@ -517,13 +517,14 @@ Two PHPUnit suites, run one after the other in separate processes:
 - **unit** (`tests/Unit/`) needs no WordPress: library code calls WordPress
   only through the `Helper\WordPress` wrapper, which the tests replace with a
   recording double.
-- **integration** (`tests/Integration/`) runs against real
+- **integration** (`tests/Integration/`) runs the same features against real
   WordPress, through
   [gebruederheitz/wp-test-support](https://github.com/gebruederheitz/wp-test-support):
   the WordPress core from `composer.lock`, loaded in the test process on a
   temporary SQLite database through the SQLite integration plugin (a dev
   dependency from the [WP Packages](https://wp-packages.org) repository),
-  with a fixture theme and plugin from `tests/Fixtures/`. No
+  with a fixture theme and plugin from `tests/Fixtures/`. It covers what the
+  double can't: the admin menu, template rendering and theme overrides. No
   database server, DDEV or Docker is needed.
 
 CI runs both suites on every supported PHP line, against the WordPress in
