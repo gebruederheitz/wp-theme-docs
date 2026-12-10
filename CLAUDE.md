@@ -8,10 +8,10 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## Commands
 
-Tooling runs through [go-task](https://taskfile.dev) (`Taskfile.yaml`). Node and PHP versions are pinned in `.tool-versions` (asdf; it is resolved from `util/` too). `.ddev/config.yaml` repeats both (`php_version`, `nodejs_version`) and moves with it.
+Tooling runs through [go-task](https://taskfile.dev) (`Taskfile.yaml`). Node and PHP versions are pinned in `.tool-versions` (asdf). `.ddev/config.yaml` repeats both (`php_version`, `nodejs_version`) and moves with it.
 
 ```bash
-task install    # composer install + npm install in util/
+task install    # composer install + npm install
 task lint       # prettier check on src/ + phpstan
 task prettier   # prettier --write on src/
 task release    # lint, then release-it (see Releases)
@@ -20,7 +20,7 @@ composer lint   # phpstan only (level 5, WordPress extension, config in .phpstan
 
 There is no automated test suite. Behaviour is checked manually in the DDEV WordPress install (see below).
 
-Prettier with `@prettier/plugin-php` (config `.prettierrc`, node tooling lives in `util/`) only covers `src/`, not `templates/`.
+Prettier with `@prettier/plugin-php` (config `.prettierrc`; the Node tooling, `package.json`, lives in the repository root) only covers `src/`, not `templates/`.
 
 ## PHP versions
 
@@ -64,4 +64,4 @@ The tracked test fixture lives in `.wp/wp-content/`. Everything else there (uplo
 ## Releases and commits
 
 - Commit messages follow Conventional Commits (`feat:`, `fix:`, `chore:`, `docs:`, `style:`).
-- `task release` runs release-it from `util/` (config `util/.release-it.yaml`): it must run on `main`, asks interactively for the version, bumps `util/package.json`, commits `chore: Release v<version>`, tags, **pushes**, and opens a prefilled GitHub release in the browser. Only run it when the user asks for a release. Nothing is published to npm. Composer versions come from the git tags; `composer.json` holds no version.
+- `task release` runs release-it (config `.release-it.yaml`): it must run on `main`, asks interactively for the version, bumps `package.json`, commits `chore: Release v<version>`, tags, **pushes**, and opens a prefilled GitHub release in the browser. Only run it when the user asks for a release. Nothing is published to npm. Composer versions come from the git tags; `composer.json` holds no version.
