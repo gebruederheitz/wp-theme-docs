@@ -13,17 +13,19 @@ concurrency:
   group: ${{ github.workflow }}-${{ github.ref }}
   cancel-in-progress: true
 
-# The shared workflows from gebruederheitz/actions install the dependencies,
-# set up each row and run `task ci:test` and `task ci:lint` (Taskfile.yaml).
-# The PHP lines are the shared workflow's default: the lines PHP still supports.
+# The shared PHP library workflows; their inputs' descriptions and the README
+# of gebruederheitz/actions say what each does. The PHP lines come from
+# php-library-test's default (the PHP support policy).
 jobs:
+  # Every PHP line against the WordPress in composer.lock (Dependabot moves it)
+  # and against the minimum WordPress version (keep it in step with the
+  # conflict entries and require-dev floors in composer.json and the README,
+  # see CLAUDE.md). Runs `task ci:test`.
   test:
     uses: gebruederheitz/actions/.github/workflows/php-library-test.yml@v1
     with:
-      # "locked": the WordPress in composer.lock (Dependabot moves it). "6.4":
-      # the minimum, which the `conflict` entries and the require-dev floors
-      # in composer.json and the README state; change them together.
       wordpress-versions: '["locked", "6.4"]'
 
+  # Prettier and PHPStan on the versions in .tool-versions. Runs `task ci:lint`.
   lint:
     uses: gebruederheitz/actions/.github/workflows/php-library-lint.yml@v1
