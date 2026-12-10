@@ -17,7 +17,7 @@ concurrency:
 # of gebruederheitz/actions say what each does. The PHP lines come from
 # php-library-test's default (the PHP support policy).
 jobs:
-  # Every PHP line against the WordPress in composer.lock
+  # Every PHP line against the WordPress in composer.lock (Dependabot moves it)
   # and against the minimum WordPress version (keep it in step with the
   # conflict entries and require-dev floors in composer.json and the README,
   # see CLAUDE.md). Runs `task ci:test`.
