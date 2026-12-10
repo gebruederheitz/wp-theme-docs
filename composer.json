@@ -37,6 +37,7 @@
         "szepeviktor/phpstan-wordpress": "^v2.0.4",
         "wecodemore/wpstarter": "~2.0",
         "johnpbloch/wordpress-core": ">=6.4",
+        "johnpbloch/wordpress": ">=6.4",
         "fastvolt/markdown": "^0.2.5",
         "phpunit/phpunit": "^12.5.13",
         "gebruederheitz/wp-test-support": "^1.0",

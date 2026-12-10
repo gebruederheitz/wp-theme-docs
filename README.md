@@ -526,6 +526,8 @@ PHPUnit suites:
 
 CI runs the tests on every supported PHP line, against the WordPress in
 `composer.lock` and against the oldest WordPress version supported (see above).
+The lock follows the latest WordPress release: Dependabot opens a pull request
+for each one.
 Deprecations fail the run only when our code raises them; those that
 WordPress core raises within itself on newer PHP lines are ignored.
 
