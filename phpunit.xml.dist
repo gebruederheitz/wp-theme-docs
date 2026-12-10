@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<phpunit xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:noNamespaceSchemaLocation="vendor/phpunit/phpunit/phpunit.xsd"
+         bootstrap="tests/bootstrap.php"
+         cacheDirectory=".phpunit.cache"
+         colors="true"
+         failOnDeprecation="true"
+         failOnPhpunitDeprecation="true"
+         failOnNotice="true"
+         failOnWarning="true"
+         failOnRisky="true"
+         displayDetailsOnTestsThatTriggerDeprecations="true"
+         displayDetailsOnPhpunitDeprecations="true"
+         displayDetailsOnTestsThatTriggerNotices="true"
+         displayDetailsOnTestsThatTriggerWarnings="true"
+>
+    <testsuites>
+        <!-- Real WordPress on SQLite, through gebruederheitz/wp-test-support. -->
+        <testsuite name="integration">
+            <directory>tests/Integration</directory>
+        </testsuite>
+    </testsuites>
+    <!-- Only first-party deprecations fail the run: those raised in these
+         paths (tests/ holds the integration helpers and the fixture theme and
+         plugin), or raised by third-party code that these paths call. PHP
+         deprecations that WordPress core raises on its own are ignored
+         (decision on #5). -->
+    <source ignoreIndirectDeprecations="true">
+        <include>
+            <directory>src</directory>
+            <directory>templates</directory>
+            <directory>tests</directory>
+        </include>
+    </source>
+</phpunit>

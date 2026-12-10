@@ -14,10 +14,31 @@ tasks:
     internal: true
     cmd: npm run lint
 
+  test:
+    desc: Syntax-check, then run the integration suite on the PHP in use
+    deps: [install:php]
+    cmds:
+      - task: test:run
+
+  test:run:
+    internal: true
+    cmds:
+      - php --version | head -n 1
+      # phpunit only loads what the tests use, so lint every file as well;
+      # deprecations and warnings count as failures.
+      - |
+        errors=$(find src templates tests -name '*.php' -print0 \
+          | xargs -0 -n1 php -d display_errors=stderr -d error_reporting=-1 -l 2>&1 >/dev/null) || true
+        if [ -n "$errors" ]; then
+          echo "$errors" >&2
+          exit 1
+        fi
+      - composer test
+
   prettier:
-    desc: Make prettier process and fix all files in src/
+    desc: Make prettier process and fix all files in src/ and tests/
     deps: [install]
-    cmd: npx prettier -w src
+    cmd: npx prettier -w src tests
 
   release:
     desc: Create a tagged release to publish a new version of the package

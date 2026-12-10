@@ -1,0 +1,5 @@
+/*
+Theme Name: ghwp fixture child
+Template: ghwp-fixture-parent
+Description: Child theme the integration tests run with. Builds the help page in functions.php, as consuming themes do.
+*/

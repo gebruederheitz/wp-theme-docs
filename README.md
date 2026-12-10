@@ -498,6 +498,27 @@ Same as [with the Shortcodes section](#using-a-different-template-partial-locati
 The minimum PHP version supported by the package is the `require.php`
 constraint in `composer.json`; prettier reads it from there.
 
+### Tests
+
+```shell
+task test   # syntax check, integration suite
+task lint   # prettier and PHPStan
+```
+
+PHPUnit suites:
+
+- **integration** (`tests/Integration/`) runs against real
+  WordPress, through
+  [gebruederheitz/wp-test-support](https://github.com/gebruederheitz/wp-test-support):
+  the WordPress core from `composer.lock`, loaded in the test process on a
+  temporary SQLite database through the SQLite integration plugin (a dev
+  dependency from the [WP Packages](https://wp-packages.org) repository),
+  with a fixture theme and plugin from `tests/Fixtures/`. No
+  database server, DDEV or Docker is needed.
+
+Deprecations fail the run only when our code raises them; those that
+WordPress core raises within itself on newer PHP lines are ignored.
+
 
 ## Migration
 

@@ -12,15 +12,17 @@ Tooling runs through [go-task](https://taskfile.dev) (`Taskfile.yaml`). Node and
 
 ```bash
 task install    # composer install + npm install
-task lint       # prettier check on src/ + phpstan
-task prettier   # prettier --write on src/
+task test       # php -l on src/, templates/, tests/, then the integration suite
+task lint       # prettier check on src/ and tests/ + phpstan
+task prettier   # prettier --write on src/ and tests/
 task release    # lint, then release-it (see Releases)
 composer lint   # phpstan only (level 9, WordPress extension, deprecation rules, config in .phpstan.neon)
+vendor/bin/phpunit --testsuite integration               # one suite
 ```
 
-There is no automated test suite. Behaviour is checked manually in the DDEV WordPress install (see below).
+The DDEV WordPress install (see below) is for manual end-to-end checks.
 
-Prettier with `@prettier/plugin-php` (config `.prettierrc`; the Node tooling, `package.json`, lives in the repository root) only covers `src/`, not `templates/`. PHPStan (`.phpstan.neon`) analyses `src/` and `templates/` (which call WordPress directly, so deprecated API shows up there); templates declare their `$args` in a `@var` docblock. At level 9, values typed `mixed` (filter results, globals) are narrowed before use, not cast or ignored; public methods that lack a native return type get it as PHPDoc only, because adding a native one would break subclasses that override them.
+Prettier with `@prettier/plugin-php` (config `.prettierrc`; the Node tooling, `package.json`, lives in the repository root) covers `src/` and `tests/`, not `templates/`. PHPStan (`.phpstan.neon`) analyses `src/`, `templates/` (which call WordPress directly, so deprecated API shows up there) and `tests/`; templates declare their `$args` in a `@var` docblock. At level 9, values typed `mixed` (filter results, globals) are narrowed before use, not cast or ignored; public methods that lack a native return type get it as PHPDoc only, because adding a native one would break subclasses that override them.
 
 ## PHP versions
 
@@ -47,6 +49,14 @@ Everything is wired through WordPress filter hooks; there is no central registry
 
 Hook names, override paths and template `$args` shapes are public API that consuming themes depend on: changing them is a breaking change and needs a README migration note.
 
+## Tests
+
+PHPUnit (config `phpunit.xml.dist`, bootstrap `tests/bootstrap.php`). Notices, warnings, risky tests and deprecations from our own code fail the run: PHP deprecations raised in `src/`, `templates/` or `tests/`, or directly in third-party code that ours calls. With `ignoreIndirectDeprecations` in `<source>`, deprecations that WordPress core raises within itself (as older cores do on newer PHP lines) are ignored, and so are WordPress's `_deprecated_*()` notices. Calls to deprecated WordPress API are found by PHPStan instead (`phpstan/phpstan-deprecation-rules`, in `task lint`), for functions, classes and methods, but not deprecated hooks or (mostly) deprecated arguments.
+
+- **`integration`** (`tests/Integration/`) runs against real WordPress through `gebruederheitz/wp-test-support`: the locked `johnpbloch/wordpress-core`, loaded in-process on a temporary SQLite database by the first test, through the locked SQLite integration plugin (`wp-plugin/sqlite-database-integration` from the WP Packages repository; `installer-paths` in `composer.json` puts it in `.wp/wp-content/plugins/sqlite-database-integration/`, where wp-test-support finds it through Composer). Tests extend `tests/Integration/Support/TestCase.php`; wp-test-support restores hooks, the admin menu, the current user and the database after each test. `tests/bootstrap.php` configures WordPress (aliasing wp-test-support's `WordPress` class) and loads nothing.
+- `tests/Fixtures/` holds attribute-annotated classes; `themes/ghwp-fixture-child` (active for the whole run, builds the help page in `functions.php`) and its parent `themes/ghwp-fixture-parent`; `plugins/ghwp-fixture` registers documented classes when it loads and on `init`. Anything the theme or plugin registers during the boot is present in every integration test, and the theme can't be switched within a run.
+- The `wp-packages` repository and the `composer/installers` plugin in `composer.json` install the SQLite integration that wp-test-support needs.
+
 ## Local WordPress (DDEV)
 
 `ddev start` serves the manual test site from the docroot `.wp/` (config in `.ddev/config.yaml`), with WordPress core in a subfolder:
@@ -56,7 +66,7 @@ Hook names, override paths and template `$args` shapes are public API that consu
 - `.wp/index.php` is the front controller. The admin is under `/wordpress/wp-admin/`, and the help page is at `/wordpress/wp-admin/themes.php?page=ghwp-help`.
 - `wp-cli.yml` points WP-CLI at `.wp/wordpress`, so `ddev wp …` works without `--path`.
 
-The tracked test fixture lives in `.wp/wp-content/`. Everything else there (uploads, other plugins) is gitignored.
+The tracked test fixture lives in `.wp/wp-content/`. Everything else there (uploads, other plugins) is gitignored. Composer installs the integration suite's SQLite integration into `plugins/sqlite-database-integration/`, so the site lists it as a plugin. Leave it inactive: activating it copies its `db.php` drop-in into `wp-content/` and switches the site from DDEV's database to SQLite.
 
 - `plugins/demo/demo.php`: example classes using both the attributes and the deprecated traits, for shortcodes and generic sections.
 - `themes/testomato/functions.php`: a Twenty Twenty-Five child theme that creates an `AdminPage` (Tools → "Admin Page Test") and a `DocumentationMenu` with `Shortcodes` and generic sections. It runs after the demo plugin has registered its classes because WordPress loads plugins before the theme. That order is what `processGenericSections()` needs.
