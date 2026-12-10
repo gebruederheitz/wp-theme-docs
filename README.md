@@ -18,8 +18,7 @@ Requires WordPress 6.4 or later: that's the oldest version tested (see
 WordPress from `johnpbloch/wordpress-core` or Roots' packages (Bedrock's
 `roots/wordpress`, `roots/wordpress-no-content` and `roots/wordpress-full`);
 see `conflict` in `composer.json`. WordPress installed by other means isn't
-checked. Requires the PHP
-version in `require.php` of `composer.json`.
+checked. Requires the PHP version in `require.php` of `composer.json`.
 
 ## Usage
 
@@ -544,9 +543,10 @@ then the package.
 #### 2. WordPress 6.4 or newer
 
 4.x declares its WordPress minimum for the first time: 6.4. Projects that
-install WordPress through `johnpbloch/wordpress-core` can't install 4.x with an
-older core, because `composer.json` declares a `conflict` for it. Update
-WordPress to 6.4 or later, or stay on 3.x.
+install WordPress through `johnpbloch/wordpress-core` or Roots' packages
+(`roots/wordpress`, `roots/wordpress-no-content`, `roots/wordpress-full`) can't
+install 4.x with an older core, because `composer.json` declares a `conflict`
+for them. Update WordPress to 6.4 or later, or stay on 3.x.
 
 #### 3. Override paths must be relative to the theme root
 
