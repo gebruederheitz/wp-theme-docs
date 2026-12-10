@@ -9,7 +9,11 @@ use Gebruederheitz\Wordpress\AdminPage\Documentation\Attributes\DocumentationSec
 use Gebruederheitz\Wordpress\AdminPage\Documentation\Section\Generic;
 use Gebruederheitz\Wordpress\AdminPage\Documentation\Section\Icons;
 use Gebruederheitz\Wordpress\AdminPage\Documentation\Section\Shortcodes;
+use Gebruederheitz\Wordpress\AdminPage\Helper\AttributeReader;
+use Gebruederheitz\Wordpress\AdminPage\Tests\Fixtures\LegacyTraitShortcode;
+use Gebruederheitz\Wordpress\AdminPage\Tests\Fixtures\ShortcodeWithParameters;
 use Gebruederheitz\Wordpress\AdminPage\Tests\Integration\Support\TestCase;
+use PHPUnit\Framework\Attributes\DataProvider;
 
 /**
  * The bundled section templates in templates/, rendered by WordPress.
@@ -55,6 +59,42 @@ class SectionTemplateTest extends TestCase
             $html,
         );
         $this->assertStringContainsString('<td colspan="2">--</td>', $html);
+    }
+
+    /**
+     * @return array<string, array{0: class-string}>
+     */
+    public static function documentedShortcodes(): array
+    {
+        return [
+            'with parameters' => [ShortcodeWithParameters::class],
+            'without parameters' => [LegacyTraitShortcode::class],
+        ];
+    }
+
+    /**
+     * Regression: a stray </td> at the end of every shortcode row (#3).
+     *
+     * @param class-string $shortcodeClass
+     */
+    #[DataProvider('documentedShortcodes')]
+    public function testShortcodeRowClosesEveryTagItOpens(
+        string $shortcodeClass,
+    ): void {
+        $doc = AttributeReader::getShortcodeDocumentation($shortcodeClass);
+        $this->assertNotNull($doc);
+
+        $html = $this->capture(
+            static fn() => (new Shortcodes())->renderRow($doc),
+        );
+
+        foreach (['tr', 'td'] as $tag) {
+            $this->assertSame(
+                preg_match_all("~<$tag\\b~", $html),
+                preg_match_all("~</$tag>~", $html),
+                "Unbalanced <$tag> in:\n$html",
+            );
+        }
     }
 
     /**

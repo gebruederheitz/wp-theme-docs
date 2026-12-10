@@ -39,7 +39,6 @@
     <?php else: ?>
         <td colspan="2">--</td>
     <?php endif; ?>
-    </td>
 
     <?php if (!$parameterCount): ?>
         <td <?= $rowspan ?>>
