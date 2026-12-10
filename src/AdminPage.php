@@ -40,6 +40,11 @@ class AdminPage
 
     protected string $i18nNamespace = 'ghwp';
 
+    /**
+     * CSS added to this page only, through addStyles().
+     */
+    protected string $styles = '';
+
     public static function factory(
         string $menuSlug,
         ?string $title = null,
@@ -144,10 +149,22 @@ class AdminPage
     }
 
     /**
-     * CSS that callbacks on the page styles hook add to the page's <style>
-     * element. "</style" is written as "<\/style", so the CSS can't end the
-     * element early: it means the same inside a CSS string, and all other CSS
-     * stays intact.
+     * Adds CSS to this page's <style> element, and to no other page. Each
+     * call appends to the CSS of earlier calls.
+     */
+    public function addStyles(string $css): self
+    {
+        $this->styles .= $css . "\n";
+
+        return $this;
+    }
+
+    /**
+     * The CSS for the page's <style> element: the page's own, from
+     * addStyles(), then what callbacks on the page styles hook add, so they
+     * can override it. "</style" is written as "<\/style", so the CSS can't
+     * end the element early: it means the same inside a CSS string, and all
+     * other CSS stays intact.
      *
      * @throws \UnexpectedValueException If a callback on the page styles hook
      *     returns anything but a string.
@@ -163,7 +180,7 @@ class AdminPage
             self::HOOK_PAGE_STYLES,
         );
 
-        return str_ireplace('</style', '<\/style', $styles);
+        return str_ireplace('</style', '<\/style', $this->styles . $styles);
     }
 
     public function getTitle(): string

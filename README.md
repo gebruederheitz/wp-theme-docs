@@ -247,6 +247,36 @@ new DocumentationMenu(null, null, 'template-parts/special/docs.php');
 ```
 
 
+#### Adding CSS to a page
+
+The page prints its CSS into a `<style>` element. To add CSS to one page, pass it
+to `addStyles()`, which works on any `AdminPage` and returns the page:
+
+```php
+(new DocumentationMenu([$sectionOne]))->addStyles(
+    file_get_contents(get_theme_file_path('docs/help.css')),
+);
+```
+
+Every call appends to the CSS of earlier calls. For CSS that applies to every
+page the library renders, use the `ghwp_filter_documentation_page_styles`
+filter instead. It starts from an empty string and receives the page as its
+second argument:
+
+```php
+add_filter(
+    'ghwp_filter_documentation_page_styles',
+    fn(string $styles, AdminPage $page): string => $styles . '.note { color: red; }',
+    10,
+    2,
+);
+```
+
+The page's own CSS comes first and the filter's after it, so a filter callback
+can override it. In both, `</style` is written as `<\/style`, so the CSS can't
+end the `<style>` element early.
+
+
 #### Included sections
 
 The sections included in this package all extend `AbstractAdminPageSection`.

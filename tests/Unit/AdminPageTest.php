@@ -192,6 +192,49 @@ class AdminPageTest extends TestCase
         );
     }
 
+    public function testAddedStylesBelongToTheirPageOnly(): void
+    {
+        $page = new AdminPage('extras');
+        $other = new AdminPage('other');
+
+        $this->assertSame($page, $page->addStyles('.mine { color: red; }'));
+        $this->assertSame(".mine { color: red; }\n", $page->getPageStyles());
+        $this->assertSame('', $other->getPageStyles());
+    }
+
+    public function testAddedStylesComeInCallOrderBeforeTheStylesHook(): void
+    {
+        $page = (new AdminPage('extras'))
+            ->addStyles('.first {}')
+            ->addStyles('.second {}');
+        $received = null;
+        $this->wp->addFilter(AdminPage::HOOK_PAGE_STYLES, function (
+            string $styles,
+        ) use (&$received): string {
+            $received = $styles;
+
+            return $styles . '.filtered {}';
+        });
+
+        $this->assertSame(
+            ".first {}\n.second {}\n.filtered {}",
+            $page->getPageStyles(),
+        );
+        $this->assertSame('', $received);
+    }
+
+    public function testAddedStylesCannotCloseTheStyleElement(): void
+    {
+        $page = (new AdminPage('extras'))->addStyles(
+            'a{content:"<b>"}</style><script>alert("styles")</script>',
+        );
+
+        $this->assertSame(
+            'a{content:"<b>"}<\\/style><script>alert("styles")</script>' . "\n",
+            $page->getPageStyles(),
+        );
+    }
+
     public function testRendersTheDefaultPageTemplateWithThePage(): void
     {
         $page = new AdminPage('extras');
