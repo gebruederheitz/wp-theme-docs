@@ -71,8 +71,8 @@ class AdminMenuTest extends TestCase
     }
 
     /**
-     * DocumentationMenu inherits AdminPage's admin_menu callback (and adds
-     * it a second time, #11). WordPress keys callbacks by object and
+     * DocumentationMenu inherits AdminPage's admin_menu callback (and used to
+     * add it a second time, #11). WordPress keys callbacks by object and
      * method, so it is stored once and the page is added and rendered once.
      */
     public function testDocumentationMenuIsAddedAndRenderedOnce(): void
