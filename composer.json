@@ -35,7 +35,7 @@
     "require-dev": {
         "phpstan/phpstan": "^2.3.7",
         "szepeviktor/phpstan-wordpress": "^v2.0.4",
-        "wecodemore/wpstarter": "~2.0",
+        "wecodemore/wpstarter": "~2.0 || ~3.0",
         "johnpbloch/wordpress-core": ">=6.4",
         "johnpbloch/wordpress": ">=6.4",
         "fastvolt/markdown": "^0.2.5",
