@@ -16,13 +16,15 @@ task test       # php -l on src/, templates/, tests/, then the unit and the inte
 task lint       # prettier check on src/ and tests/ + phpstan
 task prettier   # prettier --write on src/ and tests/
 task release    # lint, then release-it (see Releases)
+task ci:test    # what CI runs per row: syntax check + both suites, no install step
+task ci:lint    # what CI runs for lint: prettier check + phpstan, no install step
 composer lint   # phpstan only (level 9, WordPress extension, deprecation rules, config in .phpstan.neon)
 vendor/bin/phpunit --testsuite integration               # one suite
 vendor/bin/phpunit --filter AdminPageTest                 # one test class
 vendor/bin/phpunit --filter testRendersTheDefaultPageTemplate  # one test method
 ```
 
-CI (`.github/workflows/test.yml`) runs `task test` on every supported PHP line, each against the locked WordPress and the oldest WordPress version supported (the `wordpress` matrix entry), and `task lint` on the versions in `.tool-versions`. The lock follows the latest WordPress release: `require-dev` has no upper bound, and Dependabot opens one pull request per release for `johnpbloch/wordpress-core` and `johnpbloch/wordpress` together. Both are required directly, because wpstarter's `johnpbloch/wordpress` pins the core to its own version and Dependabot only updates direct dependencies. The minimum is enforced for consumers by the `conflict` entries in `composer.json` (johnpbloch and Roots core packages) and tested by that matrix entry: change the matrix entry, the `conflict` entries, the `require-dev` floors of both packages and the README together. The DDEV WordPress install (see below) is for manual end-to-end checks.
+CI (`.github/workflows/test.yml`) only calls the shared workflows `php-library-test` and `php-library-lint` from [gebruederheitz/actions](https://github.com/gebruederheitz/actions) (`@v1`; their README documents the inputs and the task contract). They install the dependencies, set up each row and run `task ci:test` / `task ci:lint`, which share their commands with `test` / `lint` but never install or update anything, so a row's WordPress stays switched. The test workflow runs every PHP line in its `php-versions` default (the lines PHP still supports), each against the locked WordPress and the oldest WordPress version supported (the caller's `wordpress-versions`); lint runs on the versions in `.tool-versions`. Branch protection would require `test / Result` and `lint / Lint`, not the rows, whose names change with the PHP list. The lock follows the latest WordPress release: `require-dev` has no upper bound, and Dependabot opens one pull request per release for `johnpbloch/wordpress-core` and `johnpbloch/wordpress` together. Both are required directly, because wpstarter's `johnpbloch/wordpress` pins the core to its own version and Dependabot only updates direct dependencies. The minimum is enforced for consumers by the `conflict` entries in `composer.json` (johnpbloch and Roots core packages) and tested by that `wordpress-versions` entry: change that entry, the `conflict` entries, the `require-dev` floors of both packages and the README together. The DDEV WordPress install (see below) is for manual end-to-end checks.
 
 Prettier with `@prettier/plugin-php` (config `.prettierrc`; the Node tooling, `package.json`, lives in the repository root) covers `src/` and `tests/`, not `templates/`. PHPStan (`.phpstan.neon`) analyses `src/`, `templates/` (which call WordPress directly, so deprecated API shows up there) and `tests/`; templates declare their `$args` in a `@var` docblock. At level 9, values typed `mixed` (filter results, globals) are narrowed before use, not cast or ignored; public methods that lack a native return type get it as PHPDoc only, because adding a native one would break subclasses that override them.
 
@@ -32,7 +34,7 @@ Two PHP versions matter:
 
 - **Minimum supported** (what consumers may run): `require.php` in `composer.json`, the single source; prettier reads it via `phpVersion: composer`. Library code in `src/` and `templates/` must not use language features newer than this minimum.
 - **Development**: `.tool-versions` and `php_version` in `.ddev/config.yaml`, which move together. It may be newer than the minimum, so code that runs locally is not proof that it runs on the minimum.
-- **Lockfile platform**: `config.platform.php` in `composer.json` matches `require.php`, so the locked dependencies install on every line in the CI matrix. Raising the minimum means changing `require.php`, `config.platform.php` and the CI `php` matrix together, then re-locking.
+- **Lockfile platform**: `config.platform.php` in `composer.json` matches `require.php`, so the locked dependencies install on every line in the CI matrix. The shared test workflow warns when `require.php` doesn't start at its oldest tested line; raising the minimum means changing `require.php` and `config.platform.php` together, then re-locking.
 
 Don't copy version numbers into docs or configs; point to these files.
 

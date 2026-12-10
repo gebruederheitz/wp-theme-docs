@@ -19,6 +19,9 @@ updates:
     schedule:
       interval: weekly
 
+  # Actions and the reusable workflows in .github/workflows/test.yml. Both are
+  # referenced by major tag (@v1), which moves with each minor release; a
+  # pull request comes for the next major.
   - package-ecosystem: github-actions
     directory: /
     schedule:
