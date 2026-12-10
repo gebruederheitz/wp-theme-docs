@@ -1,5 +1,6 @@
 <?php
     /**
+     * @var array{0: \Gebruederheitz\Wordpress\AdminPage\AdminPage, 1: \Gebruederheitz\Wordpress\AdminPage\Documentation\Section\Shortcodes} $args
      * @var \Gebruederheitz\Wordpress\AdminPage\AdminPage $page
      * @var \Gebruederheitz\Wordpress\AdminPage\Documentation\Section\Shortcodes $shortcodes
      */
