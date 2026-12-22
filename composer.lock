@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "e813f89efe026ec83b793a1418263083",
+    "content-hash": "de028e719f37a006c1a7e147a44d4938",
     "packages": [
         {
             "name": "gebruederheitz/simple-singleton",
@@ -54,16 +54,16 @@
     "packages-dev": [
         {
             "name": "composer/installers",
-            "version": "v2.3.0",
+            "version": "v2.4.0",
             "source": {
                 "type": "git",
                 "url": "https://github.com/composer/installers.git",
-                "reference": "12fb2dfe5e16183de69e784a7b84046c43d97e8e"
+                "reference": "d4ed731e9e1a7c13de31273d536a718f3dffcb16"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/composer/installers/zipball/12fb2dfe5e16183de69e784a7b84046c43d97e8e",
-                "reference": "12fb2dfe5e16183de69e784a7b84046c43d97e8e",
+                "url": "https://api.github.com/repos/composer/installers/zipball/d4ed731e9e1a7c13de31273d536a718f3dffcb16",
+                "reference": "d4ed731e9e1a7c13de31273d536a718f3dffcb16",
                 "shasum": ""
             },
             "require": {
@@ -71,12 +71,12 @@
                 "php": "^7.2 || ^8.0"
             },
             "require-dev": {
-                "composer/composer": "^1.10.27 || ^2.7",
-                "composer/semver": "^1.7.2 || ^3.4.0",
-                "phpstan/phpstan": "^1.11",
-                "phpstan/phpstan-phpunit": "^1",
-                "symfony/phpunit-bridge": "^7.1.1",
-                "symfony/process": "^5 || ^6 || ^7"
+                "composer/composer": "^1.10.27 || ^2.7.8",
+                "composer/semver": "^1.7.2 || ^3.4.2",
+                "phpstan/phpstan": "^1.11.11",
+                "phpstan/phpstan-phpunit": "^1.4",
+                "phpunit/phpunit": "^8.5.39 || ^9.6.20",
+                "symfony/process": "^5 || ^6 || ^7.1.3"
             },
             "type": "composer-plugin",
             "extra": {
@@ -103,7 +103,6 @@
                 }
             ],
             "description": "A multi-framework Composer library installer",
-            "homepage": "https://composer.github.io/installers/",
             "keywords": [
                 "Dolibarr",
                 "Eliasis",
@@ -180,7 +179,7 @@
             ],
             "support": {
                 "issues": "https://github.com/composer/installers/issues",
-                "source": "https://github.com/composer/installers/tree/v2.3.0"
+                "source": "https://github.com/composer/installers/tree/v2.4.0"
             },
             "funding": [
                 {
@@ -190,13 +189,9 @@
                 {
                     "url": "https://github.com/composer",
                     "type": "github"
-                },
-                {
-                    "url": "https://tidelift.com/funding/github/packagist/composer/composer",
-                    "type": "tidelift"
                 }
             ],
-            "time": "2024-06-24T20:46:46+00:00"
+            "time": "2026-12-14T08:57:49+00:00"
         },
         {
             "name": "fastvolt/markdown",
@@ -2313,42 +2308,38 @@
             "time": "2024-10-20T05:08:20+00:00"
         },
         {
-            "name": "symfony/polyfill-ctype",
-            "version": "v1.37.0",
+            "name": "symfony/dotenv",
+            "version": "v7.4.27",
             "source": {
                 "type": "git",
-                "url": "https://github.com/symfony/polyfill-ctype.git",
-                "reference": "141046a8f9477948ff284fa65be2095baafb94f2"
+                "url": "https://github.com/symfony/dotenv.git",
+                "reference": "6ed51df5426072c2216fb1379b2da76f07556f37"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/symfony/polyfill-ctype/zipball/141046a8f9477948ff284fa65be2095baafb94f2",
-                "reference": "141046a8f9477948ff284fa65be2095baafb94f2",
+                "url": "https://api.github.com/repos/symfony/dotenv/zipball/6ed51df5426072c2216fb1379b2da76f07556f37",
+                "reference": "6ed51df5426072c2216fb1379b2da76f07556f37",
                 "shasum": ""
             },
             "require": {
-                "php": ">=7.2"
+                "php": ">=8.2"
             },
-            "provide": {
-                "ext-ctype": "*"
+            "conflict": {
+                "symfony/console": "<6.4",
+                "symfony/process": "<6.4"
             },
-            "suggest": {
-                "ext-ctype": "For best performance"
+            "require-dev": {
+                "symfony/console": "^6.4|^7.0|^8.0",
+                "symfony/process": "^6.4|^7.0|^8.0"
             },
             "type": "library",
-            "extra": {
-                "thanks": {
-                    "url": "https://github.com/symfony/polyfill",
-                    "name": "symfony/polyfill"
-                }
-            },
             "autoload": {
-                "files": [
-                    "bootstrap.php"
-                ],
                 "psr-4": {
-                    "Symfony\\Polyfill\\Ctype\\": ""
-                }
+                    "Symfony\\Component\\Dotenv\\": ""
+                },
+                "exclude-from-classmap": [
+                    "/Tests/"
+                ]
             },
             "notification-url": "https://packagist.org/downloads/",
             "license": [
@@ -2356,24 +2347,23 @@
             ],
             "authors": [
                 {
-                    "name": "Gert de Pagter",
-                    "email": "BackEndTea@gmail.com"
+                    "name": "Fabien Potencier",
+                    "email": "fabien@symfony.com"
                 },
                 {
                     "name": "Symfony Community",
                     "homepage": "https://symfony.com/contributors"
                 }
             ],
-            "description": "Symfony polyfill for ctype functions",
+            "description": "Registers environment variables from a .env file",
             "homepage": "https://symfony.com",
             "keywords": [
-                "compatibility",
-                "ctype",
-                "polyfill",
-                "portable"
+                "dotenv",
+                "env",
+                "environment"
             ],
             "support": {
-                "source": "https://github.com/symfony/polyfill-ctype/tree/v1.37.0"
+                "source": "https://github.com/symfony/dotenv/tree/v7.4.27"
             },
             "funding": [
                 {
@@ -2393,7 +2383,7 @@
                     "type": "tidelift"
                 }
             ],
-            "time": "2026-04-10T16:19:22+00:00"
+            "time": "2026-12-14T21:13:45+00:00"
         },
         {
             "name": "szepeviktor/phpstan-wordpress",
@@ -2509,96 +2499,22 @@
             "time": "2025-12-08T11:19:18+00:00"
         },
         {
-            "name": "vlucas/phpdotenv",
-            "version": "v2.6.9",
-            "source": {
-                "type": "git",
-                "url": "https://github.com/phpdotenv/phpdotenv.git",
-                "reference": "2e93cc98e2e8e869f8d9cfa61bb3a99ba4fc4141"
-            },
-            "dist": {
-                "type": "zip",
-                "url": "https://api.github.com/repos/phpdotenv/phpdotenv/zipball/2e93cc98e2e8e869f8d9cfa61bb3a99ba4fc4141",
-                "reference": "2e93cc98e2e8e869f8d9cfa61bb3a99ba4fc4141",
-                "shasum": ""
-            },
-            "require": {
-                "php": "^5.3.9 || ^7.0 || ^8.0",
-                "symfony/polyfill-ctype": "^1.17"
-            },
-            "require-dev": {
-                "ext-filter": "*",
-                "ext-pcre": "*",
-                "phpunit/phpunit": "^4.8.36 || ^5.7.27 || ^6.5.14 || ^7.5.20 || ^8.5.21"
-            },
-            "suggest": {
-                "ext-filter": "Required to use the boolean validator.",
-                "ext-pcre": "Required to use most of the library."
-            },
-            "type": "library",
-            "extra": {
-                "branch-alias": {
-                    "dev-master": "2.6-dev"
-                }
-            },
-            "autoload": {
-                "psr-4": {
-                    "Dotenv\\": "src/"
-                }
-            },
-            "notification-url": "https://packagist.org/downloads/",
-            "license": [
-                "BSD-3-Clause"
-            ],
-            "authors": [
-                {
-                    "name": "Graham Campbell",
-                    "email": "hello@gjcampbell.co.uk",
-                    "homepage": "https://github.com/GrahamCampbell"
-                },
-                {
-                    "name": "Vance Lucas",
-                    "email": "vance@vancelucas.com",
-                    "homepage": "https://github.com/vlucas"
-                }
-            ],
-            "description": "Loads environment variables from `.env` to `getenv()`, `$_ENV` and `$_SERVER` automagically.",
-            "keywords": [
-                "dotenv",
-                "env",
-                "environment"
-            ],
-            "support": {
-                "issues": "https://github.com/vlucas/phpdotenv/issues",
-                "source": "https://github.com/vlucas/phpdotenv/tree/v2.6.9"
-            },
-            "funding": [
-                {
-                    "url": "https://github.com/GrahamCampbell",
-                    "type": "github"
-                },
-                {
-                    "url": "https://tidelift.com/funding/github/packagist/vlucas/phpdotenv",
-                    "type": "tidelift"
-                }
-            ],
-            "time": "2021-12-12T22:59:22+00:00"
-        },
-        {
             "name": "wecodemore/wpstarter",
-            "version": "2.4.6",
+            "version": "3.0.3",
             "source": {
                 "type": "git",
                 "url": "https://github.com/wecodemore/wpstarter.git",
-                "reference": "5259d816431f855f29058690364a22983afc2a82"
+                "reference": "bb4b781ff576f4445bb624ee8a4d84c08bc83c72"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/wecodemore/wpstarter/zipball/5259d816431f855f29058690364a22983afc2a82",
-                "reference": "5259d816431f855f29058690364a22983afc2a82",
+                "url": "https://api.github.com/repos/wecodemore/wpstarter/zipball/bb4b781ff576f4445bb624ee8a4d84c08bc83c72",
+                "reference": "bb4b781ff576f4445bb624ee8a4d84c08bc83c72",
                 "shasum": ""
             },
             "require": {
+                "composer-plugin-api": "^2.3",
+                "composer/installers": "^2",
                 "ext-curl": "*",
                 "ext-dom": "*",
                 "ext-filter": "*",
@@ -2607,47 +2523,36 @@
                 "ext-mbstring": "*",
                 "ext-mysqli": "*",
                 "ext-spl": "*",
-                "johnpbloch/wordpress": ">=4.2",
-                "php": ">=5.3.9",
-                "vlucas/phpdotenv": "^2.0"
-            },
-            "replace": {
-                "wecodemore/wp-composer-config": "*"
+                "php": ">=7.4",
+                "symfony/dotenv": "^5.4 || ^6.4 || ^7.3 || ^8.0"
             },
             "require-dev": {
-                "dealerdirect/phpcodesniffer-composer-installer": "^0.4.2",
-                "squizlabs/php_codesniffer": "^3.0",
-                "wimg/php-compatibility": "^8.0"
+                "composer/composer": "^2.11.3",
+                "inpsyde/php-coding-standards": "^2.0.2",
+                "mikey179/vfsstream": "^1.6.12",
+                "mockery/mockery": "^1.6.15",
+                "phpstan/phpstan": "^2.4.0",
+                "phpstan/phpstan-strict-rules": "^2.1.3",
+                "phpunit/phpunit": "^9.6.39",
+                "symfony/process": "^5.4.54 || ^6.4.49 || ^7.4.24 || ^8.2.0",
+                "wp-cli/wp-cli": "^2.12.0"
             },
-            "type": "library",
+            "type": "composer-plugin",
             "extra": {
-                "wpstarter": {
-                    "env-example": true,
-                    "prevent-overwrite": false
-                },
+                "class": "WeCodeMore\\WpStarter\\ComposerPlugin",
                 "branch-alias": {
                     "dev-dev": "3.x-dev",
                     "dev-master": "2.x-dev",
-                    "dev-version-2": "2.x-dev"
-                },
-                "installer-paths": {
-                    "public/content/themes/{$name}": [
-                        "type:wordpress-theme"
-                    ],
-                    "public/content/plugins/{$name}": [
-                        "type:wordpress-plugin"
-                    ],
-                    "public/content/mu-plugins/{$name}": [
-                        "type:wordpress-muplugin"
-                    ]
-                },
-                "wordpress-content-dir": "public/content",
-                "wordpress-install-dir": "public/wp"
+                    "dev-version-2": "2.x-dev",
+                    "dev-version-3": "3.x-dev"
+                }
             },
             "autoload": {
-                "psr-4": {
-                    "WCM\\WPStarter\\": "wpstarter/src/"
-                }
+                "classmap": [
+                    "src/WpStarterCommand.php",
+                    "src/ComposerPlugin.php",
+                    "src/Env/"
+                ]
             },
             "notification-url": "https://packagist.org/downloads/",
             "license": [
@@ -2657,13 +2562,14 @@
                 {
                     "name": "Giuseppe Mazzapica",
                     "email": "giuseppe.mazzapica@gmail.com",
-                    "homepage": "http://gm.zoomlab.it",
+                    "homepage": "https://gmazzap.me",
                     "role": "Developer"
                 }
             ],
-            "description": "Easily bootstrap whole site Composer packages for WordPress.",
+            "description": "Composer plugin to easily build WordPress websites entirely managed via Composer.",
             "keywords": [
                 "composer",
+                "composer plugin",
                 "config",
                 "env",
                 "wordpress",
@@ -2674,7 +2580,7 @@
                 "issues": "https://github.com/wecodemore/wpstarter/issues",
                 "source": "https://github.com/wecodemore/wpstarter"
             },
-            "time": "2019-03-15T16:07:30+00:00"
+            "time": "2026-12-15T11:15:18+00:00"
         },
         {
             "name": "wp-plugin/sqlite-database-integration",
